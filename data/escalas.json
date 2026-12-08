@@ -1,8 +1,17 @@
 {
+  "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T14:23:18Z",
-  "docId": "FAKE_DOC_ID",
-  "linkEdicao": "https://docs.google.com/document/d/FAKE_DOC_ID/edit",
+  "atualizadoEm": "2026-12-08T16:13:36Z",
+  "fonte": {
+    "tipo": "arquivo",
+    "nome": "dezembro_corrigido.md"
+  },
+  "docId": null,
+  "linkEdicao": null,
+  "avisosDocumento": [
+    "Oficial de Dia, linha 268: falta o \"-\" entre a data e o dia da semana em \"23/12/2026 quarta-feira\".",
+    "Administrativo, linha 454: texto \"f\" na coluna de data foi ignorado (em 29/12/2026)."
+  ],
   "escalas": [
     {
       "id": "assistencial",
@@ -17,51 +26,51 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              1
             ],
             [
               "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
-              2
+              3
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
-              2
+              3
             ],
             [
               "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
-              2
+              3
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              1
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ]
           ]
         },
@@ -71,55 +80,59 @@
           "r": [
             [
               "TEN CEL LUCIANA FERREIRA CAVALCANTE",
-              2
+              3
             ],
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN KALIL LUCAS FERREIRA MARIANO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -129,39 +142,39 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              3
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ]
           ]
         },
@@ -171,27 +184,31 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              3
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
               2
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -201,35 +218,39 @@
           "r": [
             [
               "TEN CEL CRISTIANA DE CARVALHO GRILLO",
-              2
+              3
             ],
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              1
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
               2
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
-              2
+              3
             ],
             [
               "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
-              2
+              3
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ]
           ]
         },
@@ -239,47 +260,47 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              1
             ],
             [
               "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
-              2
+              3
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
-              2
+              3
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              1
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ]
           ]
         },
@@ -289,51 +310,55 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN KALIL LUCAS FERREIRA MARIANO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -343,43 +368,43 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              3
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -389,23 +414,27 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              3
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
               2
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -415,39 +444,43 @@
           "r": [
             [
               "TEN CEL CRISTIANA DE CARVALHO GRILLO",
-              2
+              3
             ],
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              1
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
               2
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
-              2
+              3
             ],
             [
               "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
-              2
+              3
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ]
           ]
         },
@@ -457,43 +490,43 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              1
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
-              2
+              3
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              1
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ]
           ]
         },
@@ -503,51 +536,55 @@
           "r": [
             [
               "TEN CEL ALESSANDRA FRANCO RIBEIRO",
-              2
+              3
             ],
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN KALIL LUCAS FERREIRA MARIANO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -557,43 +594,43 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              3
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         },
@@ -603,19 +640,23 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              3
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
               2
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -625,35 +666,39 @@
           "r": [
             [
               "TEN CEL CRISTIANA DE CARVALHO GRILLO",
-              2
+              3
             ],
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              1
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         },
@@ -663,47 +708,47 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              1
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
-              2
+              3
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              1
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         },
@@ -713,47 +758,51 @@
           "r": [
             [
               "TEN CEL ALESSANDRA FRANCO RIBEIRO",
-              2
+              3
             ],
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN KALIL LUCAS FERREIRA MARIANO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -763,39 +812,39 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              3
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -805,27 +854,31 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              3
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
               2
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -835,35 +888,39 @@
           "r": [
             [
               "TEN CEL CRISTIANA DE CARVALHO GRILLO",
-              2
+              3
             ],
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              1
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         },
@@ -873,47 +930,47 @@
           "r": [
             [
               "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "MAJ JANE CLARICE DE FARIA RAMOS",
-              2
+              3
             ],
             [
               "MAJ FERNANDO CORREIA CRUZ",
-              2
+              1
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
-              2
+              3
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              1
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         },
@@ -923,47 +980,51 @@
           "r": [
             [
               "TEN CEL ALESSANDRA FRANCO RIBEIRO",
-              2
+              3
             ],
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
-              2
+              3
             ],
             [
               "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              2
+              3
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
               2
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-              2
+              3
             ],
             [
               "1° TEN KALIL LUCAS FERREIRA MARIANO",
-              2
+              3
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
+              3
             ],
             [
               "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              2
+              3
             ]
           ]
         },
@@ -973,43 +1034,43 @@
           "r": [
             [
               "TEN CEL RENATA MALVEZZI MALDONADO",
-              2
+              3
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              2
+              3
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              2
+              3
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
-              2
+              3
             ],
             [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              2
+              1
             ],
             [
               "CAP FERNANDA PEREIRA BARBOZA",
-              2
+              3
             ],
             [
               "CAP CARLA SILVA GAMA",
-              2
+              3
             ],
             [
               "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
+              3
             ],
             [
               "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              2
+              3
             ],
             [
               "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-              2
+              3
             ]
           ]
         }
