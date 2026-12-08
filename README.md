@@ -42,12 +42,29 @@ Se o documento tiver algum problema de formatação que impeça o parser de
 reconhecer as 6 escalas, o workflow **falha sem alterar nada** — o site
 continua mostrando os últimos dados válidos até o documento ser corrigido.
 
-### Férias (`data/ferias.json`) — ⚠️ pendente
+### Férias (`data/ferias.json`)
 
-A integração com o Trello ainda não está pronta: falta ver a estrutura real
-do quadro "PLANO DE FÉRIAS 2.0" para escrever o parser (`scripts/sync_ferias.py`
-hoje é só um esqueleto). Até lá, `data/ferias.json` fica com `periodos: []`
-e o chip "Férias" do site mostra "nenhum período sincronizado ainda".
+`scripts/sync_ferias.py` lê o quadro Trello "PLANO DE FÉRIAS 2.0" (precisa
+estar compartilhado como "Qualquer pessoa com o link pode visualizar", igual
+às outras fontes) e gera `data/ferias.json`. Convenção esperada do quadro:
+
+- **Uma lista por mês/ano**, nomeada `<MÊS> <ANO>` (ex: "NOVEMBRO 2026"). Só
+  essas listas são lidas. Outras listas (ex: "APROVAÇÃO DO DIRETOR" — período
+  ainda não aprovado/datado; "LICENÇA ESPECIAL" — outro tipo de licença, não
+  é férias) são ignoradas de propósito.
+- **Datas do próprio cartão** (campos "Início"/"Data de vencimento" do
+  Trello), não da lista em que ele está — um cartão pode estar fisicamente
+  numa lista de mês diferente do período real. Cartão sem as duas datas é
+  ignorado (ex: cartões de aviso fixados na lista, sem período nenhum).
+- **Posto** vem das etiquetas do cartão (CORONEL, TEN CEL, MAJOR, CAPITÃO,
+  TENENTE, SUBTENENTE, 1°/2°/3° SARGENTO); etiquetas de categoria (OFICIAL,
+  PRAÇA, EXTRA QUADRO, ...) são ignoradas.
+- **Nome** vem da linha "Nome de Guerra:" na descrição do cartão (seção
+  "DADOS FUNCIONAIS"), resolvido contra `data/contatos.json` por
+  correspondência de palavras para usar o nome completo (precisa ser o nome
+  completo para o cruzamento com a escala funcionar — ver abaixo). Quando não
+  encontra exatamente um cadastro correspondente, usa o nome de guerra mesmo
+  e avisa no log do workflow, sem interromper a sincronização.
 
 Quando alguém estiver de férias e `data/ferias.json` tiver o período dessa
 pessoa, `scripts/sync_escala.py` **remove automaticamente** essa pessoa de
@@ -113,13 +130,13 @@ correcoes.html                    página "Correções do dia"
 auditoria.html                    página "Auditoria"
 assets/site.css                   design system compartilhado pelas 3 páginas
 data/escalas.json                 escala do mês, gerada automaticamente
-data/ferias.json                  períodos de férias (Trello — pendente)
+data/ferias.json                  períodos de férias, gerado automaticamente
 data/correcoes.json               faltas/substituições/permutas do dia a dia
 data/auditoria.json               achados da auditoria automática
 data/contatos.json                nome/posto/whatsapp, editado manualmente
 scripts/sync_escala.py            Google Docs → escalas.json (+ exclusão de férias + auditoria)
 scripts/sync_correcoes.py         Google Sheets → correcoes.json
-scripts/sync_ferias.py            Trello → ferias.json (ainda não implementado)
+scripts/sync_ferias.py            Trello → ferias.json
 scripts/auditoria.py              regras de verificação usadas por sync_escala.py
 .github/workflows/sync-escala.yml agendamento + atualização automática
 ```
@@ -134,6 +151,7 @@ branch"** → branch `main`, pasta `/ (root)`.
 ```bash
 python3 scripts/sync_escala.py <DOC_ID>               # Google Docs → data/escalas.json + auditoria
 python3 scripts/sync_correcoes.py <SPREADSHEET_ID>    # Google Sheets → data/correcoes.json
+python3 scripts/sync_ferias.py <BOARD_ID_OU_URL>      # Trello → data/ferias.json
 python3 -m http.server 8000                           # serve a pasta atual
 # abrir http://localhost:8000/
 ```

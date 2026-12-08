@@ -1,36 +1,227 @@
 #!/usr/bin/env python3
 """
-AINDA NÃO IMPLEMENTADO.
+Sincroniza data/ferias.json a partir do quadro Trello "PLANO DE FÉRIAS 2.0"
+(ou uma cópia dele), compartilhado como "Qualquer pessoa com o link pode
+visualizar" -- igual aos outros quadros, sem credenciais no repositório.
 
-Vai sincronizar data/ferias.json a partir do quadro Trello "PLANO DE FÉRIAS
-2.0". Falta descobrir a estrutura real do quadro (uma lista por militar? uma
-lista por mês? datas em campos personalizados, no título do card ou na
-descrição?) antes de escrever o parser -- igual foi feito com o Google Docs
-em scripts/sync_escala.py, adivinhar o formato sem ver o quadro real geraria
-um parser errado.
+Convenção do quadro (descoberta inspecionando o quadro real via o conector
+MCP do Trello):
 
-Quando o quadro estiver acessível (conector do Trello conectado, ou link
-público), este script deve:
-  1. Buscar os cards do quadro (via conector MCP do Trello nesta sessão, ou
-     via REST com TRELLO_KEY/TRELLO_TOKEN se formos automatizar pelo GitHub
-     Actions no futuro).
-  2. Extrair, para cada militar de férias: nome, posto, data de início e
-     data de fim do período.
-  3. Gravar data/ferias.json neste formato:
-       {
-         "atualizadoEm": "2026-11-12T00:00:00Z",
-         "linkQuadro": "https://trello.com/b/XXXXXXXX",
-         "periodos": [
-           {"nome": "TEN CEL FULANA DE TAL", "posto": "TEN CEL",
-            "inicio": "01/12/2026", "fim": "15/12/2026"}
-         ]
-       }
-     (scripts/sync_escala.py já lê esse arquivo e remove automaticamente
-     quem estiver de férias das demais escalas, registrando o conflito na
-     auditoria.)
+  - Uma lista por mês/ano, nomeada "<MÊS> <ANO>" (ex: "NOVEMBRO 2026"). Só
+    essas listas são lidas -- outras listas (ex: "APROVAÇÃO DO DIRETOR",
+    "LICENÇA ESPECIAL") são ignoradas de propósito: a primeira ainda não tem
+    período aprovado/datado, e a segunda é um tipo de licença diferente de
+    férias.
+  - Cada cartão dentro de uma lista de mês é um período de férias. As datas
+    de início/fim vêm dos campos "start" e "due" do PRÓPRIO cartão (não do
+    nome da lista -- um cartão pode estar fisicamente numa lista de mês
+    diferente do período real, isso foi observado no quadro real). Cartão
+    sem "start" ou sem "due" é ignorado (ex: cartões de instrução/aviso
+    fixados na lista, sem período nenhum).
+  - O posto vem das etiquetas do cartão (CORONEL, TEN CEL, MAJOR, CAPITÃO,
+    TENENTE, SUBTENENTE, 1°/2°/3° SARGENTO). Etiquetas que não são posto
+    (OFICIAL, PRAÇA, EXTRA QUADRO, ...) são ignoradas.
+  - O nome vem da linha "Nome de Guerra:" na descrição do cartão (campo
+    "DADOS FUNCIONAIS"); se não houver, usa o título do cartão.
+
+Esse nome de guerra é então resolvido contra data/contatos.json (contém o
+nome completo usado nas escalas) por correspondência de palavras -- é o
+nome completo que precisa aparecer em ferias.json para o cruzamento com a
+escala funcionar (scripts/sync_escala.py remove da escala quem estiver de
+férias comparando pelo nome, sem abreviação). Quando não há exatamente um
+candidato em contatos.json, usa o nome de guerra mesmo (sem resolver) e
+avisa -- não é motivo para a sincronização toda falhar.
+
+Uso:
+    python3 scripts/sync_ferias.py <BOARD_ID_OU_URL> [caminho_json_local]
+
+BOARD_ID_OU_URL pode ser o link completo do quadro (https://trello.com/b/
+<id>/...) ou só o id/shortLink.
 """
+import json
+import os
+import re
 import sys
+import unicodedata
+import urllib.request
+from datetime import datetime, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None
+
+TZ_BR = ZoneInfo("America/Sao_Paulo") if ZoneInfo else None
+
+MONTH_LIST_RE = re.compile(
+    r'^(JANEIRO|FEVEREIRO|MARÇO|ABRIL|MAIO|JUNHO|JULHO|AGOSTO|SETEMBRO|'
+    r'OUTUBRO|NOVEMBRO|DEZEMBRO)\s+\d{4}$'
+)
+
+# Etiqueta do quadro -> abreviação de posto usada no site (mesmas abreviações
+# que scripts/sync_escala.py reconhece em RANK_PATTERNS e que o site
+# reconhece em RANKS no index.html). Etiquetas que não são posto (categoria,
+# aviso) ficam de fora -- não aparecem neste dicionário.
+LABEL_TO_POSTO = {
+    "CORONEL": "CEL",
+    "TEN CEL": "TEN CEL",
+    "MAJOR": "MAJ",
+    "CAPITÃO": "CAP",
+    "TENENTE": "TEN",
+    "TEN": "TEN",
+    "SUBTENENTE": "SUBTEN",
+    "1° SARGENTO": "1° SGT",
+    "2° SARGENTO": "2° SGT",
+    "3° SARGENTO": "3° SGT",
+}
+
+NOME_GUERRA_RE = re.compile(r'Nome de Guerra:\s*\*{0,2}([^\n*]+)\*{0,2}', re.IGNORECASE)
+
+
+def norm_key(s):
+    s = unicodedata.normalize('NFD', s or '')
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return re.sub(r'\s+', ' ', s).strip().upper()
+
+
+def extrai_board_id(ref):
+    m = re.search(r'trello\.com/b/([^/]+)', ref)
+    return m.group(1) if m else ref
+
+
+def fetch_board_json(board_ref):
+    board_id = extrai_board_id(board_ref)
+    url = (
+        f"https://trello.com/b/{board_id}.json"
+        "?fields=id,name,url&lists=open&cards=open"
+        "&card_fields=name,desc,due,start,idList,idLabels,closed"
+        "&labels=all&label_fields=name"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read()
+    return json.loads(raw.decode("utf-8", errors="replace"))
+
+
+def iso_to_br_date(iso_str):
+    """Converte um timestamp ISO8601 (UTC) do Trello para DD/MM/AAAA no
+    horário de Brasília -- é a data local que importa (o quadro guarda
+    horários como "fim do dia em Brasília", que em UTC pode já ser o dia
+    seguinte)."""
+    dt = datetime.fromisoformat(iso_str.replace('Z', '+00:00'))
+    if TZ_BR:
+        dt = dt.astimezone(TZ_BR)
+    return dt.strftime("%d/%m/%Y")
+
+
+def extrai_nome_guerra(desc, fallback):
+    m = NOME_GUERRA_RE.search(desc or '')
+    nome = m.group(1).strip() if m else ''
+    return nome or fallback
+
+
+def resolve_contato(nome_guerra, contatos):
+    """Tenta achar, em contatos.json, o único cadastro cujo nome completo
+    contém todas as palavras do nome de guerra do Trello. Retorna
+    (nome_completo, posto) do cadastro se achar exatamente um; None, None
+    caso contrário (sem cadastro ainda, ou nome de guerra ambíguo)."""
+    palavras_card = set(norm_key(nome_guerra).split())
+    candidatos = [
+        c for c in contatos
+        if palavras_card and palavras_card <= set(norm_key(c["nome"]).split())
+    ]
+    if len(candidatos) == 1:
+        return candidatos[0]["nome"], candidatos[0]["posto"]
+    return None, None
+
+
+def parse_board(board, contatos):
+    listas = {l["id"]: l["name"] for l in board.get("lists", []) if not l.get("closed")}
+    labels = {l["id"]: l["name"] for l in board.get("labels", [])}
+
+    periodos = []
+    avisos = []
+    for card in board.get("cards", []):
+        if card.get("closed"):
+            continue
+        if not MONTH_LIST_RE.match(listas.get(card.get("idList"), '')):
+            continue
+        if not card.get("start") or not card.get("due"):
+            continue  # cartão de instrução/aviso, sem período
+
+        posto = ''
+        for label_id in card.get("idLabels", []):
+            posto_etq = LABEL_TO_POSTO.get(labels.get(label_id, ''))
+            if posto_etq:
+                posto = posto_etq
+                break
+
+        nome_guerra = extrai_nome_guerra(card.get("desc"), card["name"])
+        nome_completo, posto_contato = resolve_contato(nome_guerra, contatos)
+        if nome_completo:
+            nome, posto = nome_completo, (posto_contato or posto)
+        else:
+            nome = nome_guerra
+            avisos.append(
+                f'"{nome_guerra}" (cartão "{card["name"]}") não foi encontrado (ou é '
+                f'ambíguo) em contatos.json -- usando o nome de guerra sem resolver.'
+            )
+
+        periodos.append({
+            "nome": f"{posto} {nome}".strip(),
+            "inicio": iso_to_br_date(card["start"]),
+            "fim": iso_to_br_date(card["due"]),
+        })
+
+    periodos.sort(key=lambda p: (datetime.strptime(p["inicio"], "%d/%m/%Y"), p["nome"]))
+    return periodos, avisos
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Uso: python3 scripts/sync_ferias.py <BOARD_ID_OU_URL> [caminho_json_local]", file=sys.stderr)
+        sys.exit(1)
+    board_ref = sys.argv[1]
+
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(repo_root, "data")
+
+    try:
+        if len(sys.argv) >= 3:
+            with open(sys.argv[2], encoding="utf-8") as f:
+                board = json.load(f)
+        else:
+            board = fetch_board_json(board_ref)
+    except Exception as e:
+        print(f"ERRO: não foi possível ler o quadro Trello: {e}", file=sys.stderr)
+        print("  Nada foi escrito -- data/ferias.json continua com os últimos dados válidos.", file=sys.stderr)
+        sys.exit(2)
+
+    contatos_path = os.path.join(data_dir, "contatos.json")
+    contatos = []
+    if os.path.exists(contatos_path):
+        with open(contatos_path, encoding="utf-8") as f:
+            contatos = json.load(f)
+
+    periodos, avisos = parse_board(board, contatos)
+
+    link_quadro = board.get("url") or f"https://trello.com/b/{extrai_board_id(board_ref)}"
+    out = {
+        "atualizadoEm": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "linkQuadro": link_quadro,
+        "periodos": periodos,
+    }
+    os.makedirs(data_dir, exist_ok=True)
+    with open(os.path.join(data_dir, "ferias.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(f"OK: {len(periodos)} período(s) de férias lido(s).")
+    if avisos:
+        print(f"Avisos ({len(avisos)}):", file=sys.stderr)
+        for a in avisos:
+            print(f"  - {a}", file=sys.stderr)
+
 
 if __name__ == "__main__":
-    print(__doc__, file=sys.stderr)
-    sys.exit(1)
+    main()
