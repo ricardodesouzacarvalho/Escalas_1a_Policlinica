@@ -1,12 +1,846 @@
 {
-  "atualizadoEm": null,
-  "linkQuadro": null,
-  "observacao": "Extraído manualmente de uma captura de tela da lista \"NOVEMBRO 2026\" do quadro Trello \"PLANO DE FÉRIAS 2.0\" (link do quadro ainda pendente). A lista mostrava 6 cartões mas apenas 5 estavam visíveis na captura.",
+  "atualizadoEm": "2026-12-08T14:09:11Z",
+  "linkQuadro": "https://trello.com/b/6461pmyd/copia-plano-de-ferias-20",
   "periodos": [
-    {"nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO", "inicio": "01/11/2026", "fim": "15/11/2026"},
-    {"nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS", "inicio": "21/11/2026", "fim": "30/11/2026"},
-    {"nome": "MAJ LUCIANA ALEXANDRINA JUCÁ", "inicio": "01/11/2026", "fim": "30/11/2026"},
-    {"nome": "CAP ALESSANDRA PEQUENO", "inicio": "01/11/2026", "fim": "30/11/2026"},
-    {"nome": "1° SGT VANESSA PAES LEME DE LUCA", "inicio": "01/04/2026", "fim": "20/04/2026"}
+    {
+      "nome": "1° SGT RENATA FERREIRA DA SILVEIRA",
+      "inicio": "01/01/2026",
+      "fim": "15/01/2026"
+    },
+    {
+      "nome": "2° SGT BARRETO",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "CAP FERNANDA PEREIRA BARBOZA",
+      "inicio": "01/01/2026",
+      "fim": "15/01/2026"
+    },
+    {
+      "nome": "CEL RICARDO CARVALHO",
+      "inicio": "01/01/2026",
+      "fim": "15/01/2026"
+    },
+    {
+      "nome": "MAJ PATRÍCIA VIDAL",
+      "inicio": "01/01/2026",
+      "fim": "15/01/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN MARTA",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN MEDEIROS",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN PATRÍCIA ANDRADE GOLFETTO",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN PATRÍCIA SOARES",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN SEVERINA",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL LUCIANA FERREIRA CAVALCANTE",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "inicio": "01/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "MAJ FERNANDO CORREIA CRUZ",
+      "inicio": "16/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "MAJ MONIQUE MARRAFA",
+      "inicio": "16/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "SUBTEN ANGÉLICA",
+      "inicio": "16/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL LEANDRO PATARO CALVÃO",
+      "inicio": "16/01/2026",
+      "fim": "31/01/2026"
+    },
+    {
+      "nome": "TEN CEL MAGNO",
+      "inicio": "16/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "MAJ JANE",
+      "inicio": "21/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "TEN CEL BÁRBARA SILVA DO VALE",
+      "inicio": "21/01/2026",
+      "fim": "30/01/2026"
+    },
+    {
+      "nome": "CAP FERNANDA PEREIRA BARBOZA",
+      "inicio": "25/01/2026",
+      "fim": "08/02/2026"
+    },
+    {
+      "nome": "CAP CARLA SILVA GAMA",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "SUBTEN ANA CLARA TEIXEIRA BECHTLUFFT",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "SUBTEN ANGÉLICA",
+      "inicio": "01/02/2026",
+      "fim": "15/02/2026"
+    },
+    {
+      "nome": "SUBTEN GILE",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "inicio": "01/02/2026",
+      "fim": "15/02/2026"
+    },
+    {
+      "nome": "TEN CEL CRISTIANA DE CARVALHO GRILLO",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "TEN CEL ELISÂNGELA MAIA FERREIRA",
+      "inicio": "01/02/2026",
+      "fim": "15/02/2026"
+    },
+    {
+      "nome": "TEN CEL LADISLAU",
+      "inicio": "01/02/2026",
+      "fim": "02/03/2026"
+    },
+    {
+      "nome": "TEN CEL LEANDRO PATARO CALVÃO",
+      "inicio": "01/02/2026",
+      "fim": "15/02/2026"
+    },
+    {
+      "nome": "1° SGT VANESSA PAES LEME DE LUCA",
+      "inicio": "03/02/2026",
+      "fim": "12/02/2026"
+    },
+    {
+      "nome": "CAP ALINE SANTOS",
+      "inicio": "01/03/2026",
+      "fim": "30/03/2026"
+    },
+    {
+      "nome": "CAP MARIA CECÍLIA SOARES BRANDÃO",
+      "inicio": "01/03/2026",
+      "fim": "30/03/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "01/03/2026",
+      "fim": "30/03/2026"
+    },
+    {
+      "nome": "SUBTEN PATRÍCIA ANDRADE GOLFETTO",
+      "inicio": "01/03/2026",
+      "fim": "15/03/2026"
+    },
+    {
+      "nome": "SUBTEN PROENÇA",
+      "inicio": "01/03/2026",
+      "fim": "30/03/2026"
+    },
+    {
+      "nome": "TEN CEL LUCIANA FERREIRA CAVALCANTE",
+      "inicio": "01/03/2026",
+      "fim": "30/03/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "03/03/2026",
+      "fim": "01/04/2026"
+    },
+    {
+      "nome": "SUBTEN GILE",
+      "inicio": "03/03/2026",
+      "fim": "01/04/2026"
+    },
+    {
+      "nome": "1° SGT VANESSA PAES LEME DE LUCA",
+      "inicio": "01/04/2026",
+      "fim": "20/04/2026"
+    },
+    {
+      "nome": "CEL ALLÃO",
+      "inicio": "01/04/2026",
+      "fim": "10/04/2026"
+    },
+    {
+      "nome": "TEN CEL LEANDRO PATARO CALVÃO",
+      "inicio": "01/04/2026",
+      "fim": "15/04/2026"
+    },
+    {
+      "nome": "2° SGT CHRISTIELLE",
+      "inicio": "02/04/2026",
+      "fim": "01/05/2026"
+    },
+    {
+      "nome": "2° SGT MARCOS",
+      "inicio": "02/04/2026",
+      "fim": "01/05/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "02/04/2026",
+      "fim": "01/05/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "02/04/2026",
+      "fim": "01/05/2026"
+    },
+    {
+      "nome": "TEN CEL LADISLAU",
+      "inicio": "02/04/2026",
+      "fim": "01/05/2026"
+    },
+    {
+      "nome": "1° SGT SÍLVIA GOMES DE LIMA",
+      "inicio": "16/04/2026",
+      "fim": "30/04/2026"
+    },
+    {
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "inicio": "16/04/2026",
+      "fim": "30/04/2026"
+    },
+    {
+      "nome": "CAP CAVALCANTI",
+      "inicio": "01/05/2026",
+      "fim": "15/05/2026"
+    },
+    {
+      "nome": "CAP FERNANDA PEREIRA BARBOZA",
+      "inicio": "01/05/2026",
+      "fim": "15/05/2026"
+    },
+    {
+      "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+      "inicio": "01/05/2026",
+      "fim": "15/05/2026"
+    },
+    {
+      "nome": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "2° SGT MARCOS",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "SUBTEN LUCIMAR",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "SUBTEN MEDEIROS",
+      "inicio": "02/05/2026",
+      "fim": "16/05/2026"
+    },
+    {
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "inicio": "02/05/2026",
+      "fim": "31/05/2026"
+    },
+    {
+      "nome": "TEN ISABELLA MARINHO",
+      "inicio": "11/05/2026",
+      "fim": "20/05/2026"
+    },
+    {
+      "nome": "CAP ALESSANDRA PEQUENO",
+      "inicio": "16/05/2026",
+      "fim": "30/05/2026"
+    },
+    {
+      "nome": "2° SGT BARRETO",
+      "inicio": "01/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "01/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "SUBTEN ARAÚJO",
+      "inicio": "01/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "SUBTEN SEVERINA",
+      "inicio": "01/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "SUBTEN MICHELLE",
+      "inicio": "08/06/2026",
+      "fim": "17/06/2026"
+    },
+    {
+      "nome": "CEL ALLÃO",
+      "inicio": "15/06/2026",
+      "fim": "24/06/2026"
+    },
+    {
+      "nome": "1° SGT RENATA FERREIRA DA SILVEIRA",
+      "inicio": "16/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "1° SGT SÍLVIA GOMES DE LIMA",
+      "inicio": "16/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "TEN CEL LEANDRO PATARO CALVÃO",
+      "inicio": "16/06/2026",
+      "fim": "30/06/2026"
+    },
+    {
+      "nome": "1° SGT KÁTIA TORRES BIONDI",
+      "inicio": "01/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "1° SGT RENATA FERREIRA DA SILVEIRA",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "1° SGT VANESSA PAES LEME DE LUCA",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "inicio": "01/07/2026",
+      "fim": "20/07/2026"
+    },
+    {
+      "nome": "CAP ALINE SANTOS",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "MAJ FERNANDO CORREIA CRUZ",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "SUBTEN ALEXANDRE",
+      "inicio": "01/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "SUBTEN LUCIMAR",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "SUBTEN SANDRO LUIZ DE SOUZA",
+      "inicio": "01/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "TEN CEL LADISLAU",
+      "inicio": "01/07/2026",
+      "fim": "15/07/2026"
+    },
+    {
+      "nome": "TEN CEL MAGNO",
+      "inicio": "01/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "inicio": "15/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "1° SGT LUIZA BERNARDES",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "1° SGT MONALISA ARAÚJO",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "CAP CARLA SILVA GAMA",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "CAP CAVALCANTI",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "SUBTEN CÉLIA",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "SUBTEN MICHELLE",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "TEN CEL FRANK RONALD MOREIRA COSTA",
+      "inicio": "16/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "TEN CEL LEANDRO PATARO CALVÃO",
+      "inicio": "16/07/2026",
+      "fim": "31/07/2026"
+    },
+    {
+      "nome": "CEL ALLÃO",
+      "inicio": "20/07/2026",
+      "fim": "29/07/2026"
+    },
+    {
+      "nome": "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
+      "inicio": "21/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "TEN CEL BÁRBARA SILVA DO VALE",
+      "inicio": "21/07/2026",
+      "fim": "30/07/2026"
+    },
+    {
+      "nome": "MAJ JANE",
+      "inicio": "22/07/2026",
+      "fim": "01/08/2026"
+    },
+    {
+      "nome": "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "1° SGT SÍLVIA GOMES DE LIMA",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "1° SGT VALENTINA",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "inicio": "01/08/2026",
+      "fim": "15/08/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "SUBTEN GILE",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
+      "inicio": "01/08/2026",
+      "fim": "20/08/2026"
+    },
+    {
+      "nome": "TEN CEL BÁRBARA SILVA DO VALE",
+      "inicio": "01/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "TEN CEL FRANK RONALD MOREIRA COSTA",
+      "inicio": "01/08/2026",
+      "fim": "15/08/2026"
+    },
+    {
+      "nome": "TEN ISABELLA MARINHO",
+      "inicio": "11/08/2026",
+      "fim": "20/08/2026"
+    },
+    {
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "inicio": "16/08/2026",
+      "fim": "30/08/2026"
+    },
+    {
+      "nome": "CAP FERNANDA PEREIRA BARBOZA",
+      "inicio": "01/09/2026",
+      "fim": "15/09/2026"
+    },
+    {
+      "nome": "SUBTEN ANDRÉA TAVARES",
+      "inicio": "01/09/2026",
+      "fim": "15/09/2026"
+    },
+    {
+      "nome": "TEN CEL PATARO",
+      "inicio": "02/09/2026",
+      "fim": "17/09/2026"
+    },
+    {
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "inicio": "11/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "1° SGT MONALISA ARAÚJO",
+      "inicio": "16/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "CAP ALESSANDRA PEQUENO",
+      "inicio": "16/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "CAP CAVALCANTI",
+      "inicio": "16/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "TEN CEL ELISÂNGELA MAIA FERREIRA",
+      "inicio": "16/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "TEN CEL RENATA MALVEZZI MALDONADO",
+      "inicio": "16/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+      "inicio": "21/09/2026",
+      "fim": "30/09/2026"
+    },
+    {
+      "nome": "2° SGT ANDRÉ CASAES",
+      "inicio": "01/10/2026",
+      "fim": "30/10/2026"
+    },
+    {
+      "nome": "MAJ CARLOS DAFLON",
+      "inicio": "01/10/2026",
+      "fim": "30/10/2026"
+    },
+    {
+      "nome": "SUBTEN PROENÇA",
+      "inicio": "01/10/2026",
+      "fim": "15/10/2026"
+    },
+    {
+      "nome": "SUBTEN REGINA CARDOSO",
+      "inicio": "06/10/2026",
+      "fim": "16/10/2026"
+    },
+    {
+      "nome": "SUBTEN MICHELLE",
+      "inicio": "13/10/2026",
+      "fim": "22/10/2026"
+    },
+    {
+      "nome": "SUBTEN CÉLIA",
+      "inicio": "16/10/2026",
+      "fim": "30/10/2026"
+    },
+    {
+      "nome": "TEN CEL PATARO",
+      "inicio": "16/10/2026",
+      "fim": "30/10/2026"
+    },
+    {
+      "nome": "CAP ALESSANDRA PEQUENO",
+      "inicio": "01/11/2026",
+      "fim": "30/11/2026"
+    },
+    {
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "inicio": "01/11/2026",
+      "fim": "30/11/2026"
+    },
+    {
+      "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+      "inicio": "01/11/2026",
+      "fim": "15/11/2026"
+    },
+    {
+      "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+      "inicio": "21/11/2026",
+      "fim": "30/11/2026"
+    },
+    {
+      "nome": "1° SGT VANESSA PAES LEME DE LUCA",
+      "inicio": "23/11/2026",
+      "fim": "02/12/2026"
+    },
+    {
+      "nome": "1° SGT RENATA FERREIRA DA SILVEIRA",
+      "inicio": "01/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "2° SGT ANDRÉ CASAES",
+      "inicio": "01/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "SUBTEN GARCIA",
+      "inicio": "01/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "SUBTEN LUCIMAR",
+      "inicio": "01/12/2026",
+      "fim": "15/12/2026"
+    },
+    {
+      "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+      "inicio": "01/12/2026",
+      "fim": "15/12/2026"
+    },
+    {
+      "nome": "TEN CEL PATARO",
+      "inicio": "01/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "TEN ISABELLA MARINHO",
+      "inicio": "01/12/2026",
+      "fim": "10/12/2026"
+    },
+    {
+      "nome": "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+      "inicio": "02/12/2026",
+      "fim": "31/12/2026"
+    },
+    {
+      "nome": "TEN ANALICE",
+      "inicio": "06/12/2026",
+      "fim": "04/01/2027"
+    },
+    {
+      "nome": "TEN ANALICE",
+      "inicio": "06/12/2026",
+      "fim": "05/01/2027"
+    },
+    {
+      "nome": "MAJ JANE",
+      "inicio": "11/12/2026",
+      "fim": "21/12/2026"
+    },
+    {
+      "nome": "CAP CAVALCANTI",
+      "inicio": "15/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "2° SGT PATRÍCIA GONDIM",
+      "inicio": "16/12/2026",
+      "fim": "15/01/2027"
+    },
+    {
+      "nome": "MAJ PATRÍCIA VIDAL",
+      "inicio": "16/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "SUBTEN PATRÍCIA ANDRADE GOLFETTO",
+      "inicio": "16/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "inicio": "16/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "SUBTEN MICHELLE",
+      "inicio": "21/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "TEN CEL BÁRBARA SILVA DO VALE",
+      "inicio": "21/12/2026",
+      "fim": "30/12/2026"
+    },
+    {
+      "nome": "SUBTEN REGINA CARDOSO",
+      "inicio": "01/01/2027",
+      "fim": "30/01/2027"
+    },
+    {
+      "nome": "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
+      "inicio": "01/01/2027",
+      "fim": "30/01/2027"
+    },
+    {
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "inicio": "01/01/2027",
+      "fim": "30/01/2027"
+    },
+    {
+      "nome": "TEN CEL PATARO",
+      "inicio": "01/01/2027",
+      "fim": "15/01/2027"
+    },
+    {
+      "nome": "MAJ PATRÍCIA VIDAL",
+      "inicio": "02/01/2027",
+      "fim": "16/01/2027"
+    },
+    {
+      "nome": "MAJ FERNANDO CORREIA CRUZ",
+      "inicio": "16/01/2027",
+      "fim": "30/01/2027"
+    },
+    {
+      "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+      "inicio": "16/01/2027",
+      "fim": "30/01/2027"
+    },
+    {
+      "nome": "MAJ JANE",
+      "inicio": "22/01/2027",
+      "fim": "31/01/2027"
+    },
+    {
+      "nome": "CEL RICARDO CARVALHO",
+      "inicio": "01/02/2027",
+      "fim": "02/03/2027"
+    },
+    {
+      "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+      "inicio": "01/02/2027",
+      "fim": "15/02/2027"
+    },
+    {
+      "nome": "TEN CEL LADISLAU",
+      "inicio": "15/02/2027",
+      "fim": "02/03/2027"
+    },
+    {
+      "nome": "TEN CEL PATARO",
+      "inicio": "16/02/2027",
+      "fim": "02/03/2027"
+    },
+    {
+      "nome": "TEN CEL LADISLAU",
+      "inicio": "01/07/2027",
+      "fim": "15/07/2027"
+    }
   ]
 }

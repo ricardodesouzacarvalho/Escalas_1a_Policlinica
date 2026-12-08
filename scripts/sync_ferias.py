@@ -124,11 +124,19 @@ def resolve_contato(nome_guerra, contatos):
     """Tenta achar, em contatos.json, o único cadastro cujo nome completo
     contém todas as palavras do nome de guerra do Trello. Retorna
     (nome_completo, posto) do cadastro se achar exatamente um; None, None
-    caso contrário (sem cadastro ainda, ou nome de guerra ambíguo)."""
+    caso contrário (sem cadastro ainda, ou nome de guerra ambíguo).
+
+    Exige pelo menos 2 palavras no nome de guerra: um primeiro nome isolado
+    (ex: "ALEXANDRE") é comum demais para identificar alguém com confiança --
+    mesmo que hoje exista só um cadastro com esse nome, é coincidência, não
+    identificação (já aconteceu: "Nome de Guerra: ALEXANDRE" de um militar
+    colou no único "ALEXANDRE ..." de contatos.json, que era outra pessoa)."""
     palavras_card = set(norm_key(nome_guerra).split())
+    if len(palavras_card) < 2:
+        return None, None
     candidatos = [
         c for c in contatos
-        if palavras_card and palavras_card <= set(norm_key(c["nome"]).split())
+        if palavras_card <= set(norm_key(c["nome"]).split())
     ]
     if len(candidatos) == 1:
         return candidatos[0]["nome"], candidatos[0]["posto"]
@@ -173,8 +181,21 @@ def parse_board(board, contatos):
             "fim": iso_to_br_date(card["due"]),
         })
 
-    periodos.sort(key=lambda p: (datetime.strptime(p["inicio"], "%d/%m/%Y"), p["nome"]))
-    return periodos, avisos
+    # Dois cartões diferentes podem descrever o mesmo período (observado no
+    # quadro real: a mesma pessoa com um cartão igual em duas listas de mês
+    # diferentes) -- se o nome resolvido e as duas datas são idênticos, é o
+    # mesmo período repetido, não dois períodos distintos.
+    vistos = set()
+    periodos_unicos = []
+    for p in periodos:
+        chave = (p["nome"], p["inicio"], p["fim"])
+        if chave in vistos:
+            continue
+        vistos.add(chave)
+        periodos_unicos.append(p)
+
+    periodos_unicos.sort(key=lambda p: (datetime.strptime(p["inicio"], "%d/%m/%Y"), p["nome"]))
+    return periodos_unicos, avisos
 
 
 def main():
