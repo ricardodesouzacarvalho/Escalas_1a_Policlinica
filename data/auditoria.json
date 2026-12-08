@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-08T18:48:42Z",
+  "geradoEm": "2026-12-08T19:04:35Z",
   "vigente": "2026-12",
   "resumo": {
     "alta": 1,
@@ -9,10 +9,10 @@
   "achados": [
     {
       "severidade": "alta",
-      "tipo": "feriado_sem_cobertura",
-      "escalaId": "oficial",
-      "data": "25/12/2026",
-      "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
+      "tipo": "dia_sem_profissional",
+      "escalaId": "assistencial",
+      "data": "31/12/2026",
+      "descricao": "Assistencial: 31/12/2026 (quinta-feira) está sem nenhum profissional lançado.",
       "mes": "2026-12"
     },
     {
@@ -20,7 +20,7 @@
       "escalaId": null,
       "data": "31/12/2026",
       "severidade": "media",
-      "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
+      "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
       "mes": "2026-12"
     }
   ],
@@ -36,10 +36,10 @@
       "achados": [
         {
           "severidade": "alta",
-          "tipo": "feriado_sem_cobertura",
-          "escalaId": "oficial",
-          "data": "25/12/2026",
-          "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
+          "tipo": "dia_sem_profissional",
+          "escalaId": "assistencial",
+          "data": "31/12/2026",
+          "descricao": "Assistencial: 31/12/2026 (quinta-feira) está sem nenhum profissional lançado.",
           "mes": "2026-12"
         },
         {
@@ -47,7 +47,7 @@
           "escalaId": null,
           "data": "31/12/2026",
           "severidade": "media",
-          "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
+          "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
           "mes": "2026-12"
         }
       ]

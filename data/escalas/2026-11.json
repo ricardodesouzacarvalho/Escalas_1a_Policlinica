@@ -1,7 +1,7 @@
 {
   "id": "2026-11",
   "competencia": "Novembro/2026",
-  "atualizadoEm": "2026-12-08T16:20:22Z",
+  "atualizadoEm": "2026-12-08T19:04:26Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1DfpvDzd5cr31Xlbeb-xU32j6uXgPFpc2ZV7dRN1sYqM"
@@ -2623,5 +2623,6 @@
         }
       ]
     }
-  ]
+  ],
+  "alteracoes": []
 }
