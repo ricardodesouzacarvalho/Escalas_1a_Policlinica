@@ -6,9 +6,21 @@
     "whatsapp": ""
   },
   {
+    "id": "alessandra_pequeno_de_campos_saldanha",
+    "posto": "CAP",
+    "nome": "ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+    "whatsapp": ""
+  },
+  {
     "id": "alexandre_magno_xavier_santana",
     "posto": "TEN CEL",
     "nome": "ALEXANDRE MAGNO XAVIER SANTANA",
+    "whatsapp": ""
+  },
+  {
+    "id": "alexandre_sergio_nogueira_de_almeida",
+    "posto": "SUBTEN",
+    "nome": "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
     "whatsapp": ""
   },
   {
@@ -42,6 +54,12 @@
     "whatsapp": ""
   },
   {
+    "id": "angelica_de_moraes_vilas-boas",
+    "posto": "SUBTEN",
+    "nome": "ANGÉLICA DE MORAES VILAS-BÔAS",
+    "whatsapp": ""
+  },
+  {
     "id": "barbara_silva_do_vale",
     "posto": "TEN CEL",
     "nome": "BÁRBARA SILVA DO VALE",
@@ -54,9 +72,27 @@
     "whatsapp": ""
   },
   {
+    "id": "carlos_dos_santos_garcia",
+    "posto": "SUBTEN",
+    "nome": "CARLOS DOS SANTOS GARCIA",
+    "whatsapp": ""
+  },
+  {
+    "id": "carlos_junior_ramos_daflon",
+    "posto": "MAJ",
+    "nome": "CARLOS JÚNIOR RAMOS DAFLON",
+    "whatsapp": ""
+  },
+  {
     "id": "carlos_ronaldo_viana_da_costa",
     "posto": "2° SGT",
     "nome": "CARLOS RONALDO VIANA DA COSTA",
+    "whatsapp": ""
+  },
+  {
+    "id": "christielle_souza_torres_tomaz_dos_santos",
+    "posto": "2° SGT",
+    "nome": "CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
     "whatsapp": ""
   },
   {
@@ -117,6 +153,12 @@
     "id": "frank_ronald_moreira_costa",
     "posto": "TEN CEL",
     "nome": "FRANK RONALD MOREIRA COSTA",
+    "whatsapp": ""
+  },
+  {
+    "id": "gie_pires_mendonca_morais",
+    "posto": "SUBTEN",
+    "nome": "GIE PIRES MENDONÇA MORAIS",
     "whatsapp": ""
   },
   {
@@ -198,15 +240,33 @@
     "whatsapp": ""
   },
   {
+    "id": "luiza_carla_da_silva_bernardes_bastos",
+    "posto": "1° SGT",
+    "nome": "LUIZA CARLA DA SILVA BERNARDES BASTOS",
+    "whatsapp": ""
+  },
+  {
     "id": "marcos_antonio_melo_das_chagas",
     "posto": "2° SGT",
     "nome": "MARCOS ANTÔNIO MELO DAS CHAGAS",
     "whatsapp": ""
   },
   {
+    "id": "mary_joice_lopes_da_silva",
+    "posto": "2° SGT",
+    "nome": "MARY JOICE LOPES DA SILVA",
+    "whatsapp": ""
+  },
+  {
     "id": "michelle_quima_da_silva",
     "posto": "SUBTEN",
     "nome": "MICHELLE QUIMA DA SILVA",
+    "whatsapp": ""
+  },
+  {
+    "id": "monalisa_de_araujo_rodrigues_caetano",
+    "posto": "1° SGT",
+    "nome": "MONALISA DE ARAÚJO RODRIGUES CAETANO",
     "whatsapp": ""
   },
   {
@@ -219,6 +279,18 @@
     "id": "patricia_andrade_golfetto",
     "posto": "SUBTEN",
     "nome": "PATRÍCIA ANDRADE GOLFETTO",
+    "whatsapp": ""
+  },
+  {
+    "id": "patricia_gondim_franco",
+    "posto": "2° SGT",
+    "nome": "PATRÍCIA GONDIM FRANCO",
+    "whatsapp": ""
+  },
+  {
+    "id": "patricia_vidal_lopes_hanle",
+    "posto": "MAJ",
+    "nome": "PATRÍCIA VIDAL LOPES HANLE",
     "whatsapp": ""
   },
   {
