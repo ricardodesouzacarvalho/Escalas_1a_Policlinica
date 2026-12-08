@@ -11,7 +11,9 @@ para quem já tinha conferido a escala perceber a mudança.
 Os registros antigos são mantidos (até LIMITE); a primeira publicação de
 um mês não gera registros.
 """
-from comum import pessoa_key
+import re
+
+from comum import norm_key, pessoa_key
 
 LIMITE = 400
 
@@ -40,6 +42,10 @@ def _rotulos(sc, day):
     return out
 
 
+def _so_letras(t):
+    return re.sub(r'[^A-Z0-9]+', ' ', norm_key(t)).strip() if t else None
+
+
 def comparar(antigo, novo, em):
     """Lista de alterações entre duas versões do mesmo mês."""
     if not antigo or antigo.get("id") != novo.get("id"):
@@ -56,7 +62,7 @@ def comparar(antigo, novo, em):
             dv, dn = dias_v.get(data), dias_n.get(data)
             base = {"em": em, "escala": sc["id"], "escalaLabel": sc["label"], "data": data}
             fv, fn = (dv or {}).get("feriado"), (dn or {}).get("feriado")
-            if fv != fn:
+            if _so_letras(fv) != _so_letras(fn):  # ignora só pontuação ("FERIADO - NATAL")
                 regs.append({**base, "tipo": "feriado", "antes": fv, "depois": fn})
             pv, pn = _rotulos(sv, dv), _rotulos(sc, dn)
             for k in sorted(pn.keys() - pv.keys()):

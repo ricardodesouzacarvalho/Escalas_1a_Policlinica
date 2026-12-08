@@ -85,7 +85,13 @@ def clean_text(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+# Prefixo de quadro/especialidade antes do posto (ex: "QOS/Méd/08 MAJ ...",
+# "QOS/Méd/ 00 TEN CEL ...") -- não faz parte do nome usado nas escalas.
+QUADRO_RE = re.compile(r'^\s*Q[A-Z]{1,5}\s*/\s*[^\s/]+\s*/\s*\d*\s+', re.IGNORECASE)
+
+
 def strip_rg(t):
+    t = QUADRO_RE.sub('', t)
     return RG_RE.sub('', t).strip().rstrip(',').strip()
 
 

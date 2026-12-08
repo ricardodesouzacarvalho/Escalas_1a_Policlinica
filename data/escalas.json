@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T19:04:35Z",
+  "atualizadoEm": "2026-12-08T19:05:55Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -992,7 +992,48 @@
         {
           "d": "31/12/2026",
           "wd": "quinta-feira",
-          "r": []
+          "r": [
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              3
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              3
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
+              3
+            ]
+          ]
         }
       ]
     },
@@ -1369,7 +1410,7 @@
           ],
           "b": [
             {
-              "n": "QOS/Méd/08 MAJ JANE CLARICE DE FARIA RAMOS"
+              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
             }
           ]
         },
@@ -1720,7 +1761,7 @@
           "d": "25/12/2026",
           "wd": "sexta-feira",
           "r": [],
-          "feriado": "FERIADO NATAL"
+          "feriado": "FERIADO - NATAL"
         },
         {
           "d": "28/12/2026",
@@ -2699,7 +2740,7 @@
           "d": "25/12/2026",
           "wd": "sexta-feira",
           "t": [],
-          "feriado": "FERIADO NATAL"
+          "feriado": "FERIADO - NATAL"
         },
         {
           "d": "28/12/2026",
@@ -2998,97 +3039,7 @@
       "depois": "Sobreaviso"
     },
     {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "TEN CEL BÁRBARA SILVA DO VALE",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "CAP CARLA SILVA GAMA",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "2° SGT CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "CAP FERNANDA PEREIRA BARBOZA",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-      "antes": "Manhã"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "TEN CEL RENATA MALVEZZI MALDONADO",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
-      "escala": "assistencial",
-      "escalaLabel": "Assistencial",
-      "data": "31/12/2026",
-      "tipo": "saiu",
-      "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-      "antes": "Manhã e Tarde"
-    },
-    {
-      "em": "2026-12-08T19:04:35Z",
+      "em": "2026-12-08T19:05:55Z",
       "escala": "oficial",
       "escalaLabel": "Oficial de Dia",
       "data": "25/12/2026",
@@ -3097,7 +3048,7 @@
       "depois": null
     },
     {
-      "em": "2026-12-08T19:04:35Z",
+      "em": "2026-12-08T19:05:55Z",
       "escala": "oficial",
       "escalaLabel": "Oficial de Dia",
       "data": "25/12/2026",
@@ -3106,12 +3057,12 @@
       "depois": "Oficial de Dia"
     },
     {
-      "em": "2026-12-08T19:04:35Z",
+      "em": "2026-12-08T19:05:55Z",
       "escala": "oficial",
       "escalaLabel": "Oficial de Dia",
       "data": "25/12/2026",
       "tipo": "entrou",
-      "nome": "QOS/Méd/08 MAJ JANE CLARICE DE FARIA RAMOS",
+      "nome": "MAJ JANE CLARICE DE FARIA RAMOS",
       "depois": "Sobreaviso"
     }
   ]
