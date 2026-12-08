@@ -1,40 +1,22 @@
 {
-  "geradoEm": "2026-12-08T19:05:46Z",
+  "geradoEm": "2026-12-08T19:09:13Z",
   "vigente": "2026-12",
   "resumo": {
     "alta": 0,
-    "media": 1,
+    "media": 0,
     "baixa": 0
   },
-  "achados": [
-    {
-      "tipo": "feriado_fora_calendario",
-      "escalaId": null,
-      "data": "31/12/2026",
-      "severidade": "media",
-      "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
-      "mes": "2026-12"
-    }
-  ],
+  "achados": [],
   "meses": [
     {
       "id": "2026-12",
       "competencia": "Dezembro/2026",
       "resumo": {
         "alta": 0,
-        "media": 1,
+        "media": 0,
         "baixa": 0
       },
-      "achados": [
-        {
-          "tipo": "feriado_fora_calendario",
-          "escalaId": null,
-          "data": "31/12/2026",
-          "severidade": "media",
-          "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
-          "mes": "2026-12"
-        }
-      ]
+      "achados": []
     },
     {
       "id": "2026-11",

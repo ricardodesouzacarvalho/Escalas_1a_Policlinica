@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T19:05:55Z",
+  "atualizadoEm": "2026-12-08T19:09:12Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2501,8 +2501,13 @@
         {
           "d": "31/12/2026",
           "wd": "quinta-feira",
-          "t": [],
-          "feriado": "FERIADO"
+          "t": [
+            "SUBTEN REGINA CARDOSO",
+            "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
         }
       ]
     },
@@ -3064,6 +3069,60 @@
       "tipo": "entrou",
       "nome": "MAJ JANE CLARICE DE FARIA RAMOS",
       "depois": "Sobreaviso"
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "feriado",
+      "antes": "FERIADO",
+      "depois": null
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "3° SGT FABIANE TAUBE MARQUES",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN REGINA CARDOSO",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T19:09:12Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "1° SGT VANESSA PAES LEME DE LUCA",
+      "depois": "Equipe do dia"
     }
   ]
 }
