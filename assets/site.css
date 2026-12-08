@@ -145,6 +145,10 @@
     margin-left:4px;background:#FBE4E4;color:var(--red-600);transition:.15s;text-decoration:none}
   .alert-btn:hover{background:var(--red-600);color:#fff;transform:scale(1.08)}
   .alert-btn svg{width:13px;height:13px}
+  .alert-mini{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;margin-left:1px;
+    background:#FBE4E4;color:var(--red-600);text-decoration:none;transition:.15s}
+  .alert-mini:hover{background:var(--red-600);color:#fff}
+  .alert-mini svg{width:10px;height:10px}
 
   /* pair layout (Permanência / Oficial de Dia) */
   .pair-sec{padding:7px 14px;border-bottom:1px solid var(--line)}
@@ -187,7 +191,7 @@
 
   @media print{
     body{background:#fff}
-    .toolbar,.chipbar,.btn-print,.srcbar,.pagenav,.legend .hint,.wa-btn,.alert-btn{display:none!important}
+    .toolbar,.chipbar,.btn-print,.srcbar,.pagenav,.legend .hint,.wa-btn,.alert-btn,.alert-mini{display:none!important}
     .hero{box-shadow:none;border-bottom:3px solid var(--gold-600)}
     .card,.prof,.dcard{break-inside:avoid;box-shadow:none;border-color:#ccc}
     .card:hover,.dcard:hover{transform:none}

@@ -139,11 +139,14 @@ function waButton(phoneRaw,personName){
    escala) com a mensagem já iniciada com militar, data e escala. */
 const SAD_WHATSAPP="5521985969304";
 const ALERT_ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`;
-function alertButton(personName,dateStr,escLabel){
-  if(!dateStr)return "";
+function alertHref(personName,dateStr,escLabel){
   const onde=escLabel?` (${escLabel})`:"";
   const text=encodeURIComponent(`Olá! Gostaria de reportar inconsistência na escala do ${personName}, ${dateStr}${onde}, que se segue: `);
-  const href=`https://wa.me/${SAD_WHATSAPP}?text=${text}`;
+  return `https://wa.me/${SAD_WHATSAPP}?text=${text}`;
+}
+function alertButton(personName,dateStr,escLabel){
+  if(!dateStr)return "";
+  const href=alertHref(personName,dateStr,escLabel);
   return `<a class="alert-btn" href="${esc(href)}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(personName)} em ${esc(dateStr)}" aria-label="Reportar inconsistência na escala de ${esc(personName)} em ${esc(dateStr)}" onclick="event.stopPropagation()">${ALERT_ICON}</a>`;
 }
 
@@ -540,7 +543,9 @@ function renderProf(sc,q){
       if(it.meta&&it.meta.type==="shift")badge=(it.meta.s&M?'<span class="mini m">M</span>':'')+(it.meta.s&T?'<span class="mini t">T</span>':'');
       else if(it.meta&&it.meta.type==="role")badge=`<span class="mini ${it.meta.cls}">${esc(it.meta.cls==="a"?sc.cols[0].slice(0,4):sc.cols[1].slice(0,4))}</span>`;
       const p=feriasEm(full,it.d);
-      return `<span class="dtag${p?" fer":""}"${p?` title="De férias de ${esc(p.inicio)} a ${esc(p.fim)} (Trello)"`:""}><span class="dd">${dd(it.d)}</span>${badge}</span>`;
+      const coluna=it.meta&&it.meta.type==="role"?sc.cols[it.meta.cls==="a"?0:1]:"";
+      const alerta=`<a class="alert-mini" href="${esc(alertHref(r.full,it.d,juntaRotulo(sc.label,coluna)))}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(r.full)} em ${esc(it.d)}" aria-label="Reportar inconsistência na escala de ${esc(r.full)} em ${esc(it.d)}">${ALERT_ICON}</a>`;
+      return `<span class="dtag${p?" fer":""}"${p?` title="De férias de ${esc(p.inicio)} a ${esc(p.fim)} (Trello)"`:""}><span class="dd">${dd(it.d)}</span>${badge}${alerta}</span>`;
     }).join("");
     return `<div class="prof"><div class="prof-head"><span class="rank ${r.cls}">${esc(r.label||"—")}</span>
       <span class="name">${esc(r.rest)}</span>${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
