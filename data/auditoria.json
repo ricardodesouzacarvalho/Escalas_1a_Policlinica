@@ -1,132 +1,22 @@
 {
-  "geradoEm": "2026-12-08T16:49:21Z",
+  "geradoEm": "2026-12-08T16:52:45Z",
   "vigente": "2026-12",
   "resumo": {
-    "alta": 6,
+    "alta": 0,
     "media": 0,
     "baixa": 0
   },
-  "achados": [
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "enfermagem",
-      "data": "16/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 16/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "enfermagem",
-      "data": "18/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 18/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "enfermagem",
-      "data": "23/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 23/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "assistencial",
-      "data": "25/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Assistencial em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "enfermagem",
-      "data": "25/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "enfermagem",
-      "data": "30/12/2026",
-      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 30/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    }
-  ],
+  "achados": [],
   "meses": [
     {
       "id": "2026-12",
       "competencia": "Dezembro/2026",
       "resumo": {
-        "alta": 6,
+        "alta": 0,
         "media": 0,
         "baixa": 0
       },
-      "achados": [
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "enfermagem",
-          "data": "16/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 16/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "enfermagem",
-          "data": "18/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 18/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "enfermagem",
-          "data": "23/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 23/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "assistencial",
-          "data": "25/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Assistencial em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "enfermagem",
-          "data": "25/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "conflito_ferias",
-          "escalaId": "enfermagem",
-          "data": "30/12/2026",
-          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 30/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
-          "mes": "2026-12"
-        }
-      ]
+      "achados": []
     },
     {
       "id": "2026-11",
