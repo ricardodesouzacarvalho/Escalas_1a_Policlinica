@@ -30,24 +30,32 @@
     </button>
   </div>
 
-  <div class="chipbar"><div class="chipbar-inner" id="chipbar"></div></div>
+  <div class="chipbar">
+    <div class="chipbar-inner monthbar" id="monthbar" role="group" aria-label="Mês da escala"></div>
+    <div class="chipbar-inner" id="chipbar" role="group" aria-label="Tipo de escala"></div>
+  </div>
 </header>
 
 <nav class="pagenav" aria-label="Navegação entre páginas">
   <div class="pagenav-inner">
     <a href="index.html" class="active">🏠 Escalas</a>
     <a href="correcoes.html">📋 Correções do dia</a>
-    <a href="auditoria.html">🔍 Auditoria<span class="badge-alert" id="audit-badge" style="display:none"></span></a>
+    <a href="auditoria.html" id="nav-auditoria">🔍 Auditoria<span class="badge-alert" id="audit-badge" style="display:none"></span></a>
   </div>
 </nav>
 
 <div class="srcbar" id="srcbar"></div>
+<div class="alertbar" id="alertbar" hidden></div>
 
 <div class="toolbar">
   <label class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-    <input id="q" type="search" placeholder="Buscar por profissional, patente ou data…" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar por profissional, patente ou data…" autocomplete="off" aria-label="Buscar">
   </label>
+  <div class="field">
+    <label for="sel-mes">Mês</label>
+    <select id="sel-mes"></select>
+  </div>
   <div class="field">
     <label for="sel-tipo">Tipo de Escala</label>
     <select id="sel-tipo"></select>
@@ -71,20 +79,26 @@
 <script>
 /* ============================================================
    Site estático: os dados NÃO estão fixos no código. Eles vêm de
-   data/escalas.json (gerado a partir do Google Docs mantido pela
-   administração) e data/contatos.json (telefones para WhatsApp).
+   data/escalas/index.json (lista de meses) + data/escalas/<AAAA-MM>.json
+   (gerados a partir do Google Docs mantido pela administração),
+   data/ferias.json (Trello) e data/contatos.json (WhatsApp).
    Layouts suportados: 'shift' (M/T) · 'team' (equipe) · 'pair' (2 colunas)
    ============================================================ */
 const M=1,T=2;
 
+let MESES=[];          // [{id, competencia, arquivo}], mais recente primeiro
+const MES_CACHE={};    // id -> dados do mês já carregados
 let SCHEDULES=[];
 let byId={};
-let CONTACTS=[];
 let META={};
+let CONTACT_BY_KEY={};
 let FERIAS={atualizadoEm:null,linkQuadro:null,periodos:[]};
+let FERIAS_BY_KEY=new Map();
 
 /* ---------- HELPERS ---------- */
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||"")?esc(u):"";
 
 const RANKS=[
   [/^TEN\s+CEL\b/i,"TEN CEL","r-tc"],
@@ -105,28 +119,65 @@ function rank(nameRaw){
   }
   return {label:"",cls:"r-sgt",rest:n,full:n};
 }
+const pkey=nameRaw=>norm(rank(nameRaw).rest);
 
-let CONTACT_BY_KEY={};
-function contactFor(restName){
-  return CONTACT_BY_KEY[norm(restName)];
-}
+function contactFor(restName){return CONTACT_BY_KEY[norm(restName)];}
 function waHref(phoneRaw,personName){
   const digits=(phoneRaw||"").replace(/\D/g,"");
   if(!digits)return null;
   const text=encodeURIComponent(`Olá, ${personName} — sobre a escala de serviço da 1ª Policlínica.`);
   return `https://wa.me/${digits}?text=${text}`;
 }
-const WA_ICON=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.4 0-.4.3-.8.2-.2.3-.4.1-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9 1-.9 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 3 4.7 4.1 2.3 1 2.3.6 2.7.5.4-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3zm-5.5 6.5h0c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.9 15.4 3.5 13.7 3.5 12c0-4.7 3.8-8.5 8.5-8.5 2.3 0 4.4.9 6 2.5 1.6 1.6 2.5 3.7 2.5 6 0 4.7-3.8 8.5-8.5 8.5zm7.1-15.6C17.4 3.6 14.8 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12c0 1.7.4 3.4 1.3 4.8L2.5 21.5l4.8-1.3c1.4.8 3 1.2 4.7 1.2h0c5.2 0 9.5-4.3 9.5-9.5 0-2.5-1-4.9-2.9-6.6z"/></svg>`;
+const WA_ICON=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.4 0-.4.3-.8.2-.2.3-.4.1-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9 1-.9 2.3 0 1.4 1 2.7 1.2 2.9.2.2 1.9 3 4.7 4.1 2.3 1 2.3.6 2.7.5.4-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3zm-5.5 6.5h0c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.9 15.4 3.5 13.7 3.5 12c0-4.7 3.8-8.5 8.5-8.5 2.3 0 4.4.9 6 2.5 1.6 1.6 2.5 3.7 2.5 6 0 4.7-3.8 8.5-8.5 8.5zm7.1-15.6C17.4 3.6 14.8 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12c0 1.7.4 3.4 1.3 4.8L2.5 21.5l4.8-1.3c1.4.8 3 1.2 4.7 1.2h0c5.2 0 9.5-4.3 9.5-9.5 0-2.5-1-4.9-2.9-6.6z"/></svg>`;
 function waButton(phoneRaw,personName){
   const href=waHref(phoneRaw,personName);
   if(!href)return "";
-  return `<a class="wa-btn" href="${href}" target="_blank" rel="noopener" title="Chamar ${personName} no WhatsApp" onclick="event.stopPropagation()">${WA_ICON}</a>`;
+  return `<a class="wa-btn" href="${esc(href)}" target="_blank" rel="noopener" title="Chamar ${esc(personName)} no WhatsApp" aria-label="WhatsApp de ${esc(personName)}" onclick="event.stopPropagation()">${WA_ICON}</a>`;
 }
-function rankHTML(nameRaw){
+
+/* ---------- FÉRIAS x ESCALA ---------- */
+function brDateToJs(s){const [d,m,y]=s.split("/").map(Number);return new Date(y,m-1,d);}
+function periodoAtivo(p,hoje){const h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());return p._ini<=h&&h<=p._fim;}
+function indexFerias(){
+  FERIAS_BY_KEY=new Map();
+  (FERIAS.periodos||[]).forEach(p=>{
+    try{p._ini=brDateToJs(p.inicio);p._fim=brDateToJs(p.fim);}catch(e){return;}
+    const k=pkey(p.nome);
+    if(!FERIAS_BY_KEY.has(k))FERIAS_BY_KEY.set(k,[]);
+    FERIAS_BY_KEY.get(k).push(p);
+  });
+}
+/* Período de férias que cobre esta pessoa nesta data (ou null). */
+function feriasEm(nameRaw,dateStr){
+  const arr=FERIAS_BY_KEY.get(pkey(nameRaw));
+  if(!arr||!dateStr)return null;
+  const d=brDateToJs(dateStr);
+  return arr.find(p=>p._ini<=d&&d<=p._fim)||null;
+}
+function ferFlag(nameRaw,dateStr){
+  const p=feriasEm(nameRaw,dateStr);
+  return p?`<span class="fer-flag" title="Escalado(a), mas de férias de ${esc(p.inicio)} a ${esc(p.fim)} segundo o Trello">FÉRIAS</span>`:"";
+}
+const ferCls=(nameRaw,dateStr)=>feriasEm(nameRaw,dateStr)?" on-leave":"";
+/* Todos os lançamentos do mês selecionado de quem está de férias. */
+function conflitosDoMes(){
+  const out=[];
+  SCHEDULES.forEach(sc=>sc.days.forEach(day=>{
+    const vistos=new Set();
+    dayNames(sc,day).forEach(n=>{
+      const k=pkey(n);if(vistos.has(k))return;
+      const p=feriasEm(n,day.d);
+      if(p){vistos.add(k);out.push({n,d:day.d,sc,p});}
+    });
+  }));
+  return out;
+}
+
+function rankHTML(nameRaw,dateStr){
   const r=rank(nameRaw);
   const c=contactFor(r.rest);
   const wa=c?waButton(c.whatsapp,r.full):"";
-  return `<span class="rank ${r.cls}">${r.label||"—"}</span><span class="name">${r.rest}</span>${wa}`;
+  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${ferFlag(nameRaw,dateStr)}${wa}`;
 }
 const dd=d=>d.slice(0,5);
 
@@ -137,11 +188,19 @@ function dayNames(sc,day){
 }
 function dayBlob(sc,day){return norm(day.d+" "+day.wd+" "+dayNames(sc,day).join(" "));}
 
-function brDateToJs(s){const [d,m,y]=s.split("/").map(Number);return new Date(y,m-1,d);}
-function periodoAtivo(p,hoje){const h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());return brDateToJs(p.inicio)<=h&&h<=brDateToJs(p.fim);}
-
-/* ---------- STATE ---------- */
-const state={sched:"geral",view:"day",q:""};
+/* ---------- STATE (refletido no endereço: #mes=AAAA-MM&escala=id) ---------- */
+const state={mes:null,sched:"painel",view:"day",q:"",feriasTodos:false};
+function readHash(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  return {mes:h.get("mes"),escala:h.get("escala")};
+}
+function writeHash(){
+  const h=new URLSearchParams();
+  if(state.mes)h.set("mes",state.mes);
+  if(state.sched&&state.sched!=="painel")h.set("escala",state.sched);
+  const s="#"+h.toString();
+  if(location.hash!==s)history.replaceState(null,"",s);
+}
 
 /* ---------- CHIPS + SELECT ---------- */
 function distinctCalendarDays(){
@@ -150,107 +209,160 @@ function distinctCalendarDays(){
 const BASE_IDS=["assistencial","permanencia","administrativo","enfermagem"];
 const BASE_LABELS={assistencial:"Assistência",permanencia:"Permanência",administrativo:"Administrativo",enfermagem:"Enfermagem"};
 
+/* Mês vigente: o mês de hoje, se publicado; senão o mais recente que já começou. */
+function mesVigente(){
+  if(!MESES.length)return null;
+  const h=new Date();const atual=`${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,"0")}`;
+  const ids=MESES.map(m=>m.id).sort();
+  if(ids.includes(atual))return atual;
+  const passados=ids.filter(i=>i<=atual);
+  return passados.length?passados[passados.length-1]:ids[0];
+}
+
+function buildMonthChrome(){
+  const vig=mesVigente();
+  const mesesAsc=[...MESES].sort((a,b)=>a.id.localeCompare(b.id));
+  document.getElementById("monthbar").innerHTML=`<span class="bar-lbl">Mês</span>`+mesesAsc.map(m=>
+    `<button class="tchip mchip" data-mes="${esc(m.id)}" aria-pressed="false"><span>${esc(m.competencia)}</span>${m.id===vig?`<span class="cnt">vigente</span>`:""}</button>`).join("");
+  document.getElementById("sel-mes").innerHTML=mesesAsc.map(m=>
+    `<option value="${esc(m.id)}">${esc(m.competencia)}${m.id===vig?" (vigente)":""}</option>`).join("");
+  document.querySelectorAll(".mchip").forEach(b=>b.onclick=()=>setMes(b.dataset.mes));
+  document.getElementById("sel-mes").onchange=e=>setMes(e.target.value);
+}
+
+function feriasDoMes(){
+  if(!state.mes)return FERIAS.periodos||[];
+  const [y,m]=state.mes.split("-").map(Number);
+  const ini=new Date(y,m-1,1),fim=new Date(y,m,0);
+  return (FERIAS.periodos||[]).filter(p=>p._ini&&p._ini<=fim&&p._fim>=ini);
+}
+
 function buildChrome(){
-  const chips=[["geral","GERAL",distinctCalendarDays()],
-    ["global","GLOBAL",globalDates().length],
+  const chips=[["painel","PAINEL",SCHEDULES.length],
+    ["geral","GERAL",globalDates().length],
     ...SCHEDULES.map(s=>[s.id,s.label.toUpperCase(),s.days.length]),
-    ["ferias","FÉRIAS",FERIAS.periodos.length]];
-  document.getElementById("chipbar").innerHTML=chips.map(([id,lbl,c])=>
-    `<button class="tchip" data-sched="${id}"><span>${lbl}</span><span class="cnt">${c}</span></button>`).join("");
+    ["ferias","FÉRIAS",feriasDoMes().length]];
+  document.getElementById("chipbar").innerHTML=`<span class="bar-lbl">Escala</span>`+chips.map(([id,lbl,c])=>
+    `<button class="tchip" data-sched="${esc(id)}" aria-pressed="false"><span>${esc(lbl)}</span><span class="cnt">${c}</span></button>`).join("");
   document.getElementById("sel-tipo").innerHTML=chips.map(([id,lbl,c])=>
-    `<option value="${id}">${id==="geral"?"Geral — todas":id==="ferias"?"Férias":id==="global"?"Global — todas as funções":(byId[id].short||byId[id].label)} (${c})</option>`).join("");
-  document.querySelectorAll(".tchip").forEach(b=>b.onclick=()=>setSched(b.dataset.sched));
+    `<option value="${esc(id)}">${id==="painel"?"Painel — resumo do mês":id==="ferias"?"Férias":id==="geral"?"Geral — todas as funções do dia":esc(byId[id].short||byId[id].label)} (${c})</option>`).join("");
+  document.querySelectorAll("#chipbar .tchip").forEach(b=>b.onclick=()=>setSched(b.dataset.sched));
   document.getElementById("sel-tipo").onchange=e=>setSched(e.target.value);
 }
 
 function syncChrome(){
-  document.querySelectorAll(".tchip").forEach(b=>b.classList.toggle("active",b.dataset.sched===state.sched));
+  document.querySelectorAll("#chipbar .tchip").forEach(b=>{const on=b.dataset.sched===state.sched;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
+  document.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mes===state.mes;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   document.getElementById("sel-tipo").value=state.sched;
-  document.getElementById("seg-view").classList.toggle("hidden",state.sched==="geral"||state.sched==="ferias"||state.sched==="global");
+  document.getElementById("sel-mes").value=state.mes||"";
+  document.getElementById("seg-view").classList.toggle("hidden",state.sched==="painel"||state.sched==="ferias"||state.sched==="geral");
+}
+
+/* ---------- ALERTA DE FÉRIAS ---------- */
+function renderAlert(){
+  const el=document.getElementById("alertbar");
+  const conf=conflitosDoMes();
+  if(!conf.length){el.hidden=true;el.innerHTML="";return;}
+  const pessoas=new Set(conf.map(c=>pkey(c.n))).size;
+  el.hidden=false;
+  el.innerHTML=`<span>⚠️ <b>${conf.length} lançamento(s)</b> de <b>${pessoas} militar(es)</b> escalado(s) em período de férias em ${esc(META.competencia||"")} (marcados com <span class="fer-flag">FÉRIAS</span>).</span>
+    <button type="button" id="btn-ver-conf">Ver lista</button>`;
+  document.getElementById("btn-ver-conf").onclick=()=>{state.feriasTodos=false;setSched("ferias");};
 }
 
 /* ---------- STATS + LEGEND ---------- */
+const PRINT_HINT=`<span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
+const FER_LEG=`<span class="item"><span class="fer-flag">FÉRIAS</span> escalado(a) em período de férias</span>`;
 function renderStatsLegend(){
   const stats=document.getElementById("stats"), legend=document.getElementById("legend");
   const competencia=META.competencia||"—";
-  if(state.sched==="geral"){
+  if(state.sched==="painel"){
     let entries=0;
     SCHEDULES.forEach(s=>s.days.forEach(d=>entries+=dayNames(s,d).length));
-    stats.innerHTML=statCards([[SCHEDULES.length,"Escalas"],[distinctCalendarDays(),"Dias no mês"],[entries,"Designações"],[competencia,"Competência"]]);
+    stats.innerHTML=statCards([[SCHEDULES.length,"Escalas"],[distinctCalendarDays(),"Dias no mês"],[entries,"Designações"],[conflitosDoMes().length,"Escalados de férias"],[competencia,"Competência"]]);
     legend.innerHTML=`<span class="item hint">Selecione um tipo de escala nos chips acima ou clique em um cartão. Use a busca para localizar um profissional em todas as escalas.</span>`;
     return;
   }
   if(state.sched==="ferias"){
     const hoje=new Date();
-    const ativos=FERIAS.periodos.filter(p=>periodoAtivo(p,hoje)).length;
-    stats.innerHTML=statCards([[FERIAS.periodos.length,"Períodos"],[ativos,"De férias hoje"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> Em férias agora</span><span class="item"><span class="dot b"></span> Período futuro/encerrado</span>`;
+    const lista=feriasDoMes();
+    const ativos=lista.filter(p=>periodoAtivo(p,hoje)).length;
+    stats.innerHTML=statCards([[lista.length,"Períodos no mês"],[ativos,"De férias hoje"],[conflitosDoMes().length,"Escalados de férias"],[competencia,"Competência"]]);
+    legend.innerHTML=`<span class="item"><span class="dot a"></span> Em férias agora</span><span class="item"><span class="dot b"></span> Período futuro/encerrado</span>${FER_LEG}
+      <label class="item toggle"><input type="checkbox" id="chk-todos" ${state.feriasTodos?"checked":""}> Mostrar todos os períodos (${(FERIAS.periodos||[]).length})</label>`;
+    document.getElementById("chk-todos").onchange=e=>{state.feriasTodos=e.target.checked;render();};
     return;
   }
-  if(state.sched==="global"){
+  if(state.sched==="geral"){
     const days=globalDates();
     let entries=0;const profs=new Set();
-    BASE_IDS.forEach(id=>{const sc=byId[id];if(!sc)return;sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(norm(rank(n).rest));entries++;}));});
+    BASE_IDS.forEach(id=>{const sc=byId[id];if(!sc)return;sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(pkey(n));entries++;}));});
     stats.innerHTML=statCards([[days.length,"Dias"],[profs.size,"Profissionais"],[entries,"Designações"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span><span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
+    legend.innerHTML=`<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span>${FER_LEG}${PRINT_HINT}`;
     return;
   }
   const sc=byId[state.sched];
   const profs=new Set();let entries=0;
-  sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(norm(rank(n).rest));entries++;}));
+  sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(pkey(n));entries++;}));
   stats.innerHTML=statCards([[sc.days.length,"Dias de escala"],[profs.size,"Profissionais"],[entries,sc.unit],[competencia,"Competência"]]);
 
   if(sc.layout==="shift")
-    legend.innerHTML=`<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span><span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
+    legend.innerHTML=`<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span>${FER_LEG}${PRINT_HINT}`;
   else if(sc.layout==="pair")
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> ${sc.cols[0]}</span><span class="item"><span class="dot b"></span> ${sc.cols[1]}</span><span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
+    legend.innerHTML=`<span class="item"><span class="dot a"></span> ${esc(sc.cols[0])}</span><span class="item"><span class="dot b"></span> ${esc(sc.cols[1])}</span>${FER_LEG}${PRINT_HINT}`;
   else
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> Equipe do dia</span><span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
+    legend.innerHTML=`<span class="item"><span class="dot a"></span> Equipe do dia</span>${FER_LEG}${PRINT_HINT}`;
 }
-const statCards=arr=>arr.map(([n,l])=>`<div class="stat"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join("");
+const statCards=arr=>arr.map(([n,l])=>`<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join("");
 
 /* ---------- RENDER: content ---------- */
 function render(){
-  syncChrome();renderStatsLegend();
+  writeHash();
+  syncChrome();renderAlert();renderStatsLegend();
   const el=document.getElementById("content");
   const q=norm(state.q.trim());
-  if(state.sched==="geral"){el.innerHTML=renderDash(q);bindDash();return;}
+  if(state.sched==="painel"){el.innerHTML=renderDash(q);bindDash();return;}
   if(state.sched==="ferias"){el.innerHTML=renderFerias(q);return;}
-  if(state.sched==="global"){el.innerHTML=renderGlobal(q);return;}
+  if(state.sched==="geral"){el.innerHTML=renderGlobal(q);return;}
   const sc=byId[state.sched];
   el.innerHTML=state.view==="day"?renderDays(sc,q):renderProf(sc,q);
 }
 
-/* FÉRIAS (períodos, não dias) */
+/* FÉRIAS (períodos que tocam o mês selecionado) */
 function renderFerias(q){
-  if(!FERIAS.periodos.length){
+  const base=state.feriasTodos?(FERIAS.periodos||[]):feriasDoMes();
+  if(!base.length){
     return `<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      <div>Nenhum período de férias sincronizado ainda.</div>
-      ${FERIAS.linkQuadro?`<div style="margin-top:8px"><a href="${FERIAS.linkQuadro}" target="_blank" rel="noopener">Ver quadro no Trello ↗</a></div>`:""}
+      <div>${(FERIAS.periodos||[]).length?`Nenhum período de férias em ${esc(META.competencia||"")}.`:"Nenhum período de férias sincronizado ainda."}</div>
+      ${safeUrl(FERIAS.linkQuadro)?`<div style="margin-top:8px"><a href="${safeUrl(FERIAS.linkQuadro)}" target="_blank" rel="noopener">Ver quadro no Trello ↗</a></div>`:""}
     </div>`;
   }
   const hoje=new Date();
-  const items=FERIAS.periodos
-    .filter(p=>!q||norm(p.nome).includes(q))
-    .slice()
-    .sort((a,b)=>brDateToJs(a.inicio)-brDateToJs(b.inicio));
+  const conf=conflitosDoMes();
+  const confPorPessoa=new Map();
+  conf.forEach(c=>{const k=pkey(c.n);if(!confPorPessoa.has(k))confPorPessoa.set(k,[]);confPorPessoa.get(k).push(c);});
+  const items=base.filter(p=>!q||norm(p.nome).includes(q)).slice()
+    .sort((a,b)=>{const ca=confPorPessoa.has(pkey(a.nome))?0:1,cb=confPorPessoa.has(pkey(b.nome))?0:1;return ca-cb||a._ini-b._ini;});
   const cards=items.map(p=>{
     const ativo=periodoAtivo(p,hoje);
     const r=rank(p.nome);
     const c=contactFor(r.rest);
     const wa=c?waButton(c.whatsapp,r.full):"";
-    return `<div class="prof"><div class="prof-head">
+    const meus=(confPorPessoa.get(pkey(p.nome))||[]).filter(x=>x.p===p);
+    const confHTML=meus.length?`<div class="conf-list"><b>⚠️ Escalado(a) durante este período:</b>${meus.map(x=>`<span class="dtag fer">${esc(dd(x.d))} · ${esc(x.sc.label)}</span>`).join("")}</div>`:"";
+    return `<div class="prof${meus.length?" prof-conf":""}"><div class="prof-head">
       <span class="dot ${ativo?'a':'b'}"></span>
-      <span class="rank ${r.cls}">${r.label||"—"}</span><span class="name">${r.rest}</span>${wa}
-      <span class="badge-count">${ativo?"de férias agora":dd(p.inicio)+" – "+dd(p.fim)}</span>
+      <span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${wa}
+      <span class="badge-count">${ativo?"de férias agora":esc(dd(p.inicio))+" – "+esc(dd(p.fim))}</span>
       </div>
-      <div class="prof-days"><span class="dtag"><span class="dd">${p.inicio}</span> até <span class="dd">${p.fim}</span></span></div>
+      <div class="prof-days"><span class="dtag"><span class="dd">${esc(p.inicio)}</span> até <span class="dd">${esc(p.fim)}</span></span></div>
+      ${confHTML}
     </div>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
 }
 
-/* ---------- GLOBAL (todos os militares do dia, por função) ---------- */
+/* ---------- GERAL (todos os militares do dia, por função) ---------- */
 function globalDates(){
   const map=new Map();
   BASE_IDS.forEach(id=>{const sc=byId[id];if(!sc)return;sc.days.forEach(d=>{if(!map.has(d.d))map.set(d.d,d.wd);});});
@@ -262,7 +374,7 @@ function dayOf(scId,dateStr){
 }
 function buildAccFlags(dateStr){
   const flags=new Map();
-  const add=(name,label)=>{const k=norm(rank(name).rest);if(!flags.has(k))flags.set(k,[]);flags.get(k).push(label);};
+  const add=(name,label)=>{const k=pkey(name);if(!flags.has(k))flags.set(k,[]);flags.get(k).push(label);};
   const spa=dayOf("spa",dateStr);
   if(spa)spa.r.forEach(([n,s])=>add(n,"SPA "+((s&M&&s&T)?"M/T":s&M?"M":"T")));
   const of=dayOf("oficial",dateStr);
@@ -273,23 +385,22 @@ function buildAccFlags(dateStr){
   return flags;
 }
 function flagsHTML(flagsMap,name){
-  const arr=flagsMap.get(norm(rank(name).rest));
+  const arr=flagsMap.get(pkey(name));
   if(!arr||!arr.length)return "";
-  return arr.map(f=>`<span class="acc-flag">${f}</span>`).join("");
+  return arr.map(f=>`<span class="acc-flag">${esc(f)}</span>`).join("");
 }
-function pairSecGlobal(label,cls,arr,flagsMap,matched){
-  return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${label}</div>`+
-    arr.map(e=>{matched.add(norm(rank(e.n).rest));return `<div class="pair-row">${e.t?`<span class="time-tag">${e.t}</span>`:""}${rankHTML(e.n)}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
+function pairSecGlobal(label,cls,arr,flagsMap,matched,dateStr){
+  return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
+    arr.map(e=>{matched.add(pkey(e.n));return `<div class="pair-row${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr)}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
 }
 function renderGlobal(q){
   const days=globalDates();
   const cards=days.map(([dateStr,wd])=>{
     const blobParts=[dateStr,wd];
     BASE_IDS.forEach(id=>{const d=dayOf(id,dateStr);if(d)blobParts.push(dayNames(byId[id],d).join(" "));});
-    const spaDay0=dayOf("spa",dateStr);if(spaDay0)blobParts.push(spaDay0.r.map(x=>x[0]).join(" "));
-    const ofDay0=dayOf("oficial",dateStr);if(ofDay0)blobParts.push([...ofDay0.a.map(e=>e.n),...ofDay0.b.map(e=>e.n)].join(" "));
-    const blob=norm(blobParts.join(" "));
-    if(q&&!blob.includes(q))return "";
+    const spaDay=dayOf("spa",dateStr);if(spaDay)blobParts.push(spaDay.r.map(x=>x[0]).join(" "));
+    const ofDay=dayOf("oficial",dateStr);if(ofDay)blobParts.push([...ofDay.a.map(e=>e.n),...ofDay.b.map(e=>e.n)].join(" "));
+    if(q&&!norm(blobParts.join(" ")).includes(q))return "";
 
     const flags=buildAccFlags(dateStr);
     const matched=new Set();
@@ -299,54 +410,56 @@ function renderGlobal(q){
       const sc=byId[id],day=dayOf(id,dateStr);
       if(!sc)return "";
       if(!day)return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}</div><div class="gsec-empty">Sem lançamento</div></div>`;
+      if(day.feriado)return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}</div><div class="gsec-empty">★ ${esc(day.feriado)}</div></div>`;
       const names=dayNames(sc,day);total+=names.length;
       let body;
       if(sc.layout==="shift"){
-        body=`<ul class="roster">`+day.r.map(([n,s])=>{matched.add(norm(rank(n).rest));
-          return `<li>${rankHTML(n)}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
+        body=`<ul class="roster">`+day.r.map(([n,s])=>{matched.add(pkey(n));
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr)}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
         }).join("")+`</ul>`;
       }else if(sc.layout==="team"){
-        body=`<ul class="roster">`+day.t.map(n=>{matched.add(norm(rank(n).rest));
-          return `<li>${rankHTML(n)}${flagsHTML(flags,n)}</li>`;
+        body=`<ul class="roster">`+day.t.map(n=>{matched.add(pkey(n));
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr)}${flagsHTML(flags,n)}</li>`;
         }).join("")+`</ul>`;
       }else{
-        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched)+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched);
+        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched,dateStr)+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched,dateStr);
       }
       return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}<span class="gsec-cnt">${names.length}</span></div>${body}</div>`;
     }).join("");
 
     const extras=[];
-    const spaDay=dayOf("spa",dateStr);
-    if(spaDay)spaDay.r.forEach(([n])=>{if(!matched.has(norm(rank(n).rest)))extras.push({n,label:"SPA"});});
-    const ofDay=dayOf("oficial",dateStr);
+    if(spaDay)spaDay.r.forEach(([n])=>{if(!matched.has(pkey(n)))extras.push({n,label:"SPA"});});
     if(ofDay){
-      ofDay.a.forEach(e=>{if(!matched.has(norm(rank(e.n).rest)))extras.push({n:e.n,label:"Oficial de Dia"+(e.t?` (${e.t})`:"")});});
-      ofDay.b.forEach(e=>{if(!matched.has(norm(rank(e.n).rest)))extras.push({n:e.n,label:"Sobreaviso (Of. Dia)"});});
+      ofDay.a.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Oficial de Dia"+(e.t?` (${e.t})`:"")});});
+      ofDay.b.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Sobreaviso (Of. Dia)"});});
     }
     const extrasHTML=extras.length?`<div class="gsec gsec-extra"><div class="gsec-lbl">Também de plantão hoje (sem função-base cadastrada)</div>
-      <ul class="roster">${extras.map(e=>`<li>${rankHTML(e.n)}<span class="acc-flag">${e.label}</span></li>`).join("")}</ul></div>`:"";
+      <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
 
     return `<article class="card gcard">
-      <div class="card-head"><div><div class="date">${dd(dateStr)}</div><div class="wd">${wd}</div></div><span class="count">${total}</span></div>
+      <div class="card-head"><div><div class="date">${dd(dateStr)}</div><div class="wd">${esc(wd)}</div></div><span class="count">${total}</span></div>
       ${sections}${extrasHTML}</article>`;
   }).join("");
   return `<div class="grid global-grid">${cards||emptyBlock()}</div>`;
 }
 
-/* GERAL dashboard */
+/* PAINEL (resumo do mês) */
 function renderDash(q){
+  const conf=conflitosDoMes();
   const cards=SCHEDULES.map(sc=>{
     let hits=0;
     if(q)sc.days.forEach(d=>{if(dayBlob(sc,d).includes(q))hits++;});
     if(q&&hits===0)return "";
-    const profs=new Set();sc.days.forEach(d=>dayNames(sc,d).forEach(n=>profs.add(norm(rank(n).rest))));
-    return `<button class="dcard" data-sched="${sc.id}">
-      <h3>${sc.label}</h3><div class="sub">${sc.short||nameForLayout(sc)}</div>
+    const profs=new Set();sc.days.forEach(d=>dayNames(sc,d).forEach(n=>profs.add(pkey(n))));
+    const nConf=conf.filter(c=>c.sc===sc).length;
+    return `<button class="dcard" data-sched="${esc(sc.id)}">
+      <h3>${esc(sc.label)}</h3><div class="sub">${esc(sc.short||nameForLayout(sc))}</div>
       <div class="metrics">
         <div class="metric"><div class="n">${sc.days.length}</div><div class="l">Dias</div></div>
         <div class="metric"><div class="n">${profs.size}</div><div class="l">Profissionais</div></div>
       </div>
-      ${q?`<div class="hitline">${hits} dia(s) com “${state.q.trim()}”</div>`:""}
+      ${nConf?`<div class="confline">⚠️ ${nConf} escalado(s) em férias</div>`:""}
+      ${q?`<div class="hitline">${hits} dia(s) com “${esc(state.q.trim())}”</div>`:""}
       <div class="go">Abrir escala ▸</div>
     </button>`;
   }).join("");
@@ -362,66 +475,85 @@ function renderDays(sc,q){
     if(!match)return "";
     if(day.feriado){
       return `<article class="card">
-        <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${day.wd}</div></div></div>
-        <div class="feriado-box">★ ${day.feriado}</div></article>`;
+        <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${esc(day.wd)}</div></div></div>
+        <div class="feriado-box">★ ${esc(day.feriado)}</div></article>`;
     }
+    const hit=n=>q&&pkey(n).includes(q)?" hit":"";
     let body,count;
     if(sc.layout==="shift"){
       count=day.r.length;
-      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${q&&norm(rank(n).rest).includes(q)?'hit':''}">${rankHTML(n)}
+      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d)}
         <span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`).join("")+`</ul>`;
     }else if(sc.layout==="team"){
       count=day.t.length;
-      body=`<ul class="roster">`+day.t.map(n=>`<li class="${q&&norm(rank(n).rest).includes(q)?'hit':''}">${rankHTML(n)}</li>`).join("")+`</ul>`;
+      body=`<ul class="roster">`+day.t.map(n=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d)}</li>`).join("")+`</ul>`;
     }else{
       count=day.a.length+day.b.length;
-      body=pairSec(sc.cols[0],"a",day.a,q)+pairSec(sc.cols[1],"b",day.b,q);
+      body=pairSec(sc.cols[0],"a",day.a,q,day.d)+pairSec(sc.cols[1],"b",day.b,q,day.d);
     }
     return `<article class="card">
-      <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${day.wd}</div></div><span class="count">${count}</span></div>
+      <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${esc(day.wd)}</div></div><span class="count">${count}</span></div>
       ${body}</article>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
 }
-function pairSec(label,cls,arr,q){
-  return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${label}</div>`+
-    arr.map(e=>`<div class="pair-row ${q&&norm(rank(e.n).rest).includes(q)?'hit':''}">${e.t?`<span class="time-tag">${e.t}</span>`:""}${rankHTML(e.n)}</div>`).join("")+`</div>`;
+function pairSec(label,cls,arr,q,dateStr){
+  return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
+    arr.map(e=>`<div class="pair-row${q&&pkey(e.n).includes(q)?' hit':''}${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr)}</div>`).join("")+`</div>`;
 }
 
 /* PROFESSIONAL view per layout */
 function renderProf(sc,q){
   const map=new Map();
-  const push=(n,dstr,meta)=>{const k=rank(n).rest;if(!map.has(k))map.set(k,{full:n,items:[]});map.get(k).items.push({dd:dd(dstr),meta});};
+  const push=(n,dstr,meta)=>{const k=pkey(n);if(!map.has(k))map.set(k,{full:n,items:[]});map.get(k).items.push({d:dstr,meta});};
   sc.days.forEach(day=>{
     if(day.feriado)return;
     if(sc.layout==="shift")day.r.forEach(([n,s])=>push(n,day.d,{type:"shift",s}));
     else if(sc.layout==="team")day.t.forEach(n=>push(n,day.d,null));
     else{day.a.forEach(e=>push(e.n,day.d,{type:"role",cls:"a"}));day.b.forEach(e=>push(e.n,day.d,{type:"role",cls:"b"}));}
   });
-  const names=[...map.keys()].sort((a,b)=>a.localeCompare(b,"pt")).filter(k=>!q||norm(k).includes(q));
-  const cards=names.map(k=>{
+  const keys=[...map.keys()].filter(k=>!q||k.includes(q))
+    .sort((a,b)=>rank(map.get(a).full).rest.localeCompare(rank(map.get(b).full).rest,"pt"));
+  const cards=keys.map(k=>{
     const {full,items}=map.get(k);
-    const c=contactFor(k);
+    const r=rank(full);
+    const c=contactFor(r.rest);
     const wa=c?waButton(c.whatsapp,full):"";
+    const nFer=items.filter(it=>feriasEm(full,it.d)).length;
     const tags=items.map(it=>{
       let badge="";
       if(it.meta&&it.meta.type==="shift")badge=(it.meta.s&M?'<span class="mini m">M</span>':'')+(it.meta.s&T?'<span class="mini t">T</span>':'');
-      else if(it.meta&&it.meta.type==="role")badge=`<span class="mini ${it.meta.cls}">${it.meta.cls==="a"?sc.cols[0].slice(0,4):sc.cols[1].slice(0,4)}</span>`;
-      return `<span class="dtag"><span class="dd">${it.dd}</span>${badge}</span>`;
+      else if(it.meta&&it.meta.type==="role")badge=`<span class="mini ${it.meta.cls}">${esc(it.meta.cls==="a"?sc.cols[0].slice(0,4):sc.cols[1].slice(0,4))}</span>`;
+      const p=feriasEm(full,it.d);
+      return `<span class="dtag${p?" fer":""}"${p?` title="De férias de ${esc(p.inicio)} a ${esc(p.fim)} (Trello)"`:""}><span class="dd">${dd(it.d)}</span>${badge}</span>`;
     }).join("");
-    return `<div class="prof"><div class="prof-head"><span class="rank ${rank(full).cls}">${rank(full).label||"—"}</span>
-      <span class="name">${k}</span>${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
+    return `<div class="prof"><div class="prof-head"><span class="rank ${r.cls}">${esc(r.label||"—")}</span>
+      <span class="name">${esc(r.rest)}</span>${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
       <div class="prof-days">${tags}</div></div>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
 }
 
 function emptyBlock(){return `<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div>Nenhum resultado encontrado.</div></div>`;}
-function errorBlock(msg){return `<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div>${msg}</div></div>`;}
+function errorBlock(msg){return `<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div>${esc(msg)}</div></div>`;}
 
 /* ---------- ACTIONS ---------- */
-function setSched(id){state.sched=id;render();window.scrollTo({top:0,behavior:"smooth"});}
+function setSched(id){
+  if(id!=="painel"&&id!=="geral"&&id!=="ferias"&&!byId[id])id="painel";
+  state.sched=id;render();window.scrollTo({top:0,behavior:"smooth"});
+}
 function setView(v){state.view=v;document.getElementById("view-day").classList.toggle("active",v==="day");document.getElementById("view-prof").classList.toggle("active",v==="prof");render();}
+async function setMes(id){
+  if(!MESES.some(m=>m.id===id))id=mesVigente();
+  state.mes=id;
+  try{await carregarMes(id);}catch(err){
+    document.getElementById("content").innerHTML=errorBlock("Não foi possível carregar esse mês agora.");console.error(err);return;
+  }
+  buildChrome();
+  if(state.sched!=="painel"&&state.sched!=="geral"&&state.sched!=="ferias"&&!byId[state.sched])state.sched="painel";
+  renderSrcBar();
+  render();
+}
 
 /* ---------- FONTE / RODAPÉ ---------- */
 const ACTIONS_URL="https://github.com/ricardodesouzacarvalho/Escalas_1a_Policlinica/actions/workflows/sync-escala.yml";
@@ -431,10 +563,14 @@ function renderSrcBar(){
   const partes=[`<button id="btn-refresh" title="Recarrega os dados já publicados (não refaz a sincronização)">🔄 Atualizar dados</button>`];
   if(META.atualizadoEm){
     const dt=new Date(META.atualizadoEm);
-    partes.push(`<span id="last-sync">Última sincronização: <b>${dt.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</b></span>`);
+    partes.push(`<span id="last-sync">${esc(META.competencia||"")} sincronizado em <b>${esc(dt.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}))}</b></span>`);
   }
-  if(META.linkEdicao){
-    partes.push(`<a href="${META.linkEdicao}" target="_blank" rel="noopener">Editar escala no Google Docs ↗</a>`);
+  if(safeUrl(META.linkEdicao)){
+    partes.push(`<a href="${safeUrl(META.linkEdicao)}" target="_blank" rel="noopener">Editar escala no Google Docs ↗</a>`);
+  }
+  if(FERIAS.atualizadoEm){
+    const df=new Date(FERIAS.atualizadoEm);
+    partes.push(`<span>Férias (Trello) em <b>${esc(df.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}))}</b></span>`);
   }
   partes.push(`<a href="${ACTIONS_URL}" target="_blank" rel="noopener">Forçar sincronização (GitHub Actions) ↗</a>`);
   el.innerHTML=partes.join(" · ");
@@ -448,41 +584,54 @@ function renderSrcBar(){
 async function refreshAll(){
   const btn=document.getElementById("btn-refresh");
   if(btn){btn.disabled=true;btn.textContent="🔄 Atualizando…";}
-  await init();
-  if(btn){btn.disabled=false;}
+  Object.keys(MES_CACHE).forEach(k=>delete MES_CACHE[k]);
+  await init(true);
 }
 
 /* ---------- INIT ---------- */
-async function init(){
+const getJSON=url=>fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(url+": HTTP "+r.status);return r.json();});
+
+async function carregarMes(id){
+  if(!MES_CACHE[id]){
+    const m=MESES.find(x=>x.id===id);
+    MES_CACHE[id]=await getJSON("data/"+m.arquivo);
+  }
+  const data=MES_CACHE[id];
+  META={competencia:data.competencia,atualizadoEm:data.atualizadoEm,linkEdicao:data.linkEdicao,docId:data.docId};
+  SCHEDULES=data.escalas;
+  byId=Object.fromEntries(SCHEDULES.map(s=>[s.id,s]));
+}
+
+async function init(keepState){
   try{
-    const [escalasRes,contatosRes,feriasRes,auditoriaRes]=await Promise.all([
-      fetch("data/escalas.json",{cache:"no-store"}),
-      fetch("data/contatos.json",{cache:"no-store"}).catch(()=>null),
-      fetch("data/ferias.json",{cache:"no-store"}).catch(()=>null),
-      fetch("data/auditoria.json",{cache:"no-store"}).catch(()=>null),
+    const [indice,contatos,ferias,aud]=await Promise.all([
+      getJSON("data/escalas/index.json").catch(()=>null),
+      getJSON("data/contatos.json").catch(()=>null),
+      getJSON("data/ferias.json").catch(()=>null),
+      getJSON("data/auditoria.json").catch(()=>null),
     ]);
-    if(!escalasRes.ok)throw new Error("HTTP "+escalasRes.status);
-    const data=await escalasRes.json();
-    META={competencia:data.competencia,atualizadoEm:data.atualizadoEm,linkEdicao:data.linkEdicao,docId:data.docId};
-    SCHEDULES=data.escalas;
-    byId=Object.fromEntries(SCHEDULES.map(s=>[s.id,s]));
+    if(indice&&indice.meses&&indice.meses.length){
+      MESES=indice.meses;
+    }else{
+      // compatibilidade: publicação antiga com um único mês em data/escalas.json
+      const unico=await getJSON("data/escalas.json");
+      const id=unico.id||"atual";
+      MESES=[{id,competencia:unico.competencia,arquivo:"escalas.json"}];
+      MES_CACHE[id]=unico;
+    }
+    if(contatos)CONTACT_BY_KEY=Object.fromEntries(contatos.filter(c=>c.whatsapp).map(c=>[norm(c.nome),c]));
+    if(ferias)FERIAS=ferias;
+    indexFerias();
+    const badge=document.getElementById("audit-badge");
+    if(badge&&aud&&aud.resumo&&aud.resumo.alta>0){badge.textContent=aud.resumo.alta;badge.style.display="";}
 
-    if(contatosRes&&contatosRes.ok){
-      CONTACTS=await contatosRes.json();
-      CONTACT_BY_KEY=Object.fromEntries(CONTACTS.filter(c=>c.whatsapp).map(c=>[norm(c.nome),c]));
+    buildMonthChrome();
+    if(!keepState){
+      const h=readHash();
+      if(h.escala)state.sched=h.escala;
+      state.mes=h.mes;
     }
-    if(feriasRes&&feriasRes.ok){
-      FERIAS=await feriasRes.json();
-    }
-    if(auditoriaRes&&auditoriaRes.ok){
-      const aud=await auditoriaRes.json();
-      const badge=document.getElementById("audit-badge");
-      if(badge&&aud.resumo&&aud.resumo.alta>0){badge.textContent=aud.resumo.alta;badge.style.display="";}
-    }
-
-    renderSrcBar();
-    buildChrome();
-    render();
+    await setMes(state.mes);
   }catch(err){
     document.getElementById("content").innerHTML=errorBlock("Não foi possível carregar as escalas agora. Tente novamente em alguns minutos.");
     console.error(err);
@@ -492,6 +641,7 @@ async function init(){
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;render();});
 document.getElementById("view-day").addEventListener("click",()=>setView("day"));
 document.getElementById("view-prof").addEventListener("click",()=>setView("prof"));
+window.addEventListener("hashchange",()=>{const h=readHash();if(h.mes&&h.mes!==state.mes)setMes(h.mes);else if(h.escala&&h.escala!==state.sched)setSched(h.escala);});
 init();
 </script>
 </body>

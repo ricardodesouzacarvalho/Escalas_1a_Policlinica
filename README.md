@@ -14,7 +14,7 @@ A administração **não edita nada neste repositório**. As fontes de dados sã
 
 | Dado | Fonte | Quem edita |
 |---|---|---|
-| Escala mensal (6 tipos) | Google Docs | Administração, como sempre |
+| Escala mensal (6 tipos) | Um Google Docs por mês | Administração, como sempre |
 | Férias | Quadro Trello "PLANO DE FÉRIAS 2.0" | Administração, como sempre |
 | Correções do dia (falta/substituição/permuta) | Planilha Google Sheets "Correções Diárias" | Administração |
 | Contatos/WhatsApp | `data/contatos.json` neste repositório | Administração, direto no GitHub |
@@ -30,23 +30,55 @@ Um workflow do GitHub Actions (`.github/workflows/sync-escala.yml`) roda:
   Docs) → Run workflow**, ou no botão "Forçar sincronização" no rodapé do
   site (leva direto para essa tela do GitHub).
 
-Ele baixa o Google Docs, converte as tabelas em `data/escalas.json`, remove
-quem estiver de férias (ver abaixo), roda a auditoria e publica tudo
-automaticamente (commit direto na branch). O botão **"🔄 Atualizar dados"**
+Ele baixa as férias do Trello e o Google Docs de cada mês (exportado em
+Markdown), converte as tabelas em `data/escalas/<AAAA-MM>.json`, roda a
+auditoria (inclusive o cruzamento férias × escala) e publica tudo
+automaticamente (commit direto na `main`, só quando algum dado mudou).
+
+**A branch padrão do repositório precisa ser `main`** (Settings → General →
+Default branch): o GitHub só roda workflows agendados na branch padrão. O botão **"🔄 Atualizar dados"**
 no site é diferente: ele só recarrega, no navegador de quem clicar, os dados
 já publicados (sem nenhuma credencial) — não dispara a sincronização de
 verdade, por segurança (ver "Por que o botão de atualizar não sincroniza
 direto" mais abaixo).
 
-Se o documento tiver algum problema de formatação que impeça o parser de
-reconhecer as 6 escalas, o workflow **falha sem alterar nada** — o site
-continua mostrando os últimos dados válidos até o documento ser corrigido.
+Se um documento tiver algum problema que impeça a leitura correta (seção
+faltando, data inválida como "39/12"), **nada daquele mês é alterado** — o
+site continua mostrando os últimos dados válidos dele até o documento ser
+corrigido, e o workflow fica vermelho para a falha aparecer. Os outros meses
+são atualizados normalmente.
+
+### Vários meses (`data/escalas/`)
+
+Cada mês fica num arquivo próprio (`data/escalas/2026-11.json`,
+`data/escalas/2026-12.json`, …) listado em `data/escalas/index.json`. O site
+abre no **mês vigente** (o mês de hoje, se já publicado) e tem chips de mês
+para conferir os anteriores; o endereço guarda a seleção
+(`index.html#mes=2026-11&escala=spa`), então dá para mandar o link de uma
+escala específica. `data/escalas.json` continua existindo como cópia do mês
+vigente.
+
+Para publicar um mês novo, acrescente o ID do Google Docs dele na variável
+`ESCALA_DOC_IDS` do repositório (Settings → Secrets and variables → Actions →
+Variables; IDs separados por espaço). Também dá para publicar a partir de um
+arquivo `.md` baixado do Google Docs (Arquivo → Fazer download → Markdown):
+`python3 scripts/sync_escala.py --arquivo "12_2026 - Escala.md"`.
+
+O leitor localiza as colunas pelo cabeçalho de cada tabela (o documento tem
+colunas vazias extras, ex: na Assistencial entre PROFISSIONAL e MANHÃ),
+ignora as listas de apoio no fim do documento e contorna pequenos erros de
+digitação (data sem "-", texto solto na coluna de data) — cada um vira um
+aviso na Auditoria para ser corrigido no Google Docs.
 
 ### Férias (`data/ferias.json`)
 
-`scripts/sync_ferias.py` lê o quadro Trello "PLANO DE FÉRIAS 2.0" (precisa
-estar compartilhado como "Qualquer pessoa com o link pode visualizar", igual
-às outras fontes) e gera `data/ferias.json`. Convenção esperada do quadro:
+`scripts/sync_ferias.py` lê o quadro Trello "PLANO DE FÉRIAS 2.0" e gera
+`data/ferias.json`. No GitHub Actions, configure a variável `TRELLO_BOARD_ID`
+(id ou link do quadro). Se o quadro for público ("qualquer pessoa com o link"),
+basta isso; se for privado, crie também os segredos `TRELLO_KEY` e
+`TRELLO_TOKEN` de uma conta que seja membro do quadro
+(https://trello.com/power-ups/admin → chave da API e token). Convenção
+esperada do quadro:
 
 - **Uma lista por mês/ano**, nomeada `<MÊS> <ANO>` (ex: "NOVEMBRO 2026"). Só
   essas listas são lidas. Outras listas (ex: "APROVAÇÃO DO DIRETOR" — período
@@ -66,11 +98,15 @@ estar compartilhado como "Qualquer pessoa com o link pode visualizar", igual
   encontra exatamente um cadastro correspondente, usa o nome de guerra mesmo
   e avisa no log do workflow, sem interromper a sincronização.
 
-Quando alguém estiver de férias e `data/ferias.json` tiver o período dessa
-pessoa, `scripts/sync_escala.py` **remove automaticamente** essa pessoa de
-qualquer escala em que ainda apareça lançada nas datas do período, e registra
-cada remoção como um achado de auditoria (severidade alta) — assim a
-administração sabe que precisa corrigir o Google Docs.
+**Militar escalado de férias:** a escala **não é alterada** — o lançamento
+continua no site, marcado com uma etiqueta vermelha **FÉRIAS** (nome riscado),
+com um aviso no topo da página, contagem no Painel, a lista de conflitos na aba
+Férias e um achado de severidade alta na Auditoria. Assim a administração
+confere e corrige na fonte (Google Docs ou Trello); e um nome resolvido errado
+nas férias nunca apaga ninguém da escala oficial.
+
+A aba **Férias** mostra os períodos que tocam o mês selecionado (com opção de
+ver todos), destacando primeiro quem está escalado durante as próprias férias.
 
 ### Correções do dia (`data/correcoes.json`)
 
@@ -83,18 +119,22 @@ exibido na página `correcoes.html`.
 
 ### Auditoria (`data/auditoria.json`)
 
-Gerada junto com a escala (dentro de `scripts/sync_escala.py`, lógica em
-`scripts/auditoria.py`). Verifica:
+Regerada sempre que a escala ou as férias mudam (`scripts/auditoria.py`,
+chamado por `sync_escala.py` e `sync_ferias.py`), para **todos os meses
+publicados** — a página tem um seletor de mês. Verifica:
 
-- **Conflito com férias** — pessoa de férias ainda lançada em alguma escala.
+- **Escalado em férias** — militar lançado numa escala num dia em que está de
+  férias segundo o Trello.
 - **Dia sem profissional** — um dia da escala ficou sem ninguém.
 - **Lacuna de cobertura 24h** — Oficial de Dia e Permanência precisam cobrir
   todo santo dia do mês; qualquer data faltando é sinalizada.
 - **Possível nome duplicado** — dois nomes muito parecidos nas escalas
   (provável erro de digitação criando duas "pessoas" para o mesmo militar).
+- **Documento de origem** — pequenos erros contornados na leitura (data sem
+  "-", texto solto na coluna de data, dia da semana trocado).
 
-Exibida em `auditoria.html`, com um contador vermelho na navegação sempre que
-houver achados de severidade alta.
+Exibida em `auditoria.html`, com um contador vermelho na navegação com os
+achados de severidade alta do mês vigente.
 
 ### Por que o botão de atualizar não sincroniza direto
 
@@ -114,9 +154,10 @@ campo `whatsapp` (formato internacional, só números — ex: `5521999998888`),
 um botão de WhatsApp passa a aparecer ao lado do nome da pessoa no site
 (inclusive na página de Férias).
 
-**Atenção:** este repositório é **público** — qualquer telefone colocado em
-`data/contatos.json` fica publicamente visível (inclusive no histórico do
-Git). Preencha apenas números que podem ficar públicos.
+**Atenção:** este repositório e o site são **públicos** — qualquer telefone
+colocado em `data/contatos.json` fica visível para qualquer pessoa (no próprio
+botão do site e no histórico do Git). Preencha apenas números que o militar
+autorizou divulgar.
 
 A sincronização automática **acrescenta** militares novos que aparecerem na
 escala (com telefone em branco) mas **nunca apaga ou sobrescreve** um
@@ -125,19 +166,22 @@ telefone já preenchido manualmente.
 ## Estrutura
 
 ```
-index.html                       escalas (Geral, Assistencial, ..., Férias)
+index.html                       escalas (Painel, Geral, Assistencial, ..., Férias)
 correcoes.html                    página "Correções do dia"
 auditoria.html                    página "Auditoria"
 assets/site.css                   design system compartilhado pelas 3 páginas
-data/escalas.json                 escala do mês, gerada automaticamente
+data/escalas/index.json           meses publicados + mês vigente
+data/escalas/AAAA-MM.json         escala de cada mês, gerada automaticamente
+data/escalas.json                 cópia do mês vigente (compatibilidade)
 data/ferias.json                  períodos de férias, gerado automaticamente
 data/correcoes.json               faltas/substituições/permutas do dia a dia
 data/auditoria.json               achados da auditoria automática
 data/contatos.json                nome/posto/whatsapp, editado manualmente
-scripts/sync_escala.py            Google Docs → escalas.json (+ exclusão de férias + auditoria)
+scripts/sync_escala.py            Google Docs/Markdown → data/escalas/ (+ contatos + auditoria)
 scripts/sync_correcoes.py         Google Sheets → correcoes.json
 scripts/sync_ferias.py            Trello → ferias.json
-scripts/auditoria.py              regras de verificação usadas por sync_escala.py
+scripts/auditoria.py              verificações de todos os meses (inclui férias × escala)
+scripts/comum.py                  funções compartilhadas (nomes, postos, datas)
 .github/workflows/sync-escala.yml agendamento + atualização automática
 ```
 
@@ -149,7 +193,8 @@ branch"** → branch `main`, pasta `/ (root)`.
 ## Rodar/testar localmente
 
 ```bash
-python3 scripts/sync_escala.py <DOC_ID>               # Google Docs → data/escalas.json + auditoria
+python3 scripts/sync_escala.py <DOC_ID> [<DOC_ID>...]  # Google Docs → data/escalas/ + auditoria
+python3 scripts/sync_escala.py --arquivo escala.md     # idem, a partir de um .md baixado do Docs
 python3 scripts/sync_correcoes.py <SPREADSHEET_ID>    # Google Sheets → data/correcoes.json
 python3 scripts/sync_ferias.py <BOARD_ID_OU_URL>      # Trello → data/ferias.json
 python3 -m http.server 8000                           # serve a pasta atual

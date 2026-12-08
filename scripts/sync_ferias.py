@@ -36,7 +36,10 @@ Uso:
     python3 scripts/sync_ferias.py <BOARD_ID_OU_URL> [caminho_json_local]
 
 BOARD_ID_OU_URL pode ser o link completo do quadro (https://trello.com/b/
-<id>/...) ou só o id/shortLink.
+<id>/...) ou só o id/shortLink. Quadro privado: defina TRELLO_KEY e
+TRELLO_TOKEN no ambiente (no GitHub Actions, como segredos do repositório).
+
+Ao final, regera data/auditoria.json (cruzamento férias x escalas).
 """
 import json
 import os
@@ -45,6 +48,10 @@ import sys
 import unicodedata
 import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import auditoria  # noqa: E402
+from comum import gravar_se_mudou  # noqa: E402
 
 try:
     from zoneinfo import ZoneInfo
@@ -90,13 +97,20 @@ def extrai_board_id(ref):
 
 
 def fetch_board_json(board_ref):
+    """Quadro público: lê o JSON aberto do Trello, sem credencial. Quadro
+    privado: usa a API com TRELLO_KEY/TRELLO_TOKEN (segredos do GitHub
+    Actions) de uma conta que seja membro do quadro."""
     board_id = extrai_board_id(board_ref)
-    url = (
-        f"https://trello.com/b/{board_id}.json"
-        "?fields=id,name,url&lists=open&cards=open"
+    query = (
+        "fields=id,name,url&lists=open&cards=open"
         "&card_fields=name,desc,due,start,idList,idLabels,closed"
         "&labels=all&label_fields=name"
     )
+    key, token = os.environ.get("TRELLO_KEY"), os.environ.get("TRELLO_TOKEN")
+    if key and token:
+        url = f"https://api.trello.com/1/boards/{board_id}?{query}&key={key}&token={token}"
+    else:
+        url = f"https://trello.com/b/{board_id}.json?{query}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read()
@@ -232,12 +246,14 @@ def main():
         "linkQuadro": link_quadro,
         "periodos": periodos,
     }
-    os.makedirs(data_dir, exist_ok=True)
-    with open(os.path.join(data_dir, "ferias.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    gravar_se_mudou(os.path.join(data_dir, "ferias.json"), out, "atualizadoEm")
 
     print(f"OK: {len(periodos)} período(s) de férias lido(s).")
+
+    # Férias mudaram: refaz o cruzamento com as escalas de todos os meses.
+    resultado = auditoria.gerar(data_dir)
+    r = resultado["resumo"]
+    print(f"Auditoria do mês vigente: alta={r['alta']}, média={r['media']}, baixa={r['baixa']}.")
     if avisos:
         print(f"Avisos ({len(avisos)}):", file=sys.stderr)
         for a in avisos:

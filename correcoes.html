@@ -36,7 +36,8 @@
 </footer>
 
 <script>
-const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dd=d=>(d||"").slice(0,5);
 
 function tipoClass(tipo){
@@ -53,12 +54,12 @@ function renderTable(correcoes){
   }
   const rows=correcoes.map(c=>`
     <tr>
-      <td>${dd(c.data)}</td>
-      <td>${c.escala||"—"}</td>
-      <td><span class="tipo ${tipoClass(c.tipo)}">${c.tipo||"—"}</span></td>
-      <td>${c.profissionalOriginal||"—"}</td>
-      <td>${c.profissionalNovo||"—"}</td>
-      <td>${c.observacao||""}</td>
+      <td>${esc(dd(c.data))}</td>
+      <td>${esc(c.escala||"—")}</td>
+      <td><span class="tipo ${tipoClass(c.tipo)}">${esc(c.tipo||"—")}</span></td>
+      <td>${esc(c.profissionalOriginal||"—")}</td>
+      <td>${esc(c.profissionalNovo||"—")}</td>
+      <td>${esc(c.observacao||"")}</td>
     </tr>`).join("");
   return `<table class="corr-table">
     <thead><tr><th>Data</th><th>Escala</th><th>Tipo</th><th>Profissional original</th><th>Substituto / novo</th><th>Observação</th></tr></thead>
@@ -73,8 +74,8 @@ async function init(){
     const data=await res.json();
 
     const cta=document.getElementById("cta");
-    if(data.linkPlanilha){
-      cta.innerHTML=`<a class="cta-edit" href="${data.linkPlanilha}" target="_blank" rel="noopener">📋 Lançar nova correção na planilha ↗</a>`;
+    if(/^https:\/\//i.test(data.linkPlanilha||"")){
+      cta.innerHTML=`<a class="cta-edit" href="${esc(data.linkPlanilha)}" target="_blank" rel="noopener">📋 Lançar nova correção na planilha ↗</a>`;
     }
 
     document.getElementById("content").innerHTML=renderTable(data.correcoes||[]);

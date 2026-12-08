@@ -1,17 +1,245 @@
 {
-  "geradoEm": "2026-12-08T14:23:18Z",
+  "geradoEm": "2026-12-08T16:15:19Z",
+  "vigente": "2026-12",
   "resumo": {
-    "alta": 0,
-    "media": 0,
+    "alta": 7,
+    "media": 2,
     "baixa": 1
   },
   "achados": [
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "assistencial",
+      "data": "08/12/2026",
+      "nome": "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+      "descricao": "MAJ THEO HENRIQUE PINHO MARQUES LEITE está escalado(a) em Assistencial em 08/12/2026, mas está de férias de 02/12/2026 a 31/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "enfermagem",
+      "data": "16/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 16/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "enfermagem",
+      "data": "18/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 18/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "enfermagem",
+      "data": "23/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 23/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "assistencial",
+      "data": "25/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Assistencial em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "enfermagem",
+      "data": "25/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "alta",
+      "tipo": "conflito_ferias",
+      "escalaId": "enfermagem",
+      "data": "30/12/2026",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 30/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "media",
+      "tipo": "documento",
+      "escalaId": null,
+      "data": null,
+      "descricao": "Oficial de Dia, linha 268: falta o \"-\" entre a data e o dia da semana em \"23/12/2026 quarta-feira\".",
+      "mes": "2026-12"
+    },
+    {
+      "severidade": "media",
+      "tipo": "documento",
+      "escalaId": null,
+      "data": null,
+      "descricao": "Administrativo, linha 454: texto \"f\" na coluna de data foi ignorado (em 29/12/2026).",
+      "mes": "2026-12"
+    },
     {
       "severidade": "baixa",
       "tipo": "nome_parecido",
       "escalaId": null,
       "data": null,
-      "descricao": "Nomes parecidos podem ser a mesma pessoa grafada diferente: \"SUBTEN GIE PIRES MENDONCA MORAIS\" e \"SUBTEN GILE PIRES MENDONCA MORAIS\"."
+      "descricao": "Nomes parecidos podem ser a mesma pessoa grafada diferente: \"SUBTEN GIE PIRES MENDONCA MORAIS\" e \"SUBTEN GILE PIRES MENDONCA MORAIS\".",
+      "mes": "2026-12"
+    }
+  ],
+  "meses": [
+    {
+      "id": "2026-12",
+      "competencia": "Dezembro/2026",
+      "resumo": {
+        "alta": 7,
+        "media": 2,
+        "baixa": 1
+      },
+      "achados": [
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "08/12/2026",
+          "nome": "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+          "descricao": "MAJ THEO HENRIQUE PINHO MARQUES LEITE está escalado(a) em Assistencial em 08/12/2026, mas está de férias de 02/12/2026 a 31/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "enfermagem",
+          "data": "16/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 16/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "enfermagem",
+          "data": "18/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 18/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "enfermagem",
+          "data": "23/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 23/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "25/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Assistencial em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "enfermagem",
+          "data": "25/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 25/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "enfermagem",
+          "data": "30/12/2026",
+          "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+          "descricao": "TEN CEL ANA MARIA PIA GRILLO SBROCCA está escalado(a) em Enfermagem em 30/12/2026, mas está de férias de 16/12/2026 a 30/12/2026 (Trello).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "media",
+          "tipo": "documento",
+          "escalaId": null,
+          "data": null,
+          "descricao": "Oficial de Dia, linha 268: falta o \"-\" entre a data e o dia da semana em \"23/12/2026 quarta-feira\".",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "media",
+          "tipo": "documento",
+          "escalaId": null,
+          "data": null,
+          "descricao": "Administrativo, linha 454: texto \"f\" na coluna de data foi ignorado (em 29/12/2026).",
+          "mes": "2026-12"
+        },
+        {
+          "severidade": "baixa",
+          "tipo": "nome_parecido",
+          "escalaId": null,
+          "data": null,
+          "descricao": "Nomes parecidos podem ser a mesma pessoa grafada diferente: \"SUBTEN GIE PIRES MENDONCA MORAIS\" e \"SUBTEN GILE PIRES MENDONCA MORAIS\".",
+          "mes": "2026-12"
+        }
+      ]
+    },
+    {
+      "id": "2026-11",
+      "competencia": "Novembro/2026",
+      "resumo": {
+        "alta": 4,
+        "media": 0,
+        "baixa": 0
+      },
+      "achados": [
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "03/11/2026",
+          "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+          "descricao": "TEN CEL ALESSANDRA FRANCO RIBEIRO está escalado(a) em Assistencial em 03/11/2026, mas está de férias de 01/11/2026 a 15/11/2026 (Trello).",
+          "mes": "2026-11"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "10/11/2026",
+          "nome": "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+          "descricao": "TEN CEL ALESSANDRA FRANCO RIBEIRO está escalado(a) em Assistencial em 10/11/2026, mas está de férias de 01/11/2026 a 15/11/2026 (Trello).",
+          "mes": "2026-11"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "25/11/2026",
+          "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+          "descricao": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS está escalado(a) em Assistencial em 25/11/2026, mas está de férias de 21/11/2026 a 30/11/2026 (Trello).",
+          "mes": "2026-11"
+        },
+        {
+          "severidade": "alta",
+          "tipo": "conflito_ferias",
+          "escalaId": "assistencial",
+          "data": "26/11/2026",
+          "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+          "descricao": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS está escalado(a) em Assistencial em 26/11/2026, mas está de férias de 21/11/2026 a 30/11/2026 (Trello).",
+          "mes": "2026-11"
+        }
+      ]
     }
   ]
 }

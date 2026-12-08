@@ -264,3 +264,53 @@
 .gsec-extra .gsec-lbl{color:var(--gold-600)}
 .acc-flag{display:inline-flex;align-items:center;font-size:.6rem;font-weight:800;color:var(--gold-600);
   background:#FBF0D9;border:1px solid #EFD9A8;border-radius:5px;padding:1px 6px;margin-left:2px;white-space:nowrap}
+
+/* ---------- MÊS (chips de competência) ---------- */
+.chipbar-inner.monthbar{padding-bottom:0}
+.bar-lbl{align-self:center;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-400);min-width:52px}
+.mchip .cnt{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- ESCALADO EM FÉRIAS ---------- */
+.fer-flag{display:inline-flex;align-items:center;flex:0 0 auto;font-size:.6rem;font-weight:800;letter-spacing:.04em;
+  color:#fff;background:var(--red-600);border-radius:5px;padding:1px 6px;white-space:nowrap;cursor:help}
+.roster li.on-leave,.pair-row.on-leave{background:#FCEAEA}
+.roster li.on-leave .name,.pair-row.on-leave .name{text-decoration:line-through;text-decoration-color:rgba(163,29,29,.55)}
+.dtag.fer{background:#FCEAEA;border-color:#EEC2C2;color:var(--red-700)}
+.prof.prof-conf{border-left:5px solid var(--red-600)}
+.conf-list{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.76rem;color:var(--red-700)}
+.conf-list b{margin-right:3px}
+.prof-head .badge-count{white-space:nowrap;flex:0 0 auto}
+.dcard .confline{margin-top:10px;font-size:.78rem;font-weight:800;color:var(--red-600)}
+.alertbar{max-width:var(--maxw);margin:10px auto 0;padding:0 24px}
+.alertbar:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.alertbar > span{background:#FCEAEA;border:1px solid #EEC2C2;border-left:5px solid var(--red-600);border-radius:var(--radius-sm);
+  padding:9px 13px;font-size:.84rem;color:var(--ink);flex:1 1 auto}
+.alertbar button{font-family:inherit;font-weight:800;font-size:.8rem;color:#fff;background:var(--red-700);border:none;
+  border-radius:var(--radius-sm);padding:9px 14px;cursor:pointer}
+.alertbar button:hover{background:var(--red-800)}
+.legend .toggle{cursor:pointer;font-weight:600}
+.legend .toggle input{accent-color:var(--red-700)}
+.month-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.month-row .tchip{color:var(--ink);border-color:var(--line);background:#fff}
+.month-row .tchip.active{background:var(--gold-500);border-color:var(--gold-400);color:var(--red-900)}
+
+@media print{
+  .alertbar button,.legend .toggle{display:none!important}
+  .roster li.on-leave,.pair-row.on-leave{background:none}
+}
+@media (max-width:640px){
+  .chipbar-inner,.toolbar,.srcbar,.stats,.legend,.alertbar,main,.panel,.subhero-inner,.pagenav-inner{padding-left:14px;padding-right:14px}
+  .bar-lbl{width:100%}
+  .hero-inner{flex-wrap:wrap}
+  .btn-print{padding:8px 11px;font-size:.78rem;order:3}
+  .field{flex:1 1 100%;min-width:0}
+  .field select{flex:1 1 auto;min-width:0;width:100%}
+  .field label{min-width:96px}
+  .seg{flex:1 1 100%}
+  .seg button{flex:1 1 50%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat .num{font-size:1.15rem;overflow-wrap:anywhere}
+  .grid,.global-grid{grid-template-columns:1fr}
+  .corr-table{display:block;overflow-x:auto}
+}
