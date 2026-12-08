@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T18:32:10Z",
+  "atualizadoEm": "2026-12-08T18:41:09Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2164,9 +2164,16 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "a": [],
-          "b": [],
-          "feriado": "FERIADO NATAL"
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
         },
         {
           "d": "26/12/2026",

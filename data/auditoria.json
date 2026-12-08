@@ -1,8 +1,8 @@
 {
-  "geradoEm": "2026-12-08T18:33:00Z",
+  "geradoEm": "2026-12-08T18:41:09Z",
   "vigente": "2026-12",
   "resumo": {
-    "alta": 2,
+    "alta": 1,
     "media": 0,
     "baixa": 0
   },
@@ -14,14 +14,6 @@
       "data": "25/12/2026",
       "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
       "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "feriado_sem_cobertura",
-      "escalaId": "permanencia",
-      "data": "25/12/2026",
-      "descricao": "Permanência é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
-      "mes": "2026-12"
     }
   ],
   "meses": [
@@ -29,7 +21,7 @@
       "id": "2026-12",
       "competencia": "Dezembro/2026",
       "resumo": {
-        "alta": 2,
+        "alta": 1,
         "media": 0,
         "baixa": 0
       },
@@ -40,14 +32,6 @@
           "escalaId": "oficial",
           "data": "25/12/2026",
           "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
-          "mes": "2026-12"
-        },
-        {
-          "severidade": "alta",
-          "tipo": "feriado_sem_cobertura",
-          "escalaId": "permanencia",
-          "data": "25/12/2026",
-          "descricao": "Permanência é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
           "mes": "2026-12"
         }
       ]
