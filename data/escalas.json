@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T16:48:57Z",
+  "atualizadoEm": "2026-12-08T18:32:10Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -840,36 +840,8 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "r": [
-            [
-              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
-              3
-            ],
-            [
-              "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-              3
-            ],
-            [
-              "MAJ JANE CLARICE DE FARIA RAMOS",
-              3
-            ],
-            [
-              "MAJ FERNANDO CORREIA CRUZ",
-              3
-            ],
-            [
-              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              3
-            ],
-            [
-              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
-              2
-            ],
-            [
-              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              3
-            ]
-          ]
+          "r": [],
+          "feriado": "FERIADO NATAL"
         },
         {
           "d": "28/12/2026",
@@ -1431,16 +1403,9 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "a": [
-            {
-              "n": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA"
-            }
-          ],
-          "b": [
-            {
-              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
-            }
-          ]
+          "a": [],
+          "b": [],
+          "feriado": "FERIADO NATAL"
         },
         {
           "d": "26/12/2026",
@@ -1788,16 +1753,8 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "r": [
-            [
-              "MAJ JANE CLARICE DE FARIA RAMOS",
-              1
-            ],
-            [
-              "MAJ FERNANDO CORREIA CRUZ",
-              2
-            ]
-          ]
+          "r": [],
+          "feriado": "FERIADO NATAL"
         },
         {
           "d": "28/12/2026",
@@ -2207,16 +2164,9 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "a": [
-            {
-              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
-            }
-          ],
-          "b": [
-            {
-              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
-            }
-          ]
+          "a": [],
+          "b": [],
+          "feriado": "FERIADO NATAL"
         },
         {
           "d": "26/12/2026",
@@ -2775,14 +2725,8 @@
         {
           "d": "25/12/2026",
           "wd": "sexta-feira",
-          "t": [
-            "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
-            "TEN CEL FRANK RONALD MOREIRA COSTA",
-            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
-            "SUBTEN ANA CLARA TEIXEIRA BECHTLUFFT",
-            "SUBTEN SEVERINA PEREIRA ALVES",
-            "1° SGT KÁTIA TORRES BIONDI"
-          ]
+          "t": [],
+          "feriado": "FERIADO NATAL"
         },
         {
           "d": "28/12/2026",

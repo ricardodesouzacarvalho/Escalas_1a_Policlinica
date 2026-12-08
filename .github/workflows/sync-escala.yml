@@ -24,14 +24,16 @@ jobs:
         uses: actions/checkout@v4
 
       # Férias primeiro: a auditoria cruza férias x escala de todos os meses.
-      # Configure em Settings → Secrets and variables → Actions:
-      #   variável TRELLO_BOARD_ID (id ou link do quadro "PLANO DE FÉRIAS 2.0");
-      #   segredos TRELLO_KEY e TRELLO_TOKEN se o quadro não for público.
+      # Fonte: o quadro "Cópia PLANO de Férias 2.0" (as alterações de férias
+      # são feitas nele). Para trocar de quadro, crie a variável TRELLO_BOARD_ID
+      # em Settings → Secrets and variables → Actions. O quadro é privado: a
+      # leitura automática precisa dos segredos TRELLO_KEY e TRELLO_TOKEN de
+      # um membro do quadro; sem eles este passo só avisa e segue (as férias
+      # continuam como estão, atualizadas manualmente).
       - name: Atualizar férias a partir do Trello
-        if: ${{ vars.TRELLO_BOARD_ID != '' }}
         continue-on-error: true
         env:
-          TRELLO_BOARD_ID: ${{ vars.TRELLO_BOARD_ID }}
+          TRELLO_BOARD_ID: ${{ vars.TRELLO_BOARD_ID || '6b180a908a37779b056d476e' }}
           TRELLO_KEY: ${{ secrets.TRELLO_KEY }}
           TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
         run: python3 scripts/sync_ferias.py "$TRELLO_BOARD_ID"

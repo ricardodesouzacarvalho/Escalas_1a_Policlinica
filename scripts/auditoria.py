@@ -10,6 +10,8 @@ Verificacoes (por mes):
     marcado como "FÉRIAS", para a administracao conferir e corrigir na fonte
     (um nome resolvido errado nas ferias nunca apaga ninguem da escala).
   - dia_sem_profissional: um dia existe na escala mas ficou sem ninguem.
+  - feriado_sem_cobertura: Oficial de Dia/Permanência com o dia marcado
+    como feriado e ninguém lançado (feriado não dispensa serviço 24h).
   - lacuna_cobertura: em escalas de cobertura 24h (Oficial de Dia,
     Permanencia), falta uma data do mes -- elas devem cobrir todo dia.
   - nome_parecido: dois nomes distintos grafados de forma muito parecida
@@ -77,13 +79,27 @@ def checar_lacunas(sc):
 
 
 def checar_dias_vazios(sc):
-    return [{
+    achados = [{
         "severidade": "alta",
         "tipo": "dia_sem_profissional",
         "escalaId": sc["id"],
         "data": day["d"],
         "descricao": f"{sc['label']}: {day['d']} ({day['wd']}) está sem nenhum profissional lançado.",
     } for day in sc["days"] if dia_vazio(sc, day)]
+    # Feriado dispensa o expediente, mas não o serviço 24h: Oficial de Dia e
+    # Permanência marcados como feriado sem ninguém ficam descobertos.
+    if sc["id"] in COBERTURA_24H:
+        achados += [{
+            "severidade": "alta",
+            "tipo": "feriado_sem_cobertura",
+            "escalaId": sc["id"],
+            "data": day["d"],
+            "descricao": (
+                f"{sc['label']} é serviço 24h, mas {day['d']} ({day['wd']}) está marcado como "
+                f"\"{day['feriado']}\" sem ninguém lançado."
+            ),
+        } for day in sc["days"] if "feriado" in day and not dia_names(sc, day)]
+    return achados
 
 
 def checar_nomes_parecidos(escalas):
