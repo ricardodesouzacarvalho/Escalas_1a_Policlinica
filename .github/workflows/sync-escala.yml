@@ -1,5 +1,6 @@
 name: Sincronizar escala (Google Docs)
-# (workflow habilitado após ativação do GitHub Actions no repositório)
+# Atenção: execuções agendadas só rodam na branch PADRÃO do repositório
+# (Settings → General → Default branch). Ela precisa ser "main".
 
 on:
   schedule:
@@ -22,25 +23,51 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Atualizar escala, contatos e auditoria a partir do Google Docs
+      # Férias primeiro: a auditoria cruza férias x escala de todos os meses.
+      # Configure em Settings → Secrets and variables → Actions:
+      #   variável TRELLO_BOARD_ID (id ou link do quadro "PLANO DE FÉRIAS 2.0");
+      #   segredos TRELLO_KEY e TRELLO_TOKEN se o quadro não for público.
+      - name: Atualizar férias a partir do Trello
+        if: ${{ vars.TRELLO_BOARD_ID != '' }}
+        continue-on-error: true
         env:
-          DOC_ID: "1DfpvDzd5cr31Xlbeb-xU32j6uXgPFpc2ZV7dRN1sYqM"
-        run: python3 scripts/sync_escala.py "$DOC_ID"
+          TRELLO_BOARD_ID: ${{ vars.TRELLO_BOARD_ID }}
+          TRELLO_KEY: ${{ secrets.TRELLO_KEY }}
+          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
+        run: python3 scripts/sync_ferias.py "$TRELLO_BOARD_ID"
+
+      # Um documento Google Docs por mês ("qualquer pessoa com o link pode
+      # visualizar"). Para incluir um mês novo, acrescente o ID na variável
+      # ESCALA_DOC_IDS (separados por espaço) -- os meses já publicados que
+      # saírem da lista continuam no site como estão.
+      - name: Atualizar escalas a partir do Google Docs
+        id: escala
+        env:
+          DOC_IDS: ${{ vars.ESCALA_DOC_IDS || '1DfpvDzd5cr31Xlbeb-xU32j6uXgPFpc2ZV7dRN1sYqM' }}
+        run: python3 scripts/sync_escala.py $DOC_IDS
 
       - name: Atualizar correções diárias a partir do Google Sheets
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           CORRECOES_SHEET_ID: "1WAyLdb0Z4cBUj4YuAYxwbMzPfICe-qHpBh0D2OBR-dg"
         run: python3 scripts/sync_correcoes.py "$CORRECOES_SHEET_ID"
 
+      - name: Refazer auditoria
+        if: ${{ !cancelled() }}
+        run: python3 scripts/auditoria.py
+
+      # Publica o que tiver sido atualizado mesmo se algum documento falhou
+      # (o mês com problema fica como estava; a falha aparece em vermelho).
       - name: Publicar alterações
+        if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet -- data/; then
-            echo "Nenhuma mudança na escala."
+          if [ -z "$(git status --porcelain -- data/)" ]; then
+            echo "Nenhuma mudança nos dados."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/escalas.json data/contatos.json data/auditoria.json data/correcoes.json
-          git commit -m "Atualiza escala, auditoria e correções"
+          git add data/
+          git commit -m "Atualiza escalas, férias, auditoria e correções"
           git push

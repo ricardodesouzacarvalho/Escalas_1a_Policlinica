@@ -18,8 +18,12 @@ import io
 import json
 import os
 import re
+import sys
 import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from comum import gravar_se_mudou  # noqa: E402
 
 DATE_RE = re.compile(r'^\d{2}/\d{2}/\d{4}$')
 
@@ -75,9 +79,7 @@ def main():
         "linkPlanilha": f"https://docs.google.com/spreadsheets/d/{args.spreadsheet_id}/edit",
         "correcoes": correcoes,
     }
-    with open(os.path.join(repo_root, "data", "correcoes.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    gravar_se_mudou(os.path.join(repo_root, "data", "correcoes.json"), out, "atualizadoEm")
 
     print(f"OK: {len(correcoes)} correção(ões) lida(s).")
 

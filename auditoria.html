@@ -13,7 +13,8 @@
   <div class="subhero-inner">
     <h1>Auditoria das escalas</h1>
     <p>Verificações automáticas rodadas a cada sincronização: conflitos com férias, dias sem cobertura em
-       escalas de plantão 24h e nomes parecidos que podem ser a mesma pessoa grafada de forma diferente.
+       escalas de plantão 24h, nomes parecidos que podem ser a mesma pessoa grafada de forma diferente e
+       irregularidades no documento de origem.
        Nada aqui é alterado manualmente — corrija na fonte (Google Docs ou Trello) e sincronize de novo.</p>
   </div>
 </header>
@@ -28,6 +29,7 @@
 
 <div class="panel">
   <div id="updated" style="margin-bottom:14px;font-size:.82rem;color:var(--silver-700)"></div>
+  <div class="month-row" id="months" role="group" aria-label="Mês"></div>
   <div class="summary-row" id="summary"></div>
   <div id="content">Carregando…</div>
 </div>
@@ -40,11 +42,15 @@
 <script>
 const LABELS={alta:"Alta",media:"Média",baixa:"Baixa"};
 const TIPOS={
-  conflito_ferias:"Conflito com férias",
+  conflito_ferias:"Escalado em férias",
   dia_sem_profissional:"Dia sem profissional",
   lacuna_cobertura:"Lacuna de cobertura 24h",
   nome_parecido:"Possível nome duplicado",
+  documento:"Documento de origem",
 };
+const ESCALAS={assistencial:"Assistencial",oficial:"Oficial de Dia",spa:"SPA",permanencia:"Permanência",administrativo:"Administrativo",enfermagem:"Enfermagem"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DATA=null, MES=null;
 
 function renderSummary(resumo){
   return ["alta","media","baixa"].map(s=>
@@ -52,38 +58,50 @@ function renderSummary(resumo){
   ).join("");
 }
 
-function renderFindings(achados){
+function renderFindings(achados,competencia){
   if(!achados.length){
-    return `<div class="empty">✅ Nenhuma inconsistência encontrada na última sincronização.</div>`;
+    return `<div class="empty">✅ Nenhuma inconsistência encontrada em ${esc(competencia||"")}.</div>`;
   }
   return achados.map(a=>`
-    <div class="finding ${a.severidade}">
+    <div class="finding ${esc(a.severidade)}">
       <div class="meta">
-        <span class="sev ${a.severidade}">${LABELS[a.severidade]}</span>
-        <span>${TIPOS[a.tipo]||a.tipo}</span>
-        ${a.escalaId?`<span>· ${a.escalaId}</span>`:""}
-        ${a.data?`<span>· ${a.data}</span>`:""}
+        <span class="sev ${esc(a.severidade)}">${LABELS[a.severidade]||esc(a.severidade)}</span>
+        <span>${esc(TIPOS[a.tipo]||a.tipo)}</span>
+        ${a.escalaId?`<span>· ${esc(ESCALAS[a.escalaId]||a.escalaId)}</span>`:""}
+        ${a.data?`<span>· ${esc(a.data)}</span>`:""}
       </div>
-      <div class="desc">${a.descricao}</div>
+      <div class="desc">${esc(a.descricao)}</div>
     </div>`).join("");
+}
+
+function render(){
+  const meses=(DATA.meses&&DATA.meses.length)?DATA.meses:[{id:"atual",competencia:"",resumo:DATA.resumo||{},achados:DATA.achados||[]}];
+  if(!meses.some(m=>m.id===MES))MES=DATA.vigente&&meses.some(m=>m.id===DATA.vigente)?DATA.vigente:meses[0].id;
+  const asc=[...meses].sort((a,b)=>a.id.localeCompare(b.id));
+  document.getElementById("months").innerHTML=meses.length>1?asc.map(m=>
+    `<button class="tchip${m.id===MES?" active":""}" data-mes="${esc(m.id)}" aria-pressed="${m.id===MES}">${esc(m.competencia)}${m.id===DATA.vigente?" · vigente":""}<span class="cnt">${(m.resumo&&m.resumo.alta)||0}</span></button>`).join(""):"";
+  document.querySelectorAll("#months .tchip").forEach(b=>b.onclick=()=>{MES=b.dataset.mes;history.replaceState(null,"","#mes="+MES);render();});
+  const m=meses.find(x=>x.id===MES);
+  document.getElementById("summary").innerHTML=renderSummary(m.resumo||{});
+  document.getElementById("content").innerHTML=renderFindings(m.achados||[],m.competencia);
 }
 
 async function init(){
   try{
     const res=await fetch("data/auditoria.json",{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
-    const data=await res.json();
+    DATA=await res.json();
+    MES=new URLSearchParams(location.hash.slice(1)).get("mes");
 
-    if(data.geradoEm){
-      const dt=new Date(data.geradoEm);
+    if(DATA.geradoEm){
+      const dt=new Date(DATA.geradoEm);
       document.getElementById("updated").textContent=
         `Última auditoria rodada em ${dt.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}.`;
     }
-    document.getElementById("summary").innerHTML=renderSummary(data.resumo||{});
-    document.getElementById("content").innerHTML=renderFindings(data.achados||[]);
+    render();
 
     const badge=document.getElementById("audit-badge");
-    if(badge&&data.resumo&&data.resumo.alta>0){badge.textContent=data.resumo.alta;badge.style.display="";}
+    if(badge&&DATA.resumo&&DATA.resumo.alta>0){badge.textContent=DATA.resumo.alta;badge.style.display="";}
   }catch(err){
     document.getElementById("content").innerHTML=`<div class="empty">Não foi possível carregar a auditoria agora.</div>`;
     console.error(err);

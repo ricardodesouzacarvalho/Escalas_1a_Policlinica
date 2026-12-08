@@ -1,45 +1,55 @@
 #!/usr/bin/env python3
 """
-Sincroniza as escalas de servico da 1a Policlinica a partir do Google Docs
-mantido pela administracao, convertendo o documento (compartilhado como
-"qualquer pessoa com o link pode visualizar") em data/escalas.json, que o
-site estatico consome.
+Sincroniza as escalas de servico da 1a Policlinica a partir dos documentos
+Google Docs mantidos pela administracao (um por mes, compartilhados como
+"qualquer pessoa com o link pode visualizar"), ou de um arquivo .md exportado
+desses documentos (Arquivo > Fazer download > Markdown).
+
+Cada mes vira um arquivo proprio em data/escalas/<AAAA-MM>.json, listado em
+data/escalas/index.json -- sincronizar um mes nunca apaga os outros, entao o
+site continua mostrando os meses anteriores para conferencia. data/escalas.json
+continua existindo como copia do mes vigente (compatibilidade).
 
 Tambem mantem data/contatos.json: adiciona militares novos encontrados na
 escala (telefone em branco), sem nunca sobrescrever um telefone ja
-cadastrado pela administracao.
+cadastrado pela administracao. Ao final, regera data/auditoria.json.
 
 Uso:
-    python3 scripts/sync_escala.py <DOC_ID>
+    python3 scripts/sync_escala.py <DOC_ID> [<DOC_ID> ...]
+    python3 scripts/sync_escala.py --arquivo "12_2026 - Escala.md"
 
 O DOC_ID e o trecho entre /d/ e /edit no link do Google Docs, por exemplo:
     https://docs.google.com/document/d/1DfpvDzd5cr31Xlbeb-xU32j6uXgPFpc2ZV7dRN1sYqM/edit
                                         \\_______________ DOC_ID ______________/
+
+Se um documento tiver um problema que impeca a leitura correta (secao
+faltando, data invalida), NADA daquele mes e gravado -- o site continua com os
+ultimos dados validos dele ate o documento ser corrigido. Os outros meses sao
+atualizados normalmente; o script termina com erro para a falha aparecer.
 """
-import json
+import argparse
 import os
 import re
 import sys
-import unicodedata
 import urllib.request
 from collections import Counter
 from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auditoria  # noqa: E402
+from comum import (  # noqa: E402
+    DATA_DIR, competencia_label, escolher_vigente, gravar_json, gravar_se_mudou,
+    ler_json, mes_id, norm_key, split_rank,
+)
 
 WEEKDAYS_PT = [
     "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
     "sexta-feira", "sábado", "domingo",
 ]
-MONTHS_PT = [
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
-]
 
-# Secoes reconhecidas no documento. Qualquer outro "# Titulo" encontrado no
-# documento (ex: rascunhos, secoes descontinuadas) e ignorado silenciosamente
-# -- so o que estiver nesta lista entra no site.
+# Secoes reconhecidas no documento. Qualquer outra tabela/titulo (rascunhos,
+# listas de apoio no fim do documento) e ignorada -- so o que estiver nesta
+# lista entra no site.
 SECTIONS = {
     "ASSISTENCIAL": {"id": "assistencial", "label": "Assistencial", "layout": "shift", "cols_total": 4, "unit": "turnos"},
     "OFICIAL DE DIA": {"id": "oficial", "label": "Oficial de Dia", "layout": "pair", "cols_total": 3, "unit": "designações", "cols": ["Oficial de Dia", "Sobreaviso"]},
@@ -49,23 +59,24 @@ SECTIONS = {
     "ENFERMAGEM": {"id": "enfermagem", "label": "Enfermagem", "layout": "team", "cols_total": 3, "unit": "presenças"},
 }
 
-RANK_PATTERNS = [
-    r'^TEN\s+CEL\b',
-    r'^SUBTEN\b',
-    r'^[1-3][°º]\s*TEN\b',
-    r'^[1-3][°º]\s*SGT\b',
-    r'^CEL\b',
-    r'^MAJ\b',
-    r'^CAP\b',
-    r'^SGT\b',
-    r'^TEN\b',
+# Titulo de tabela ("ESCALA DE OFICIAL DE DIA - DEZEMBRO/2026.") -> secao.
+# O export Markdown do Google Docs poe o titulo como primeira linha da
+# tabela, nao como cabecalho "#". Comparado sem acento.
+TITLE_KEYWORDS = [
+    (r'\bOFICIAL DE DIA\b', "OFICIAL DE DIA"),
+    (r'\bASSISTENCIAL\b', "ASSISTENCIAL"),
+    (r'\bPERMANENCIA\b', "PERMANÊNCIA"),
+    (r'\bADMINISTRATIV', "ADMINISTRATIVO"),
+    (r'\bENFERMAGEM\b', "ENFERMAGEM"),
+    (r'\bSPA\b', "SPA"),
 ]
 
-DATE_RE = re.compile(r'^(\d{2}/\d{2}/\d{4})\s*-{1,2}\s*(.*)$')
+DATE_RE = re.compile(r'^(\d{1,2})/(\d{1,2})/(\d{4})\s*(?:-{1,2}|–|—)?\s*(.*)$')
 TIME_RANGE_RE = re.compile(r'^(\d{1,2}h\s*[-–]\s*\d{1,2}h)\s*(.*)$', re.IGNORECASE)
 RG_RE = re.compile(r',?\s*RG:?\s*[\d.]+\s*\.?\s*$', re.IGNORECASE)
-ALIGN_ROW_RE = re.compile(r'^\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$')
-HEADING_RE = re.compile(r'^#\s+(.+?)\s*\*{0,2}\s*$')
+ALIGN_ROW_RE = re.compile(r'^\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$')
+HEADING_RE = re.compile(r'^#+\s+(.+?)\s*\*{0,2}\s*$')
+CELL_SPLIT_RE = re.compile(r'(?<!\\)\|')
 
 
 def clean_text(t):
@@ -77,47 +88,95 @@ def strip_rg(t):
     return RG_RE.sub('', t).strip().rstrip(',').strip()
 
 
-def weekday_pt(dd, mm, yy):
-    return WEEKDAYS_PT[date(yy, mm, dd).weekday()]
-
-
-def split_rank(name):
-    n = re.sub(r'\s+', ' ', name).strip()
-    for pat in RANK_PATTERNS:
-        m = re.match(pat, n, re.IGNORECASE)
-        if m:
-            return m.group(0).strip().upper(), n[m.end():].strip()
-    return '', n
-
-
-def norm_key(s):
-    s = unicodedata.normalize('NFD', s)
-    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
-    return re.sub(r'\s+', ' ', s).strip().upper()
+def raw_cells(line):
+    return CELL_SPLIT_RE.split(line.strip())[1:-1]
 
 
 def split_row(line, expected_cols):
     raw = line.strip()
     if not raw.startswith('|'):
         return None
-    parts = raw.split('|')[1:-1]
-    cells = [clean_text(p) for p in parts]
+    cells = [clean_text(p) for p in raw_cells(raw)]
     if len(cells) < expected_cols:
         cells = cells + [''] * (expected_cols - len(cells))
-    elif len(cells) > expected_cols:
-        cells = cells[:expected_cols]
     return cells
+
+
+def default_colmap(cfg):
+    if cfg["layout"] == "shift":
+        return {"nome": 1, "m": 2, "t": 3}
+    if cfg["layout"] == "team":
+        return {"nome": 1}
+    return {"a": 1, "b": 2}
+
+
+def build_colmap(cfg, header):
+    """Localiza as colunas pelo cabecalho da tabela em vez de posicao fixa:
+    o documento real tem colunas vazias extras (ex: Assistencial tem uma
+    coluna em branco entre PROFISSIONAL e MANHA), que deslocariam M/T."""
+    cm = default_colmap(cfg)
+    h = [norm_key(c) for c in header]
+
+    def achar(pred):
+        return next((i for i, x in enumerate(h) if pred(x)), None)
+
+    if cfg["layout"] == "shift":
+        for chave, pred in (("nome", lambda x: "PROFISSIONAL" in x),
+                            ("m", lambda x: x.startswith("MANHA")),
+                            ("t", lambda x: x.startswith("TARDE"))):
+            i = achar(pred)
+            if i is not None:
+                cm[chave] = i
+    elif cfg["layout"] == "team":
+        i = achar(lambda x: "EQUIPE" in x or "PROFISSIONAL" in x)
+        if i is not None:
+            cm["nome"] = i
+    else:
+        i = achar(lambda x: "SOBREAVISO" in x)
+        if i is not None and i >= 2:
+            cm["b"], cm["a"] = i, i - 1
+    return cm
+
+
+def section_from_title(cell):
+    k = norm_key(clean_text(cell))
+    if not k.startswith("ESCALA"):
+        return None
+    for pat, sec in TITLE_KEYWORDS:
+        if re.search(pat, k):
+            return sec
+    return None
 
 
 def is_feriado(cell):
     return 'FERIADO' in cell.upper()
 
 
+def looks_like_person(cell):
+    c = cell.strip()
+    tm = TIME_RANGE_RE.match(c)
+    if tm:
+        c = tm.group(2)
+    return bool(split_rank(c)[0])
+
+
+def weekday_key(s):
+    return norm_key(s).replace('-', ' ').split(' ')[0][:3] if s.strip() else ''
+
+
 def parse_doc(text):
+    """Devolve (secoes, problemas, avisos). problemas impedem a publicacao;
+    avisos sao irregularidades contornadas que a administracao deve corrigir
+    no documento."""
+    text = text.lstrip('﻿').replace('\r\n', '\n').replace('\r', '\n')
     sections_out = []
+    by_name = {}
+    problemas, avisos = [], []
     cur_cfg = cur_days = cur_day = None
     expect_cols = None
+    colmap = {}
     seen_title_row = seen_header_row = False
+    prev_is_row = False
 
     def flush_day():
         nonlocal cur_day
@@ -125,62 +184,120 @@ def parse_doc(text):
             cur_days.append(cur_day)
         cur_day = None
 
-    for raw_line in text.split('\n'):
-        line = raw_line.rstrip('\n')
-        heading = HEADING_RE.match(line.strip())
+    def start_section(name):
+        nonlocal cur_cfg, cur_days, expect_cols, seen_title_row, seen_header_row, colmap
+        cur_cfg = SECTIONS[name]
+        colmap = default_colmap(cur_cfg)
+        if name not in by_name:
+            by_name[name] = []
+            sections_out.append((cur_cfg, by_name[name]))
+        cur_days = by_name[name]
+        expect_cols = cur_cfg["cols_total"]
+        seen_title_row = seen_header_row = False
+
+    def end_section():
+        nonlocal cur_cfg, cur_days
+        flush_day()
+        cur_cfg = cur_days = None
+
+    for lineno, raw_line in enumerate(text.split('\n'), start=1):
+        line = raw_line.rstrip()
+        stripped = line.strip()
+
+        heading = HEADING_RE.match(stripped)
         if heading:
             flush_day()
             name = clean_text(heading.group(1)).upper()
             if name in SECTIONS:
-                cur_cfg = SECTIONS[name]
-                cur_days = []
-                sections_out.append((cur_cfg, cur_days))
-                expect_cols = cur_cfg["cols_total"]
-                seen_title_row = seen_header_row = False
+                start_section(name)
             else:
-                cur_cfg = None
-                cur_days = None
+                end_section()
+            prev_is_row = False
             continue
 
-        if cur_cfg is None or not line.strip().startswith('|'):
+        if not stripped.startswith('|'):
+            prev_is_row = False
             continue
-        if ALIGN_ROW_RE.match(line.strip()):
+        starts_table = not prev_is_row
+        prev_is_row = True
+        if ALIGN_ROW_RE.match(stripped):
+            continue
+
+        first_raw = (raw_cells(stripped) or [''])[0]
+        title_sec = section_from_title(first_raw)
+        if title_sec:
+            flush_day()
+            start_section(title_sec)
+            seen_title_row = True
+            continue
+
+        if cur_cfg is None:
             continue
 
         cells = split_row(line, expect_cols)
         if cells is None:
             continue
+
+        # Tabela nova, sem titulo de secao, depois que a tabela atual ja
+        # comecou: se nao parece continuacao da mesma escala (data ou celula
+        # de data vazia), e outra coisa (ex: listas de apoio no fim do
+        # documento) e encerra a secao.
+        if starts_table and seen_header_row:
+            if not (DATE_RE.match(cells[0]) or cells[0].strip() == ''):
+                end_section()
+                continue
+
         if not seen_title_row:
             seen_title_row = True
             continue
         if not seen_header_row:
             seen_header_row = True
+            colmap = build_colmap(cur_cfg, cells)
             continue
 
-        need = 3 if cur_cfg["layout"] == "shift" else (1 if cur_cfg["layout"] == "team" else 2)
         first = cells[0]
+        offset = 0
         m = DATE_RE.match(first)
         if m:
             flush_day()
-            dd, mm, yy = (int(x) for x in m.group(1).split('/'))
-            cur_day = {"d": m.group(1), "wd": weekday_pt(dd, mm, yy)}
+            dd, mm, yy = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                d = date(yy, mm, dd)
+            except ValueError:
+                problemas.append(f'{cur_cfg["label"]}, linha {lineno}: data inválida "{m.group(1)}/{m.group(2)}/{m.group(3)}".')
+                continue
+            dstr = d.strftime("%d/%m/%Y")
+            wd = WEEKDAYS_PT[d.weekday()]
+            wd_doc = weekday_key(m.group(4))
+            if wd_doc and wd_doc != weekday_key(wd):
+                avisos.append(f'{cur_cfg["label"]}, linha {lineno}: {dstr} está escrito como "{m.group(4).strip()}", mas é {wd}.')
+            if not re.match(r'^\d{1,2}/\d{1,2}/\d{4}\s*(?:-{1,2}|–|—)', first) and m.group(4).strip():
+                avisos.append(f'{cur_cfg["label"]}, linha {lineno}: falta o "-" entre a data e o dia da semana em "{first}".')
+            cur_day = {"d": dstr, "wd": wd}
             if cur_cfg["layout"] == "shift":
                 cur_day["r"] = []
             elif cur_cfg["layout"] == "team":
                 cur_day["t"] = []
             else:
                 cur_day["a"], cur_day["b"] = [], []
-            fields = cells[1:1 + need]
         else:
             if cur_day is None:
                 continue
-            # linha bem formada: cells[0] e o espaco (vazio) da celula de data
-            # mesclada. Linha malformada: a celula de data foi removida do
-            # texto exportado e o conteudo real comeca ja em cells[0].
-            fields = cells[1:1 + need] if cells[0].strip() == '' else cells[0:need]
+            c0 = cells[0].strip()
+            if c0 and len(cells) > 1 and not looks_like_person(c0) and not is_feriado(c0) and looks_like_person(cells[1]):
+                # texto solto na coluna de data (ex: um "f" digitado por engano)
+                avisos.append(f'{cur_cfg["label"]}, linha {lineno}: texto "{c0}" na coluna de data foi ignorado (em {cur_day["d"]}).')
+            elif c0:
+                # linha malformada: a celula de data sumiu do texto exportado e
+                # o conteudo real ja comeca em cells[0].
+                offset = -1
+
+        def col(nome):
+            i = colmap[nome] + offset
+            return cells[i] if 0 <= i < len(cells) else ''
 
         if cur_cfg["layout"] == "shift":
-            name_cell, m_cell, t_cell = (fields + ['', '', ''])[:3]
+            name_cell, m_cell, t_cell = col("nome"), col("m"), col("t")
             if is_feriado(name_cell):
                 cur_day["feriado"] = strip_rg(name_cell)
                 continue
@@ -190,27 +307,28 @@ def parse_doc(text):
             if s:
                 cur_day["r"].append([strip_rg(name_cell), s])
         elif cur_cfg["layout"] == "team":
-            name_cell = (fields + [''])[0]
+            name_cell = col("nome")
             if is_feriado(name_cell):
                 cur_day["feriado"] = strip_rg(name_cell)
                 continue
             if name_cell.strip():
                 cur_day["t"].append(strip_rg(name_cell))
         else:
-            a_cell, b_cell = (fields + ['', ''])[:2]
-            tm = TIME_RANGE_RE.match(a_cell.strip())
-            if tm:
-                cur_day["a"].append({"n": strip_rg(tm.group(2)), "t": tm.group(1).replace(' ', '')})
-            elif a_cell.strip():
-                cur_day["a"].append({"n": strip_rg(a_cell)})
-            tm2 = TIME_RANGE_RE.match(b_cell.strip())
-            if tm2:
-                cur_day["b"].append({"n": strip_rg(tm2.group(2)), "t": tm2.group(1).replace(' ', '')})
-            elif b_cell.strip():
-                cur_day["b"].append({"n": strip_rg(b_cell)})
+            for lado in ("a", "b"):
+                cell = col(lado)
+                if is_feriado(cell):
+                    cur_day["feriado"] = strip_rg(cell)
+                    continue
+                tm = TIME_RANGE_RE.match(cell.strip())
+                if tm:
+                    cur_day[lado].append({"n": strip_rg(tm.group(2)), "t": tm.group(1).replace(' ', '')})
+                elif cell.strip():
+                    cur_day[lado].append({"n": strip_rg(cell)})
 
     flush_day()
-    return sections_out
+    for _, days in sections_out:
+        days.sort(key=lambda d: tuple(reversed([int(x) for x in d["d"].split('/')])))
+    return sections_out, problemas, avisos
 
 
 def dia_names(cfg, day):
@@ -222,14 +340,14 @@ def dia_names(cfg, day):
 
 
 def fetch_doc_text(doc_id):
-    url = f"https://docs.google.com/document/d/{doc_id}/export?format=txt"
+    url = f"https://docs.google.com/document/d/{doc_id}/export?format=md"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read()
     return raw.decode("utf-8", errors="replace")
 
 
-def build_escalas_json(sections, doc_id):
+def build_mes_json(sections, fonte, avisos):
     month_counts = Counter()
     out_sections = []
     for cfg, days in sections:
@@ -237,28 +355,25 @@ def build_escalas_json(sections, doc_id):
         entry["days"] = days
         out_sections.append(entry)
         for d in days:
-            dd, mm, yy = (int(x) for x in d["d"].split('/'))
+            _, mm, yy = (int(x) for x in d["d"].split('/'))
             month_counts[(mm, yy)] += 1
 
-    competencia = None
-    if month_counts:
-        (mm, yy), _ = month_counts.most_common(1)[0]
-        competencia = f"{MONTHS_PT[mm - 1]}/{yy}"
-
+    (mm, yy), _ = month_counts.most_common(1)[0]
+    doc_id = fonte.get("docId")
     return {
-        "competencia": competencia,
+        "id": mes_id(mm, yy),
+        "competencia": competencia_label(mm, yy),
         "atualizadoEm": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fonte": fonte,
         "docId": doc_id,
-        "linkEdicao": f"https://docs.google.com/document/d/{doc_id}/edit",
+        "linkEdicao": f"https://docs.google.com/document/d/{doc_id}/edit" if doc_id else None,
+        "avisosDocumento": avisos,
         "escalas": out_sections,
     }
 
 
 def merge_contatos(sections, path):
-    existing = []
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            existing = json.load(f)
+    existing = ler_json(path, [])
     by_key = {norm_key(c["nome"]): c for c in existing}
 
     for cfg, days in sections:
@@ -276,133 +391,97 @@ def merge_contatos(sections, path):
                     by_key[key] = novo
                     existing.append(novo)
 
-    existing.sort(key=lambda c: c["nome"])
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(existing, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    existing.sort(key=lambda c: norm_key(c["nome"]))
+    gravar_json(path, existing)
 
 
-def parse_br_date(s):
-    d, m, y = s.split('/')
-    return date(int(y), int(m), int(d))
-
-
-def load_ferias(path):
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    periodos = []
-    for p in data.get("periodos", []):
-        try:
-            periodos.append({
-                "key": norm_key(split_rank(p["nome"])[1]),
-                "nome": p["nome"],
-                "inicio": parse_br_date(p["inicio"]),
-                "fim": parse_br_date(p["fim"]),
-            })
-        except (KeyError, ValueError):
+def atualizar_indice(data_dir):
+    pasta = os.path.join(data_dir, "escalas")
+    meses = []
+    for nome in sorted(os.listdir(pasta)):
+        if not re.match(r'^\d{4}-\d{2}\.json$', nome):
             continue
-    return periodos
-
-
-def apply_ferias_exclusion(sections, periodos):
-    """Remove dos dias quem estiver de ferias naquela data. Retorna a lista
-    de conflitos encontrados (para entrar na auditoria)."""
-    if not periodos:
-        return []
-    conflitos = []
-
-    def em_ferias(nome_raw, d):
-        key = norm_key(split_rank(nome_raw)[1])
-        for p in periodos:
-            if p["key"] == key and p["inicio"] <= d <= p["fim"]:
-                return True
-        return False
-
-    for cfg, days in sections:
-        for day in days:
-            dd_, mm_, yy_ = (int(x) for x in day["d"].split('/'))
-            d = date(yy_, mm_, dd_)
-            if cfg["layout"] == "shift":
-                mantidos = []
-                for n, s in day["r"]:
-                    if em_ferias(n, d):
-                        conflitos.append({"nome": n, "escalaId": cfg["id"], "escalaLabel": cfg["label"], "data": day["d"]})
-                    else:
-                        mantidos.append([n, s])
-                day["r"] = mantidos
-            elif cfg["layout"] == "team":
-                mantidos = []
-                for n in day["t"]:
-                    if em_ferias(n, d):
-                        conflitos.append({"nome": n, "escalaId": cfg["id"], "escalaLabel": cfg["label"], "data": day["d"]})
-                    else:
-                        mantidos.append(n)
-                day["t"] = mantidos
-            else:
-                for col in ("a", "b"):
-                    mantidos = []
-                    for e in day[col]:
-                        if em_ferias(e["n"], d):
-                            conflitos.append({"nome": e["n"], "escalaId": cfg["id"], "escalaLabel": cfg["label"], "data": day["d"]})
-                        else:
-                            mantidos.append(e)
-                    day[col] = mantidos
-    return conflitos
+        d = ler_json(os.path.join(pasta, nome))
+        meses.append({
+            "id": d["id"],
+            "competencia": d["competencia"],
+            "arquivo": f"escalas/{nome}",
+            "atualizadoEm": d.get("atualizadoEm"),
+        })
+    meses.sort(key=lambda m: m["id"], reverse=True)
+    vigente = escolher_vigente([m["id"] for m in meses])
+    gravar_json(os.path.join(pasta, "index.json"), {"vigente": vigente, "meses": meses})
+    if vigente:
+        atual = ler_json(os.path.join(pasta, f"{vigente}.json"))
+        gravar_se_mudou(os.path.join(data_dir, "escalas.json"), atual, "atualizadoEm")
+    return vigente, meses
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Uso: python3 scripts/sync_escala.py <DOC_ID> [caminho_txt_local]", file=sys.stderr)
-        sys.exit(1)
-    doc_id = sys.argv[1]
+    ap = argparse.ArgumentParser(description="Sincroniza escalas mensais (Google Docs/Markdown) para data/escalas/.")
+    ap.add_argument("doc_ids", nargs="*", help="IDs dos documentos Google Docs (um por mês)")
+    ap.add_argument("--arquivo", action="append", default=[], help="arquivo .md exportado do Google Docs (pode repetir)")
+    ap.add_argument("--data-dir", default=DATA_DIR)
+    args = ap.parse_args()
+    if not args.doc_ids and not args.arquivo:
+        ap.error("informe ao menos um DOC_ID ou --arquivo")
 
-    if len(sys.argv) >= 3:
-        with open(sys.argv[2], encoding="utf-8") as f:
-            text = f.read()
-    else:
-        text = fetch_doc_text(doc_id)
+    fontes = [("doc", d) for d in args.doc_ids] + [("arquivo", a) for a in args.arquivo]
+    resultados, falhas = [], []
+    for tipo, ref in fontes:
+        try:
+            if tipo == "doc":
+                text = fetch_doc_text(ref)
+                fonte = {"tipo": "google-docs", "docId": ref}
+            else:
+                with open(ref, encoding="utf-8") as f:
+                    text = f.read()
+                fonte = {"tipo": "arquivo", "nome": os.path.basename(ref)}
+        except Exception as e:
+            falhas.append(f"{ref}: não foi possível ler ({e}).")
+            continue
 
-    sections = parse_doc(text)
-
-    missing = [cfg["label"] for cfg, days in sections if not days]
-    found_ids = {cfg["id"] for cfg, _ in sections}
-    absent = [cfg["label"] for cfg in SECTIONS.values() if cfg["id"] not in found_ids]
-    if absent or missing:
-        print(f"ERRO: não foi possível reconhecer corretamente o documento.", file=sys.stderr)
+        sections, problemas, avisos = parse_doc(text)
+        found_ids = {cfg["id"] for cfg, _ in sections}
+        absent = [cfg["label"] for cfg in SECTIONS.values() if cfg["id"] not in found_ids]
+        empty = [cfg["label"] for cfg, days in sections if not days]
         if absent:
-            print(f"  Seções não encontradas: {', '.join(absent)}", file=sys.stderr)
-        if missing:
-            print(f"  Seções encontradas sem nenhum dia: {', '.join(missing)}", file=sys.stderr)
-        print("  Nada foi escrito -- o site continua com os últimos dados válidos.", file=sys.stderr)
+            problemas.append(f"Seções não encontradas: {', '.join(absent)}.")
+        if empty:
+            problemas.append(f"Seções sem nenhum dia: {', '.join(empty)}.")
+        if problemas:
+            falhas.extend(f"{ref}: {p}" for p in problemas)
+            continue
+        resultados.append((ref, sections, build_mes_json(sections, fonte, avisos)))
+
+    data_dir = args.data_dir
+    for ref, sections, mes in resultados:
+        mudou = gravar_se_mudou(os.path.join(data_dir, "escalas", f"{mes['id']}.json"), mes, "atualizadoEm")
+        merge_contatos(sections, os.path.join(data_dir, "contatos.json"))
+        total_dias = sum(len(d) for _, d in sections)
+        print(f"OK: {mes['competencia']} — {len(sections)} escalas, {total_dias} dias ({ref}){'' if mudou else ' — sem alterações'}.")
+        for a in mes["avisosDocumento"]:
+            print(f"  aviso: {a}")
+
+    if not resultados:
+        print("ERRO: nenhum documento pôde ser lido:", file=sys.stderr)
+        for f in falhas:
+            print(f"  - {f}", file=sys.stderr)
         sys.exit(2)
 
-    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_dir = os.path.join(repo_root, "data")
-    os.makedirs(data_dir, exist_ok=True)
+    vigente, meses = atualizar_indice(data_dir)
+    print(f"Meses publicados: {', '.join(m['competencia'] for m in meses)} (vigente: {vigente}).")
 
-    merge_contatos(sections, os.path.join(data_dir, "contatos.json"))
+    resultado = auditoria.gerar(data_dir)
+    r = resultado["resumo"]
+    print(f"Auditoria do mês vigente: alta={r['alta']}, média={r['media']}, baixa={r['baixa']}.")
 
-    periodos = load_ferias(os.path.join(data_dir, "ferias.json"))
-    conflitos_ferias = apply_ferias_exclusion(sections, periodos)
-
-    escalas = build_escalas_json(sections, doc_id)
-    with open(os.path.join(data_dir, "escalas.json"), "w", encoding="utf-8") as f:
-        json.dump(escalas, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-
-    resultado_auditoria = auditoria.run_audit(escalas["escalas"], conflitos_ferias)
-    with open(os.path.join(data_dir, "auditoria.json"), "w", encoding="utf-8") as f:
-        json.dump(resultado_auditoria, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-
-    total_dias = sum(len(d) for _, d in sections)
-    r = resultado_auditoria["resumo"]
-    print(f"OK: {escalas['competencia']} — {len(sections)} escalas, {total_dias} dias no total.")
-    print(f"Auditoria: {len(resultado_auditoria['achados'])} achados (alta={r['alta']}, média={r['media']}, baixa={r['baixa']}).")
-    if conflitos_ferias:
-        print(f"Férias: {len(conflitos_ferias)} lançamento(s) removido(s) por conflito com férias.")
+    if falhas:
+        print("ERRO: não foi possível reconhecer corretamente o(s) documento(s):", file=sys.stderr)
+        for f in falhas:
+            print(f"  - {f}", file=sys.stderr)
+        print("  Nada desse(s) documento(s) foi gravado -- o site continua com os últimos dados válidos deles.", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":
