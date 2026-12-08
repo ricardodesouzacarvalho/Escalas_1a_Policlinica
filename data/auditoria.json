@@ -1,9 +1,9 @@
 {
-  "geradoEm": "2026-12-08T18:41:09Z",
+  "geradoEm": "2026-12-08T18:48:42Z",
   "vigente": "2026-12",
   "resumo": {
     "alta": 1,
-    "media": 0,
+    "media": 1,
     "baixa": 0
   },
   "achados": [
@@ -14,6 +14,14 @@
       "data": "25/12/2026",
       "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
       "mes": "2026-12"
+    },
+    {
+      "tipo": "feriado_fora_calendario",
+      "escalaId": null,
+      "data": "31/12/2026",
+      "severidade": "media",
+      "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
+      "mes": "2026-12"
     }
   ],
   "meses": [
@@ -22,7 +30,7 @@
       "competencia": "Dezembro/2026",
       "resumo": {
         "alta": 1,
-        "media": 0,
+        "media": 1,
         "baixa": 0
       },
       "achados": [
@@ -33,6 +41,14 @@
           "data": "25/12/2026",
           "descricao": "Oficial de Dia é serviço 24h, mas 25/12/2026 (sexta-feira) está marcado como \"FERIADO NATAL\" sem ninguém lançado.",
           "mes": "2026-12"
+        },
+        {
+          "tipo": "feriado_fora_calendario",
+          "escalaId": null,
+          "data": "31/12/2026",
+          "severidade": "media",
+          "descricao": "31/12/2026 está marcado como feriado em Administrativo, mas não é feriado oficial: é ponto facultativo (Véspera de Ano-Novo); Assistencial, SPA e Enfermagem trabalham normalmente. Se for ponto facultativo, vale escrever \"PONTO FACULTATIVO\" na escala.",
+          "mes": "2026-12"
         }
       ]
     },
@@ -41,7 +57,7 @@
       "competencia": "Novembro/2026",
       "resumo": {
         "alta": 4,
-        "media": 0,
+        "media": 2,
         "baixa": 0
       },
       "achados": [
@@ -79,6 +95,22 @@
           "data": "26/11/2026",
           "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
           "descricao": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS está escalado(a) em Assistencial em 26/11/2026, mas está de férias de 21/11/2026 a 30/11/2026 (Trello).",
+          "mes": "2026-11"
+        },
+        {
+          "tipo": "feriado_inconsistente",
+          "escalaId": null,
+          "data": "02/11/2026",
+          "severidade": "media",
+          "descricao": "02/11/2026 é feriado nacional (Finados): está marcado como feriado em Enfermagem, mas Assistencial, SPA e Administrativo têm militares escalados. Confirme se haverá expediente.",
+          "mes": "2026-11"
+        },
+        {
+          "tipo": "feriado_inconsistente",
+          "escalaId": null,
+          "data": "20/11/2026",
+          "severidade": "media",
+          "descricao": "20/11/2026 é feriado nacional (Dia Nacional de Zumbi e da Consciência Negra): está marcado como feriado em Enfermagem, mas Assistencial, SPA e Administrativo têm militares escalados. Confirme se haverá expediente.",
           "mes": "2026-11"
         }
       ]

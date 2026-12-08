@@ -13,7 +13,7 @@
   <div class="subhero-inner">
     <h1>Auditoria das escalas</h1>
     <p>Verificações automáticas rodadas a cada sincronização: conflitos com férias, dias sem cobertura em
-       escalas de plantão 24h, nomes parecidos que podem ser a mesma pessoa grafada de forma diferente e
+       escalas de plantão 24h (inclusive em feriados), feriados conferidos com o calendário oficial, nomes parecidos que podem ser a mesma pessoa grafada de forma diferente e
        irregularidades no documento de origem.
        Nada aqui é alterado manualmente — corrija na fonte (Google Docs ou Trello) e sincronize de novo.</p>
   </div>
@@ -46,6 +46,9 @@ const TIPOS={
   dia_sem_profissional:"Dia sem profissional",
   feriado_sem_cobertura:"Feriado sem cobertura 24h",
   lacuna_cobertura:"Lacuna de cobertura 24h",
+  feriado_inconsistente:"Feriado marcado só em parte das escalas",
+  feriado_fora_calendario:"Feriado fora do calendário oficial",
+  feriado_nao_marcado:"Feriado oficial não marcado",
   nome_parecido:"Possível nome duplicado",
   documento:"Documento de origem",
 };

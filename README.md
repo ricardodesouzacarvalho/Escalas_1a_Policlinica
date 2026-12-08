@@ -72,13 +72,15 @@ aviso na Auditoria para ser corrigido no Google Docs.
 
 ### Férias (`data/ferias.json`)
 
-`scripts/sync_ferias.py` lê o quadro Trello "PLANO DE FÉRIAS 2.0" e gera
-`data/ferias.json`. No GitHub Actions, configure a variável `TRELLO_BOARD_ID`
-(id ou link do quadro). Se o quadro for público ("qualquer pessoa com o link"),
-basta isso; se for privado, crie também os segredos `TRELLO_KEY` e
-`TRELLO_TOKEN` de uma conta que seja membro do quadro
-(https://trello.com/power-ups/admin → chave da API e token). Convenção
-esperada do quadro:
+`scripts/sync_ferias.py` lê o quadro Trello de férias e gera
+`data/ferias.json`. **As alterações de férias são feitas no quadro
+"Cópia PLANO de Férias 2.0"** (id `6b180a908a37779b056d476e`), que é o padrão
+do workflow; para usar outro quadro, crie a variável `TRELLO_BOARD_ID`. O
+quadro é privado: para a leitura automática de hora em hora, crie os segredos
+`TRELLO_KEY` e `TRELLO_TOKEN` de uma conta que seja membro do quadro
+(https://trello.com/power-ups/admin → chave da API e token). Sem eles o passo
+de férias só avisa e segue, e as férias são atualizadas sob demanda.
+Convenção esperada do quadro:
 
 - **Uma lista por mês/ano**, nomeada `<MÊS> <ANO>` (ex: "NOVEMBRO 2026"). Só
   essas listas são lidas. Outras listas (ex: "APROVAÇÃO DO DIRETOR" — período
@@ -130,11 +132,39 @@ publicados** — a página tem um seletor de mês. Verifica:
   todo santo dia do mês; qualquer data faltando é sinalizada.
 - **Possível nome duplicado** — dois nomes muito parecidos nas escalas
   (provável erro de digitação criando duas "pessoas" para o mesmo militar).
+- **Feriado sem cobertura 24h** — Oficial de Dia/Permanência com o dia
+  marcado como feriado e ninguém lançado (feriado não dispensa serviço 24h).
+- **Feriados x calendário oficial** (`scripts/feriados.py`: nacionais,
+  estaduais RJ e municipais Rio, com Páscoa/Carnaval calculados) — feriado
+  marcado só em parte das escalas, dia marcado como feriado que não é feriado
+  oficial (ex.: ponto facultativo — escreva "PONTO FACULTATIVO" na escala) e
+  feriado oficial que nenhuma escala marcou.
 - **Documento de origem** — pequenos erros contornados na leitura (data sem
   "-", texto solto na coluna de data, dia da semana trocado).
 
 Exibida em `auditoria.html`, com um contador vermelho na navegação com os
 achados de severidade alta do mês vigente.
+
+### Alterações após a publicação (`alteracoes` em cada mês)
+
+A cada sincronização, `scripts/alteracoes.py` compara o mês novo com o que
+estava publicado e registra cada diferença (militar que entrou, saiu ou mudou
+de turno/função num dia; dia que virou feriado). O site mostra:
+
+- etiqueta roxa **NOVO/ALTERADO dd/mm** no militar e uma caixa "✎ Alterado
+  em" no dia (alterações dos últimos 10 dias);
+- no Painel, o histórico completo de alterações do mês;
+- na "Minha escala", as alterações que afetaram aquele militar.
+
+### Hoje e "Minha escala"
+
+- **Hoje** (horário de Brasília): o cartão do dia fica destacado em dourado,
+  as escalas abrem já rolando até ele (botão "📍 Ir para hoje" na legenda) e o
+  Painel mostra quem está de serviço hoje em cada escala.
+- **Minha escala**: clicar no nome de qualquer militar abre só os dias dele no
+  mês (link pessoal `#mes=AAAA-MM&militar=nome`), com botões para copiar o
+  link, enviar ao militar pelo WhatsApp, adicionar cada dia ao Google Agenda
+  ou baixar todos num arquivo de calendário (.ics).
 
 ### Por que o botão de atualizar não sincroniza direto
 

@@ -2786,5 +2786,250 @@
         }
       ]
     }
+  ],
+  "alteracoes": [
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "FERIADO NATAL"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+      "antes": "Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ FERNANDO CORREIA CRUZ",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ JANE CLARICE DE FARIA RAMOS",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "oficial",
+      "escalaLabel": "Oficial de Dia",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "FERIADO NATAL"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "oficial",
+      "escalaLabel": "Oficial de Dia",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+      "antes": "Oficial de Dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "oficial",
+      "escalaLabel": "Oficial de Dia",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ JANE CLARICE DE FARIA RAMOS",
+      "antes": "Sobreaviso"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "FERIADO NATAL"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ FERNANDO CORREIA CRUZ",
+      "antes": "Tarde"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ JANE CLARICE DE FARIA RAMOS",
+      "antes": "Manhã"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "FERIADO NATAL"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN GILE PIRES MENDONÇA MORAIS",
+      "antes": "Permanência"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN SANDRO LUIZ DE SOUZA",
+      "antes": "Sobreaviso"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "FERIADO NATAL"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ANA CLARA TEIXEIRA BECHTLUFFT",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL FRANK RONALD MOREIRA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT KÁTIA TORRES BIONDI",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:32:10Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "25/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN SEVERINA PEREIRA ALVES",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-08T18:41:09Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "feriado",
+      "antes": "FERIADO NATAL",
+      "depois": null
+    },
+    {
+      "em": "2026-12-08T18:41:09Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN GILE PIRES MENDONÇA MORAIS",
+      "depois": "Permanência"
+    },
+    {
+      "em": "2026-12-08T18:41:09Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "25/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN SANDRO LUIZ DE SOUZA",
+      "depois": "Sobreaviso"
+    }
   ]
 }

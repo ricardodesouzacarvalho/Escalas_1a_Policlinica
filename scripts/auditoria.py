@@ -16,6 +16,11 @@ Verificacoes (por mes):
     Permanencia), falta uma data do mes -- elas devem cobrir todo dia.
   - nome_parecido: dois nomes distintos grafados de forma muito parecida
     (possivel erro de digitacao gerando duas "pessoas" para o mesmo militar).
+  - feriado_inconsistente / feriado_fora_calendario / feriado_nao_marcado:
+    confere a marcação de feriados contra o calendário (scripts/feriados.py:
+    nacionais, estaduais RJ e municipais Rio) -- feriado marcado só em
+    algumas escalas, dia marcado como feriado que não é feriado oficial, ou
+    feriado oficial que nenhuma escala marcou.
   - documento: irregularidades no documento de origem que o leitor
     contornou (data sem hifen, texto solto na coluna de data, dia da semana
     errado) -- vale corrigir no Google Docs.
@@ -31,6 +36,7 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import feriados as cal  # noqa: E402
 from comum import (  # noqa: E402
     DATA_DIR, escolher_vigente, gravar_se_mudou, ler_json, norm_key,
     parse_br_date, pessoa_key,
@@ -99,6 +105,62 @@ def checar_dias_vazios(sc):
                 f"\"{day['feriado']}\" sem ninguém lançado."
             ),
         } for day in sc["days"] if "feriado" in day and not dia_names(sc, day)]
+    return achados
+
+
+def _lista(nomes):
+    nomes = list(nomes)
+    return nomes[0] if len(nomes) == 1 else ", ".join(nomes[:-1]) + " e " + nomes[-1]
+
+
+def checar_feriados(escalas):
+    """Marcação de feriados x calendário oficial, comparando as escalas de
+    expediente entre si (as de cobertura 24h trabalham em feriado e têm
+    verificação própria)."""
+    expediente = [sc for sc in escalas if sc["id"] not in COBERTURA_24H]
+    por_data = {}
+    for sc in expediente:
+        for day in sc["days"]:
+            info = por_data.setdefault(day["d"], {"marcou": [], "trabalha": []})
+            if "feriado" in day:
+                info["marcou"].append(sc["label"])
+                if "FACULTATIVO" in norm_key(day["feriado"]):
+                    info.setdefault("facultativo", True)
+                else:
+                    info["facultativo"] = False
+            elif dia_names(sc, day):
+                info["trabalha"].append(sc["label"])
+    anos = {parse_br_date(d).year for d in por_data}
+    oficiais, facultativos = {}, {}
+    for ano in anos:
+        oficiais.update(cal.feriados(ano))
+        facultativos.update(cal.pontos_facultativos(ano))
+
+    achados = []
+    for data, info in sorted(por_data.items(), key=lambda kv: kv[0].split("/")[::-1]):
+        dt = parse_br_date(data)
+        oficial = oficiais.get(dt)
+        marcou, trabalha = info["marcou"], info["trabalha"]
+        base = {"tipo": None, "escalaId": None, "data": data}
+        if oficial:
+            nome, esfera = oficial
+            if marcou and trabalha:
+                achados.append({**base, "severidade": "media", "tipo": "feriado_inconsistente",
+                    "descricao": f"{data} é feriado {esfera} ({nome}): está marcado como feriado em "
+                                 f"{_lista(marcou)}, mas {_lista(trabalha)} têm militares escalados. "
+                                 f"Confirme se haverá expediente."})
+            elif not marcou and trabalha:
+                achados.append({**base, "severidade": "baixa", "tipo": "feriado_nao_marcado",
+                    "descricao": f"{data} é feriado {esfera} ({nome}), mas nenhuma escala o marcou como "
+                                 f"feriado ({_lista(trabalha)} têm militares escalados). Confirme se haverá expediente."})
+        elif marcou and not info.get("facultativo"):
+            fac = facultativos.get(dt)
+            motivo = f"é ponto facultativo ({fac})" if fac else "não consta do calendário"
+            resto = f"; {_lista(trabalha)} trabalham normalmente" if trabalha else ""
+            achados.append({**base, "severidade": "media", "tipo": "feriado_fora_calendario",
+                "descricao": f"{data} está marcado como feriado em {_lista(marcou)}, mas não é feriado "
+                             f"oficial: {motivo}{resto}. Se for ponto facultativo, vale escrever "
+                             f"\"PONTO FACULTATIVO\" na escala."})
     return achados
 
 
@@ -171,6 +233,7 @@ def auditar_mes(mes, periodos):
         if sc["id"] in COBERTURA_24H:
             achados.extend(checar_lacunas(sc))
     achados.extend(checar_nomes_parecidos(mes["escalas"]))
+    achados.extend(checar_feriados(mes["escalas"]))
     for aviso in mes.get("avisosDocumento") or []:
         achados.append({
             "severidade": "media",

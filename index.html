@@ -94,6 +94,7 @@ let META={};
 let CONTACT_BY_KEY={};
 let FERIAS={atualizadoEm:null,linkQuadro:null,periodos:[]};
 let FERIAS_BY_KEY=new Map();
+let CONTATOS=[];       // todos os militares (com ou sem WhatsApp)
 
 /* ---------- HELPERS ---------- */
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -150,6 +151,60 @@ function alertButton(personName,dateStr,escLabel){
   return `<a class="alert-btn" href="${esc(href)}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(personName)} em ${esc(dateStr)}" aria-label="Reportar inconsistência na escala de ${esc(personName)} em ${esc(dateStr)}" onclick="event.stopPropagation()">${ALERT_ICON}</a>`;
 }
 
+/* ---------- HOJE (horário de Brasília) ---------- */
+const TZ_BR="America/Sao_Paulo";
+const hojeBR=()=>new Intl.DateTimeFormat("pt-BR",{timeZone:TZ_BR,day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
+let HOJE=hojeBR();
+const ehHoje=d=>d===HOJE;
+const HOJE_TAG=`<span class="hoje-tag">HOJE</span>`;
+function irParaHoje(suave=true){
+  const alvo=document.querySelector("#content .card.today, #content .mrow.today");
+  if(alvo){alvo.scrollIntoView({behavior:suave?"smooth":"auto",block:"start"});return true;}
+  return false;
+}
+
+/* ---------- MINHA ESCALA (link pessoal por militar: #mes=AAAA-MM&militar=nome) ---------- */
+const PUBLIC_URL="https://ricardodesouzacarvalho.github.io/Escalas_1a_Policlinica/";
+const slugPessoa=n=>pkey(n).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function linkMilitar(n,mes){const h=new URLSearchParams();h.set("mes",mes||state.mes||"");h.set("militar",slugPessoa(n));return "#"+h.toString();}
+function nameLink(nameRaw,texto){
+  return `<a class="name name-link" href="${esc(linkMilitar(nameRaw))}" title="Ver só a escala de ${esc(texto)}">${esc(texto)}</a>`;
+}
+
+/* ---------- ALTERAÇÕES APÓS A PUBLICAÇÃO (registradas pela sincronização) ---------- */
+const ALT_RECENTE_DIAS=10;   // marca no dia/militar só o que mudou nos últimos dias
+let ALT=[],ALT_DIA=new Map(),ALT_PESSOA=new Map();
+function indexAlteracoes(lista){
+  ALT=(lista||[]).slice();ALT_DIA=new Map();ALT_PESSOA=new Map();
+  const limite=Date.now()-ALT_RECENTE_DIAS*864e5;
+  ALT.forEach(a=>{
+    if(new Date(a.em).getTime()<limite)return;
+    const kd=a.escala+"|"+a.data;
+    if(!ALT_DIA.has(kd))ALT_DIA.set(kd,[]);
+    ALT_DIA.get(kd).push(a);
+    if(a.nome&&a.tipo!=="saiu")ALT_PESSOA.set(kd+"|"+pkey(a.nome),a);
+  });
+}
+const dataCurta=iso=>new Date(iso).toLocaleDateString("pt-BR",{timeZone:TZ_BR,day:"2-digit",month:"2-digit"});
+function altDescricao(a){
+  if(a.tipo==="feriado")return a.depois?`dia marcado como ${a.depois}`:`deixou de ser ${a.antes}`;
+  const r=rank(a.nome),nm=(r.label?r.label+" ":"")+r.rest;
+  if(a.tipo==="entrou")return `entrou ${nm} (${a.depois})`;
+  if(a.tipo==="saiu")return `saiu ${nm} (${a.antes})`;
+  return `${nm}: ${a.antes} → ${a.depois}`;
+}
+function altFlag(scId,dateStr,nameRaw){
+  const a=scId&&ALT_PESSOA.get(scId+"|"+dateStr+"|"+pkey(nameRaw));
+  if(!a)return "";
+  return `<span class="alt-flag" title="${esc(altDescricao(a))} — alterado em ${esc(dataCurta(a.em))}">${a.tipo==="entrou"?"NOVO":"ALTERADO"} ${esc(dataCurta(a.em))}</span>`;
+}
+function altBox(scId,dateStr){
+  const arr=ALT_DIA.get(scId+"|"+dateStr);
+  if(!arr||!arr.length)return "";
+  const quando=[...new Set(arr.map(a=>dataCurta(a.em)))].join(", ");
+  return `<div class="alt-box"><b>✎ Alterado em ${esc(quando)}:</b> ${arr.map(a=>esc(altDescricao(a))).join("; ")}.</div>`;
+}
+
 /* ---------- FÉRIAS x ESCALA ---------- */
 function brDateToJs(s){const [d,m,y]=s.split("/").map(Number);return new Date(y,m-1,d);}
 function periodoAtivo(p,hoje){const h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());return p._ini<=h&&h<=p._fim;}
@@ -188,11 +243,11 @@ function conflitosDoMes(){
   return out;
 }
 
-function rankHTML(nameRaw,dateStr,escLabel){
+function rankHTML(nameRaw,dateStr,escLabel,scId){
   const r=rank(nameRaw);
   const c=contactFor(r.rest);
   const wa=c?waButton(c.whatsapp,r.full):"";
-  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${ferFlag(nameRaw,dateStr)}${wa}${alertButton(r.full,dateStr,escLabel)}`;
+  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span>${nameLink(nameRaw,r.rest)}${altFlag(scId,dateStr,nameRaw)}${ferFlag(nameRaw,dateStr)}${wa}${alertButton(r.full,dateStr,escLabel)}`;
 }
 const dd=d=>d.slice(0,5);
 
@@ -204,15 +259,16 @@ function dayNames(sc,day){
 function dayBlob(sc,day){return norm(day.d+" "+day.wd+" "+dayNames(sc,day).join(" "));}
 
 /* ---------- STATE (refletido no endereço: #mes=AAAA-MM&escala=id) ---------- */
-const state={mes:null,sched:"painel",view:"day",q:"",feriasTodos:false};
+const state={mes:null,sched:"painel",view:"day",q:"",feriasTodos:false,militar:null};
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
-  return {mes:h.get("mes"),escala:h.get("escala")};
+  return {mes:h.get("mes"),escala:h.get("escala"),militar:h.get("militar")};
 }
 function writeHash(){
   const h=new URLSearchParams();
   if(state.mes)h.set("mes",state.mes);
-  if(state.sched&&state.sched!=="painel")h.set("escala",state.sched);
+  if(state.militar)h.set("militar",state.militar);
+  else if(state.sched&&state.sched!=="painel")h.set("escala",state.sched);
   const s="#"+h.toString();
   if(location.hash!==s)history.replaceState(null,"",s);
 }
@@ -266,11 +322,11 @@ function buildChrome(){
 }
 
 function syncChrome(){
-  document.querySelectorAll("#chipbar .tchip").forEach(b=>{const on=b.dataset.sched===state.sched;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
+  document.querySelectorAll("#chipbar .tchip").forEach(b=>{const on=!state.militar&&b.dataset.sched===state.sched;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   document.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mes===state.mes;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   document.getElementById("sel-tipo").value=state.sched;
   document.getElementById("sel-mes").value=state.mes||"";
-  document.getElementById("seg-view").classList.toggle("hidden",state.sched==="painel"||state.sched==="ferias"||state.sched==="geral");
+  document.getElementById("seg-view").classList.toggle("hidden",!!state.militar||state.sched==="painel"||state.sched==="ferias"||state.sched==="geral");
 }
 
 /* ---------- ALERTA DE FÉRIAS ---------- */
@@ -288,15 +344,25 @@ function renderAlert(){
 /* ---------- STATS + LEGEND ---------- */
 const PRINT_HINT=`<span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
 const FER_LEG=`<span class="item"><span class="fer-flag">FÉRIAS</span> escalado(a) em período de férias</span>`;
+const ALT_LEG=`<span class="item"><span class="alt-flag">NOVO</span> alterado após a publicação (últimos ${ALT_RECENTE_DIAS} dias)</span>`;
 const ALERT_LEG=`<span class="item"><span class="alert-btn" style="margin-left:0">${ALERT_ICON}</span> reportar inconsistência à SAd (WhatsApp)</span>`;
+const temHoje=()=>SCHEDULES.some(s=>s.days.some(d=>ehHoje(d.d)));
+const HOJE_BTN=()=>temHoje()?`<button type="button" class="item hoje-btn" id="btn-hoje">📍 Ir para hoje (${esc(dd(HOJE))})</button>`:"";
 function renderStatsLegend(){
   const stats=document.getElementById("stats"), legend=document.getElementById("legend");
   const competencia=META.competencia||"—";
+  if(state.militar){
+    const ent=entradasMilitar(state.militar);
+    const emFerias=ent.filter(e=>feriasEm(e.n,e.d)).length;
+    stats.innerHTML=statCards([[ent.length,"Lançamentos"],[new Set(ent.map(e=>e.d)).size,"Dias"],[new Set(ent.map(e=>e.sc.id)).size,"Escalas"],[emFerias,"Em férias"],[competencia,"Competência"]]);
+    legend.innerHTML=`<span class="item hint">Link pessoal: mostra só os dias deste militar. Copie ou envie pelo WhatsApp; os dias podem ser adicionados ao Google Agenda.</span>`;
+    return;
+  }
   if(state.sched==="painel"){
     let entries=0;
     SCHEDULES.forEach(s=>s.days.forEach(d=>entries+=dayNames(s,d).length));
     stats.innerHTML=statCards([[SCHEDULES.length,"Escalas"],[distinctCalendarDays(),"Dias no mês"],[entries,"Designações"],[conflitosDoMes().length,"Escalados de férias"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item hint">Selecione um tipo de escala nos chips acima ou clique em um cartão. Use a busca para localizar um profissional em todas as escalas.</span>`;
+    legend.innerHTML=`<span class="item hint">Selecione um tipo de escala nos chips acima ou clique em um cartão. Clique no nome de um militar para ver só a escala dele (link pessoal). Use a busca para localizar um profissional em todas as escalas.</span>`;
     return;
   }
   if(state.sched==="ferias"){
@@ -314,7 +380,7 @@ function renderStatsLegend(){
     let entries=0;const profs=new Set();
     BASE_IDS.forEach(id=>{const sc=byId[id];if(!sc)return;sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(pkey(n));entries++;}));});
     stats.innerHTML=statCards([[days.length,"Dias"],[profs.size,"Profissionais"],[entries,"Designações"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`${HOJE_BTN()}<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span>${FER_LEG}${ALERT_LEG}${ALT_LEG}${PRINT_HINT}`;
     return;
   }
   const sc=byId[state.sched];
@@ -323,20 +389,22 @@ function renderStatsLegend(){
   stats.innerHTML=statCards([[sc.days.length,"Dias de escala"],[profs.size,"Profissionais"],[entries,sc.unit],[competencia,"Competência"]]);
 
   if(sc.layout==="shift")
-    legend.innerHTML=`<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`${HOJE_BTN()}<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span>${FER_LEG}${ALERT_LEG}${ALT_LEG}${PRINT_HINT}`;
   else if(sc.layout==="pair")
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> ${esc(sc.cols[0])}</span><span class="item"><span class="dot b"></span> ${esc(sc.cols[1])}</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`${HOJE_BTN()}<span class="item"><span class="dot a"></span> ${esc(sc.cols[0])}</span><span class="item"><span class="dot b"></span> ${esc(sc.cols[1])}</span>${FER_LEG}${ALERT_LEG}${ALT_LEG}${PRINT_HINT}`;
   else
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> Equipe do dia</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`${HOJE_BTN()}<span class="item"><span class="dot a"></span> Equipe do dia</span>${FER_LEG}${ALERT_LEG}${ALT_LEG}${PRINT_HINT}`;
 }
 const statCards=arr=>arr.map(([n,l])=>`<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join("");
 
 /* ---------- RENDER: content ---------- */
 function render(){
+  HOJE=hojeBR();
   writeHash();
   syncChrome();renderAlert();renderStatsLegend();
   const el=document.getElementById("content");
   const q=norm(state.q.trim());
+  if(state.militar){el.innerHTML=renderMilitar();return;}
   if(state.sched==="painel"){el.innerHTML=renderDash(q);bindDash();return;}
   if(state.sched==="ferias"){el.innerHTML=renderFerias(q);return;}
   if(state.sched==="geral"){el.innerHTML=renderGlobal(q);return;}
@@ -368,7 +436,7 @@ function renderFerias(q){
     const confHTML=meus.length?`<div class="conf-list"><b>⚠️ Escalado(a) durante este período:</b>${meus.map(x=>`<span class="dtag fer">${esc(dd(x.d))} · ${esc(x.sc.label)}</span>`).join("")}</div>`:"";
     return `<div class="prof${meus.length?" prof-conf":""}"><div class="prof-head">
       <span class="dot ${ativo?'a':'b'}"></span>
-      <span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${wa}
+      <span class="rank ${r.cls}">${esc(r.label||"—")}</span>${nameLink(p.nome,r.rest)}${wa}
       <span class="badge-count">${ativo?"de férias agora":esc(dd(p.inicio))+" – "+esc(dd(p.fim))}</span>
       </div>
       <div class="prof-days"><span class="dtag"><span class="dd">${esc(p.inicio)}</span> até <span class="dd">${esc(p.fim)}</span></span></div>
@@ -405,9 +473,9 @@ function flagsHTML(flagsMap,name){
   if(!arr||!arr.length)return "";
   return arr.map(f=>`<span class="acc-flag">${esc(f)}</span>`).join("");
 }
-function pairSecGlobal(label,cls,arr,flagsMap,matched,dateStr,escLabel){
+function pairSecGlobal(label,cls,arr,flagsMap,matched,dateStr,escLabel,scId){
   return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
-    arr.map(e=>{matched.add(pkey(e.n));return `<div class="pair-row${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label))}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
+    arr.map(e=>{matched.add(pkey(e.n));return `<div class="pair-row${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label),scId)}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
 }
 function renderGlobal(q){
   const days=globalDates();
@@ -426,35 +494,36 @@ function renderGlobal(q){
       const sc=byId[id],day=dayOf(id,dateStr);
       if(!sc)return "";
       if(!day)return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}</div><div class="gsec-empty">Sem lançamento</div></div>`;
-      if(day.feriado)return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}</div><div class="gsec-empty">★ ${esc(day.feriado)}</div></div>`;
+      if(day.feriado)return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}</div><div class="gsec-empty">★ ${esc(day.feriado)}</div>${altBox(id,dateStr)}</div>`;
       const names=dayNames(sc,day);total+=names.length;
       let body;
       if(sc.layout==="shift"){
         body=`<ul class="roster">`+day.r.map(([n,s])=>{matched.add(pkey(n));
-          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id])}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id],id)}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
         }).join("")+`</ul>`;
       }else if(sc.layout==="team"){
         body=`<ul class="roster">`+day.t.map(n=>{matched.add(pkey(n));
-          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id])}${flagsHTML(flags,n)}</li>`;
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id],id)}${flagsHTML(flags,n)}</li>`;
         }).join("")+`</ul>`;
       }else{
-        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched,dateStr,BASE_LABELS[id])+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched,dateStr,BASE_LABELS[id]);
+        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched,dateStr,BASE_LABELS[id],id)+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched,dateStr,BASE_LABELS[id],id);
       }
-      return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}<span class="gsec-cnt">${names.length}</span></div>${body}</div>`;
+      return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}<span class="gsec-cnt">${names.length}</span></div>${body}${altBox(id,dateStr)}</div>`;
     }).join("");
 
     const extras=[];
-    if(spaDay)spaDay.r.forEach(([n])=>{if(!matched.has(pkey(n)))extras.push({n,label:"SPA"});});
+    if(spaDay)spaDay.r.forEach(([n])=>{if(!matched.has(pkey(n)))extras.push({n,label:"SPA",scId:"spa"});});
     if(ofDay){
-      ofDay.a.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Oficial de Dia"+(e.t?` (${e.t})`:"")});});
-      ofDay.b.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Sobreaviso (Of. Dia)"});});
+      ofDay.a.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Oficial de Dia"+(e.t?` (${e.t})`:""),scId:"oficial"});});
+      ofDay.b.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Sobreaviso (Of. Dia)",scId:"oficial"});});
     }
     const extrasHTML=extras.length?`<div class="gsec gsec-extra"><div class="gsec-lbl">Também de plantão hoje (sem função-base cadastrada)</div>
-      <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr,e.label)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
+      <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr,e.label,e.scId)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
 
-    return `<article class="card gcard">
-      <div class="card-head"><div><div class="date">${dd(dateStr)}</div><div class="wd">${esc(wd)}</div></div><span class="count">${total}</span></div>
-      ${sections}${extrasHTML}</article>`;
+    const extraAlt=altBox("spa",dateStr)+altBox("oficial",dateStr);
+    return `<article class="card gcard${ehHoje(dateStr)?" today":""}">
+      <div class="card-head"><div><div class="date">${dd(dateStr)}${ehHoje(dateStr)?HOJE_TAG:""}</div><div class="wd">${esc(wd)}</div></div><span class="count">${total}</span></div>
+      ${sections}${extrasHTML}${extraAlt}</article>`;
   }).join("");
   return `<div class="grid global-grid">${cards||emptyBlock()}</div>`;
 }
@@ -479,8 +548,142 @@ function renderDash(q){
       <div class="go">Abrir escala ▸</div>
     </button>`;
   }).join("");
-  return `<div class="dash">${cards||emptyBlock()}</div>`;
+  return `${q?"":renderAltPanel()+renderHojePanel()}<div class="dash">${cards||emptyBlock()}</div>`;
 }
+
+/* PAINEL: quem está de serviço hoje (só quando o mês selecionado contém hoje) */
+const ORDEM_HOJE=["oficial","permanencia","spa","assistencial","administrativo","enfermagem"];
+function renderHojePanel(){
+  let wd="";
+  const blocos=[...SCHEDULES].sort((a,b)=>ORDEM_HOJE.indexOf(a.id)-ORDEM_HOJE.indexOf(b.id)).map(sc=>{
+    const day=sc.days.find(d=>ehHoje(d.d));
+    if(!day)return "";
+    wd=day.wd;
+    const n=dayNames(sc,day).length;
+    let corpo="";
+    if(day.feriado)corpo=`<div class="hoje-vazio">★ ${esc(day.feriado)}</div>`;
+    else if(sc.layout==="pair")corpo=[0,1].map(i=>{
+      const arr=i?day.b:day.a;
+      if(!arr.length)return "";
+      return `<div class="hoje-sub">${esc(sc.cols[i])}</div><ul class="roster">${arr.map(e=>`<li class="${ferCls(e.n,day.d)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,day.d,juntaRotulo(sc.label,sc.cols[i]),sc.id)}</li>`).join("")}</ul>`;
+    }).join("");
+    else if(sc.layout==="shift")corpo=`<ul class="roster">${day.r.map(([nm,t])=>`<li class="${ferCls(nm,day.d)}">${rankHTML(nm,day.d,sc.label,sc.id)}<span class="shifts"><span class="sh ${t&M?'on-m':'off'}">M</span><span class="sh ${t&T?'on-t':'off'}">T</span></span></li>`).join("")}</ul>`;
+    else corpo=`<ul class="roster">${day.t.map(nm=>`<li class="${ferCls(nm,day.d)}">${rankHTML(nm,day.d,sc.label,sc.id)}</li>`).join("")}</ul>`;
+    if(!corpo)corpo=`<div class="hoje-vazio alerta">Ninguém lançado</div>`;
+    return `<div class="hoje-bloco"><div class="hoje-tit">${esc(sc.label)}<span class="gsec-cnt">${n}</span></div>${corpo}${altBox(sc.id,day.d)}</div>`;
+  }).join("");
+  if(!blocos)return "";
+  return `<section class="hoje-panel" aria-label="De serviço hoje"><h2>📍 De serviço hoje <span>${esc(dd(HOJE))} · ${esc(wd)}</span></h2><div class="hoje-grid">${blocos}</div></section>`;
+}
+
+/* PAINEL: histórico de alterações feitas depois da publicação */
+function renderAltPanel(){
+  if(!ALT.length)return "";
+  const grupos=new Map();
+  [...ALT].reverse().forEach(a=>{
+    const k=dataCurta(a.em)+"|"+a.escala+"|"+a.data;
+    if(!grupos.has(k))grupos.set(k,{a,itens:[]});
+    grupos.get(k).itens.push(a);
+  });
+  const linhas=[...grupos.values()].map(g=>`<li><span class="alt-quando">${esc(dataCurta(g.a.em))}</span> <b>${esc(g.a.escalaLabel)} · ${esc(dd(g.a.data))}</b> — ${g.itens.map(a=>esc(altDescricao(a))).join("; ")}</li>`).join("");
+  const recente=ALT_DIA.size>0;
+  return `<section class="alt-panel"><details${recente?" open":""}><summary>✎ Alterações após a publicação de ${esc(META.competencia||"")} (${grupos.size})</summary><ul>${linhas}</ul></details></section>`;
+}
+
+/* MINHA ESCALA: todos os lançamentos de um militar no mês */
+function entradasMilitar(slug){
+  const out=[];
+  SCHEDULES.forEach(sc=>sc.days.forEach(day=>{
+    if(day.feriado)return;
+    const add=(n,func)=>{if(slugPessoa(n)===slug)out.push({n,d:day.d,wd:day.wd,sc,func});};
+    if(sc.layout==="shift")day.r.forEach(([n,t])=>add(n,[t&M?"Manhã":"",t&T?"Tarde":""].filter(Boolean).join(" e ")));
+    else if(sc.layout==="team")day.t.forEach(n=>add(n,"Equipe do dia"));
+    else{
+      day.a.forEach(e=>add(e.n,sc.cols[0]+(e.t?` (${e.t})`:"")));
+      day.b.forEach(e=>add(e.n,sc.cols[1]+(e.t?` (${e.t})`:"")));
+    }
+  }));
+  return out.sort((x,y)=>brDateToJs(x.d)-brDateToJs(y.d)||ORDEM_HOJE.indexOf(x.sc.id)-ORDEM_HOJE.indexOf(y.sc.id));
+}
+function nomeMilitar(slug,ent){
+  if(ent.length)return ent[0].n;
+  const c=CONTATOS.find(c=>slugPessoa(c.nome)===slug);
+  return c?`${c.posto||""} ${c.nome}`.trim():null;
+}
+const ymd=d=>{const [D,Mo,Y]=d.split("/");return Y+Mo+D;};
+function diaSeguinte(d){const x=brDateToJs(d);x.setDate(x.getDate()+1);return `${x.getFullYear()}${String(x.getMonth()+1).padStart(2,"0")}${String(x.getDate()).padStart(2,"0")}`;}
+const tituloEvento=e=>`Escala ${e.sc.label}${e.func&&norm(e.func)!==norm(e.sc.label)?" — "+e.func:""}`;
+const LOCAL_EVENTO="1ª Policlínica — Campinho (CBMERJ)";
+function gcalHref(e,nome){
+  const p=new URLSearchParams({action:"TEMPLATE",text:tituloEvento(e),dates:`${ymd(e.d)}/${diaSeguinte(e.d)}`,
+    details:`${nome} — escala de serviço da 1ª Policlínica. Confira a versão publicada: ${PUBLIC_URL}${linkMilitar(e.n)}`,location:LOCAL_EVENTO});
+  return "https://calendar.google.com/calendar/render?"+p.toString();
+}
+function baixarICS(ent,nome){
+  const icsEsc=t=>String(t).replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const agora=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const eventos=ent.map(e=>["BEGIN:VEVENT",`UID:${ymd(e.d)}-${e.sc.id}-${slugPessoa(e.n)}@escalas-1a-policlinica`,`DTSTAMP:${agora}`,
+    `DTSTART;VALUE=DATE:${ymd(e.d)}`,`DTEND;VALUE=DATE:${diaSeguinte(e.d)}`,`SUMMARY:${icsEsc(tituloEvento(e))}`,
+    `DESCRIPTION:${icsEsc(nome+" — escala de serviço da 1ª Policlínica")}`,`LOCATION:${icsEsc(LOCAL_EVENTO)}`,"END:VEVENT"].join("\r\n"));
+  const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//1a Policlinica CBMERJ//Escalas//PT-BR","CALSCALE:GREGORIAN",...eventos,"END:VCALENDAR"].join("\r\n")+"\r\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));
+  a.download=`escala-${slugPessoa(nome)}-${state.mes}.ics`;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+function renderMilitar(){
+  const ent=entradasMilitar(state.militar);
+  const nome=nomeMilitar(state.militar,ent);
+  const voltar=`#mes=${encodeURIComponent(state.mes||"")}${state.sched&&state.sched!=="painel"?"&escala="+encodeURIComponent(state.sched):""}`;
+  if(!nome)return `<div class="empty">Militar não encontrado nas escalas de ${esc(META.competencia||"")}. <a href="${esc(voltar)}">Voltar às escalas</a></div>`;
+  const r=rank(nome);
+  const c=contactFor(r.rest);
+  const link=PUBLIC_URL+linkMilitar(nome);
+  const fone=c&&c.whatsapp?c.whatsapp.replace(/\D/g,""):"";
+  const msg=`Olá, ${r.full}! Sua escala de serviço da 1ª Policlínica em ${META.competencia}: ${link}`;
+  const hojeJs=brDateToJs(HOJE);
+  const linhas=ent.map(e=>{
+    const p=feriasEm(e.n,e.d);
+    const alt=ALT_PESSOA.get(e.sc.id+"|"+e.d+"|"+pkey(e.n));
+    const cls=[ehHoje(e.d)?"today":"",brDateToJs(e.d)<hojeJs?"passado":"",p?"on-leave":""].filter(Boolean).join(" ");
+    return `<div class="mrow ${cls}">
+      <div class="mdate"><b>${esc(dd(e.d))}</b><span>${esc(e.wd)}</span></div>
+      <div class="minfo"><span class="mesc">${esc(e.sc.label)}</span><span class="mfunc">${esc(e.func)}</span>${ehHoje(e.d)?HOJE_TAG:""}${alt?altFlag(e.sc.id,e.d,e.n):""}${ferFlag(e.n,e.d)}</div>
+      <div class="macts"><a class="gcal-btn" href="${esc(gcalHref(e,r.full))}" target="_blank" rel="noopener" title="Adicionar este dia ao Google Agenda">+ Agenda</a>${alertButton(r.full,e.d,e.sc.label)}</div>
+    </div>`;
+  }).join("");
+  const minhasAlt=ALT.filter(a=>a.nome&&pkey(a.nome)===pkey(nome));
+  const altHTML=minhasAlt.length?`<div class="alt-panel"><details open><summary>✎ Alterações na escala deste militar (${minhasAlt.length})</summary><ul>${minhasAlt.slice().reverse().map(a=>`<li><span class="alt-quando">${esc(dataCurta(a.em))}</span> <b>${esc(a.escalaLabel)} · ${esc(dd(a.data))}</b> — ${esc(altDescricao(a))}</li>`).join("")}</ul></details></div>`:"";
+  return `<div class="minha">
+    <div class="minha-head">
+      <div class="minha-id"><span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="minha-nome">${esc(r.rest)}</span>${c?waButton(c.whatsapp,r.full):""}</div>
+      <div class="minha-sub">${ent.length?`${ent.length} lançamento(s) em ${esc(META.competencia||"")}`:`Nenhum lançamento em ${esc(META.competencia||"")}`} · use os chips de mês para ver outro mês</div>
+      <div class="minha-acts">
+        ${ent.length?`<button type="button" class="mbtn" id="btn-ics">📅 Adicionar todos ao calendário (.ics)</button>`:""}
+        <button type="button" class="mbtn" id="btn-copiar" data-link="${esc(link)}">🔗 Copiar link pessoal</button>
+        ${fone?`<a class="mbtn wa" href="${esc(`https://wa.me/${fone}?text=${encodeURIComponent(msg)}`)}" target="_blank" rel="noopener">${WA_ICON} Enviar link ao militar</a>`:""}
+        <a class="mbtn" href="${esc(voltar)}">✕ Voltar às escalas</a>
+      </div>
+    </div>
+    ${altHTML}
+    ${ent.length?`<div class="mlist">${linhas}</div>`:""}
+  </div>`;
+}
+document.getElementById("content").addEventListener("click",ev=>{
+  const b=ev.target.closest("#btn-ics,#btn-copiar");
+  if(!b)return;
+  if(b.id==="btn-ics"){
+    const ent=entradasMilitar(state.militar);
+    if(ent.length)baixarICS(ent,rank(ent[0].n).full);
+  }else{
+    const link=b.dataset.link;
+    const ok=()=>{b.textContent="✅ Link copiado";setTimeout(()=>{b.textContent="🔗 Copiar link pessoal";},2500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(ok,()=>prompt("Copie o link:",link));
+    else prompt("Copie o link:",link);
+  }
+});
+document.getElementById("legend").addEventListener("click",ev=>{if(ev.target.closest("#btn-hoje"))irParaHoje();});
 function nameForLayout(sc){return sc.layout==="pair"?sc.cols.join(" · "):sc.layout==="shift"?"Manhã / Tarde":"Equipe diária";}
 function bindDash(){document.querySelectorAll(".dcard").forEach(b=>b.onclick=()=>setSched(b.dataset.sched));}
 
@@ -490,34 +693,34 @@ function renderDays(sc,q){
     const match=!q||dayBlob(sc,day).includes(q);
     if(!match)return "";
     if(day.feriado){
-      return `<article class="card">
-        <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${esc(day.wd)}</div></div></div>
-        <div class="feriado-box">★ ${esc(day.feriado)}</div></article>`;
+      return `<article class="card${ehHoje(day.d)?" today":""}">
+        <div class="card-head"><div><div class="date">${dd(day.d)}${ehHoje(day.d)?HOJE_TAG:""}</div><div class="wd">${esc(day.wd)}</div></div></div>
+        <div class="feriado-box">★ ${esc(day.feriado)}</div>${altBox(sc.id,day.d)}</article>`;
     }
     const hit=n=>q&&pkey(n).includes(q)?" hit":"";
     let body,count;
     if(sc.layout==="shift"){
       count=day.r.length;
-      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label)}
+      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label,sc.id)}
         <span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`).join("")+`</ul>`;
     }else if(sc.layout==="team"){
       count=day.t.length;
-      body=`<ul class="roster">`+day.t.map(n=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label)}</li>`).join("")+`</ul>`;
+      body=`<ul class="roster">`+day.t.map(n=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label,sc.id)}</li>`).join("")+`</ul>`;
     }else{
       count=day.a.length+day.b.length;
-      body=pairSec(sc.cols[0],"a",day.a,q,day.d,sc.label)+pairSec(sc.cols[1],"b",day.b,q,day.d,sc.label);
+      body=pairSec(sc.cols[0],"a",day.a,q,day.d,sc.label,sc.id)+pairSec(sc.cols[1],"b",day.b,q,day.d,sc.label,sc.id);
     }
-    return `<article class="card">
-      <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${esc(day.wd)}</div></div><span class="count">${count}</span></div>
-      ${body}</article>`;
+    return `<article class="card${ehHoje(day.d)?" today":""}">
+      <div class="card-head"><div><div class="date">${dd(day.d)}${ehHoje(day.d)?HOJE_TAG:""}</div><div class="wd">${esc(day.wd)}</div></div><span class="count">${count}</span></div>
+      ${body}${altBox(sc.id,day.d)}</article>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
 }
 /* "Permanência – Sobreaviso", sem repetir quando coluna e escala têm o mesmo nome. */
 const juntaRotulo=(escala,coluna)=>!coluna||norm(coluna)===norm(escala||"")?escala:(escala?escala+" – "+coluna:coluna);
-function pairSec(label,cls,arr,q,dateStr,escLabel){
+function pairSec(label,cls,arr,q,dateStr,escLabel,scId){
   return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
-    arr.map(e=>`<div class="pair-row${q&&pkey(e.n).includes(q)?' hit':''}${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label))}</div>`).join("")+`</div>`;
+    arr.map(e=>`<div class="pair-row${q&&pkey(e.n).includes(q)?' hit':''}${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label),scId)}</div>`).join("")+`</div>`;
 }
 
 /* PROFESSIONAL view per layout */
@@ -545,10 +748,11 @@ function renderProf(sc,q){
       const p=feriasEm(full,it.d);
       const coluna=it.meta&&it.meta.type==="role"?sc.cols[it.meta.cls==="a"?0:1]:"";
       const alerta=`<a class="alert-mini" href="${esc(alertHref(r.full,it.d,juntaRotulo(sc.label,coluna)))}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(r.full)} em ${esc(it.d)}" aria-label="Reportar inconsistência na escala de ${esc(r.full)} em ${esc(it.d)}">${ALERT_ICON}</a>`;
-      return `<span class="dtag${p?" fer":""}"${p?` title="De férias de ${esc(p.inicio)} a ${esc(p.fim)} (Trello)"`:""}><span class="dd">${dd(it.d)}</span>${badge}${alerta}</span>`;
+      const alt=ALT_PESSOA.get(sc.id+"|"+it.d+"|"+k);
+      return `<span class="dtag${p?" fer":""}${ehHoje(it.d)?" today":""}${alt?" alt":""}"${(p||alt)?` title="${esc([p?`De férias de ${p.inicio} a ${p.fim} (Trello)`:"",alt?`${altDescricao(alt)} — alterado em ${dataCurta(alt.em)}`:""].filter(Boolean).join(" · "))}"`:""}><span class="dd">${dd(it.d)}</span>${badge}${alerta}</span>`;
     }).join("");
     return `<div class="prof"><div class="prof-head"><span class="rank ${r.cls}">${esc(r.label||"—")}</span>
-      <span class="name">${esc(r.rest)}</span>${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
+      ${nameLink(full,r.rest)}${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
       <div class="prof-days">${tags}</div></div>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
@@ -560,7 +764,8 @@ function errorBlock(msg){return `<div class="empty"><svg width="44" height="44" 
 /* ---------- ACTIONS ---------- */
 function setSched(id){
   if(id!=="painel"&&id!=="geral"&&id!=="ferias"&&!byId[id])id="painel";
-  state.sched=id;render();window.scrollTo({top:0,behavior:"smooth"});
+  state.sched=id;state.militar=null;render();
+  if(!(id!=="painel"&&id!=="ferias"&&state.view==="day"&&irParaHoje()))window.scrollTo({top:0,behavior:"smooth"});
 }
 function setView(v){state.view=v;document.getElementById("view-day").classList.toggle("active",v==="day");document.getElementById("view-prof").classList.toggle("active",v==="prof");render();}
 async function setMes(id){
@@ -620,6 +825,7 @@ async function carregarMes(id){
   META={competencia:data.competencia,atualizadoEm:data.atualizadoEm,linkEdicao:data.linkEdicao,docId:data.docId};
   SCHEDULES=data.escalas;
   byId=Object.fromEntries(SCHEDULES.map(s=>[s.id,s]));
+  indexAlteracoes(data.alteracoes);
 }
 
 async function init(keepState){
@@ -639,7 +845,7 @@ async function init(keepState){
       MESES=[{id,competencia:unico.competencia,arquivo:"escalas.json"}];
       MES_CACHE[id]=unico;
     }
-    if(contatos)CONTACT_BY_KEY=Object.fromEntries(contatos.filter(c=>c.whatsapp).map(c=>[norm(c.nome),c]));
+    if(contatos){CONTATOS=contatos;CONTACT_BY_KEY=Object.fromEntries(contatos.filter(c=>c.whatsapp).map(c=>[norm(c.nome),c]));}
     if(ferias)FERIAS=ferias;
     indexFerias();
     const badge=document.getElementById("audit-badge");
@@ -649,9 +855,11 @@ async function init(keepState){
     if(!keepState){
       const h=readHash();
       if(h.escala)state.sched=h.escala;
+      state.militar=h.militar||null;
       state.mes=h.mes;
     }
     await setMes(state.mes);
+    if(!keepState&&!state.militar&&state.sched!=="painel"&&state.sched!=="ferias")irParaHoje(false);
   }catch(err){
     document.getElementById("content").innerHTML=errorBlock("Não foi possível carregar as escalas agora. Tente novamente em alguns minutos.");
     console.error(err);
@@ -661,7 +869,14 @@ async function init(keepState){
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;render();});
 document.getElementById("view-day").addEventListener("click",()=>setView("day"));
 document.getElementById("view-prof").addEventListener("click",()=>setView("prof"));
-window.addEventListener("hashchange",()=>{const h=readHash();if(h.mes&&h.mes!==state.mes)setMes(h.mes);else if(h.escala&&h.escala!==state.sched)setSched(h.escala);});
+window.addEventListener("hashchange",()=>{
+  const h=readHash();
+  const mil=h.militar||null;
+  if(h.escala)state.sched=h.escala;
+  if(h.mes&&h.mes!==state.mes){state.militar=mil;setMes(h.mes);return;}
+  if(mil!==state.militar){state.militar=mil;render();window.scrollTo({top:0});if(mil)irParaHoje(false);return;}
+  render();
+});
 init();
 </script>
 </body>

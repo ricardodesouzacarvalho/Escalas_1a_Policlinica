@@ -37,6 +37,7 @@ from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auditoria  # noqa: E402
+import alteracoes  # noqa: E402
 from comum import (  # noqa: E402
     DATA_DIR, competencia_label, escolher_vigente, gravar_json, gravar_se_mudou,
     ler_json, mes_id, norm_key, split_rank,
@@ -149,7 +150,9 @@ def section_from_title(cell):
 
 
 def is_feriado(cell):
-    return 'FERIADO' in cell.upper()
+    """Dia sem expediente: "FERIADO ..." ou "PONTO FACULTATIVO"."""
+    u = norm_key(cell)
+    return 'FERIADO' in u or 'PONTO FACULTATIVO' in u
 
 
 def looks_like_person(cell):
@@ -456,7 +459,9 @@ def main():
 
     data_dir = args.data_dir
     for ref, sections, mes in resultados:
-        mudou = gravar_se_mudou(os.path.join(data_dir, "escalas", f"{mes['id']}.json"), mes, "atualizadoEm")
+        destino = os.path.join(data_dir, "escalas", f"{mes['id']}.json")
+        mes["alteracoes"] = alteracoes.acumular(ler_json(destino), mes)
+        mudou = gravar_se_mudou(destino, mes, "atualizadoEm")
         merge_contatos(sections, os.path.join(data_dir, "contatos.json"))
         total_dias = sum(len(d) for _, d in sections)
         print(f"OK: {mes['competencia']} — {len(sections)} escalas, {total_dias} dias ({ref}){'' if mudou else ' — sem alterações'}.")
