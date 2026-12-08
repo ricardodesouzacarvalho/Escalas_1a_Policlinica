@@ -1,17 +1,14 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-08T16:20:22Z",
+  "atualizadoEm": "2026-12-08T16:48:57Z",
   "fonte": {
-    "tipo": "arquivo",
-    "nome": "12_2026 - Escala para Publicação.md"
+    "tipo": "google-docs",
+    "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
   },
-  "docId": null,
-  "linkEdicao": null,
-  "avisosDocumento": [
-    "Oficial de Dia, linha 268: falta o \"-\" entre a data e o dia da semana em \"23/12/2026 quarta-feira\".",
-    "Administrativo, linha 454: texto \"f\" na coluna de data foi ignorado (em 29/12/2026)."
-  ],
+  "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE",
+  "linkEdicao": "https://docs.google.com/document/d/1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE/edit",
+  "avisosDocumento": [],
   "escalas": [
     {
       "id": "assistencial",
@@ -43,10 +40,6 @@
             [
               "MAJ FERNANDO CORREIA CRUZ",
               1
-            ],
-            [
-              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
-              3
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
@@ -277,10 +270,6 @@
             [
               "MAJ FERNANDO CORREIA CRUZ",
               1
-            ],
-            [
-              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
-              3
             ],
             [
               "MAJ PATRÍCIA VIDAL LOPES HANLE",
@@ -2290,7 +2279,7 @@
           "wd": "quarta-feira",
           "a": [
             {
-              "n": "SUBTEN GIE PIRES MENDONÇA MORAIS"
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
             }
           ],
           "b": [
