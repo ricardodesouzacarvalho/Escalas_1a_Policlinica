@@ -135,6 +135,18 @@ function waButton(phoneRaw,personName){
   return `<a class="wa-btn" href="${esc(href)}" target="_blank" rel="noopener" title="Chamar ${esc(personName)} no WhatsApp" aria-label="WhatsApp de ${esc(personName)}" onclick="event.stopPropagation()">${WA_ICON}</a>`;
 }
 
+/* Alerta de inconsistência: abre o WhatsApp da SAd (responsável pela
+   escala) com a mensagem já iniciada com militar, data e escala. */
+const SAD_WHATSAPP="5521985969304";
+const ALERT_ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`;
+function alertButton(personName,dateStr,escLabel){
+  if(!dateStr)return "";
+  const onde=escLabel?` (${escLabel})`:"";
+  const text=encodeURIComponent(`Olá! Gostaria de reportar inconsistência na escala do ${personName}, ${dateStr}${onde}, que se segue: `);
+  const href=`https://wa.me/${SAD_WHATSAPP}?text=${text}`;
+  return `<a class="alert-btn" href="${esc(href)}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(personName)} em ${esc(dateStr)}" aria-label="Reportar inconsistência na escala de ${esc(personName)} em ${esc(dateStr)}" onclick="event.stopPropagation()">${ALERT_ICON}</a>`;
+}
+
 /* ---------- FÉRIAS x ESCALA ---------- */
 function brDateToJs(s){const [d,m,y]=s.split("/").map(Number);return new Date(y,m-1,d);}
 function periodoAtivo(p,hoje){const h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());return p._ini<=h&&h<=p._fim;}
@@ -173,11 +185,11 @@ function conflitosDoMes(){
   return out;
 }
 
-function rankHTML(nameRaw,dateStr){
+function rankHTML(nameRaw,dateStr,escLabel){
   const r=rank(nameRaw);
   const c=contactFor(r.rest);
   const wa=c?waButton(c.whatsapp,r.full):"";
-  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${ferFlag(nameRaw,dateStr)}${wa}`;
+  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="name">${esc(r.rest)}</span>${ferFlag(nameRaw,dateStr)}${wa}${alertButton(r.full,dateStr,escLabel)}`;
 }
 const dd=d=>d.slice(0,5);
 
@@ -273,6 +285,7 @@ function renderAlert(){
 /* ---------- STATS + LEGEND ---------- */
 const PRINT_HINT=`<span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
 const FER_LEG=`<span class="item"><span class="fer-flag">FÉRIAS</span> escalado(a) em período de férias</span>`;
+const ALERT_LEG=`<span class="item"><span class="alert-btn" style="margin-left:0">${ALERT_ICON}</span> reportar inconsistência à SAd (WhatsApp)</span>`;
 function renderStatsLegend(){
   const stats=document.getElementById("stats"), legend=document.getElementById("legend");
   const competencia=META.competencia||"—";
@@ -298,7 +311,7 @@ function renderStatsLegend(){
     let entries=0;const profs=new Set();
     BASE_IDS.forEach(id=>{const sc=byId[id];if(!sc)return;sc.days.forEach(d=>dayNames(sc,d).forEach(n=>{profs.add(pkey(n));entries++;}));});
     stats.innerHTML=statCards([[days.length,"Dias"],[profs.size,"Profissionais"],[entries,"Designações"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span>${FER_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`<span class="item"><span class="acc-flag">SPA · Oficial de Dia</span> atividade acumulada à função do dia</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
     return;
   }
   const sc=byId[state.sched];
@@ -307,11 +320,11 @@ function renderStatsLegend(){
   stats.innerHTML=statCards([[sc.days.length,"Dias de escala"],[profs.size,"Profissionais"],[entries,sc.unit],[competencia,"Competência"]]);
 
   if(sc.layout==="shift")
-    legend.innerHTML=`<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span>${FER_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`<span class="item"><span class="chip m">M</span> Manhã</span><span class="item"><span class="chip t">T</span> Tarde</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
   else if(sc.layout==="pair")
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> ${esc(sc.cols[0])}</span><span class="item"><span class="dot b"></span> ${esc(sc.cols[1])}</span>${FER_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`<span class="item"><span class="dot a"></span> ${esc(sc.cols[0])}</span><span class="item"><span class="dot b"></span> ${esc(sc.cols[1])}</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
   else
-    legend.innerHTML=`<span class="item"><span class="dot a"></span> Equipe do dia</span>${FER_LEG}${PRINT_HINT}`;
+    legend.innerHTML=`<span class="item"><span class="dot a"></span> Equipe do dia</span>${FER_LEG}${ALERT_LEG}${PRINT_HINT}`;
 }
 const statCards=arr=>arr.map(([n,l])=>`<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join("");
 
@@ -389,9 +402,9 @@ function flagsHTML(flagsMap,name){
   if(!arr||!arr.length)return "";
   return arr.map(f=>`<span class="acc-flag">${esc(f)}</span>`).join("");
 }
-function pairSecGlobal(label,cls,arr,flagsMap,matched,dateStr){
+function pairSecGlobal(label,cls,arr,flagsMap,matched,dateStr,escLabel){
   return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
-    arr.map(e=>{matched.add(pkey(e.n));return `<div class="pair-row${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr)}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
+    arr.map(e=>{matched.add(pkey(e.n));return `<div class="pair-row${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label))}${flagsHTML(flagsMap,e.n)}</div>`;}).join("")+`</div>`;
 }
 function renderGlobal(q){
   const days=globalDates();
@@ -415,14 +428,14 @@ function renderGlobal(q){
       let body;
       if(sc.layout==="shift"){
         body=`<ul class="roster">`+day.r.map(([n,s])=>{matched.add(pkey(n));
-          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr)}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id])}${flagsHTML(flags,n)}<span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`;
         }).join("")+`</ul>`;
       }else if(sc.layout==="team"){
         body=`<ul class="roster">`+day.t.map(n=>{matched.add(pkey(n));
-          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr)}${flagsHTML(flags,n)}</li>`;
+          return `<li class="${ferCls(n,dateStr)}">${rankHTML(n,dateStr,BASE_LABELS[id])}${flagsHTML(flags,n)}</li>`;
         }).join("")+`</ul>`;
       }else{
-        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched,dateStr)+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched,dateStr);
+        body=pairSecGlobal(sc.cols[0],"a",day.a,flags,matched,dateStr,BASE_LABELS[id])+pairSecGlobal(sc.cols[1],"b",day.b,flags,matched,dateStr,BASE_LABELS[id]);
       }
       return `<div class="gsec"><div class="gsec-lbl">${BASE_LABELS[id]}<span class="gsec-cnt">${names.length}</span></div>${body}</div>`;
     }).join("");
@@ -434,7 +447,7 @@ function renderGlobal(q){
       ofDay.b.forEach(e=>{if(!matched.has(pkey(e.n)))extras.push({n:e.n,label:"Sobreaviso (Of. Dia)"});});
     }
     const extrasHTML=extras.length?`<div class="gsec gsec-extra"><div class="gsec-lbl">Também de plantão hoje (sem função-base cadastrada)</div>
-      <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
+      <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr,e.label)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
 
     return `<article class="card gcard">
       <div class="card-head"><div><div class="date">${dd(dateStr)}</div><div class="wd">${esc(wd)}</div></div><span class="count">${total}</span></div>
@@ -482,14 +495,14 @@ function renderDays(sc,q){
     let body,count;
     if(sc.layout==="shift"){
       count=day.r.length;
-      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d)}
+      body=`<ul class="roster">`+day.r.map(([n,s])=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label)}
         <span class="shifts"><span class="sh ${s&M?'on-m':'off'}">M</span><span class="sh ${s&T?'on-t':'off'}">T</span></span></li>`).join("")+`</ul>`;
     }else if(sc.layout==="team"){
       count=day.t.length;
-      body=`<ul class="roster">`+day.t.map(n=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d)}</li>`).join("")+`</ul>`;
+      body=`<ul class="roster">`+day.t.map(n=>`<li class="${hit(n)}${ferCls(n,day.d)}">${rankHTML(n,day.d,sc.label)}</li>`).join("")+`</ul>`;
     }else{
       count=day.a.length+day.b.length;
-      body=pairSec(sc.cols[0],"a",day.a,q,day.d)+pairSec(sc.cols[1],"b",day.b,q,day.d);
+      body=pairSec(sc.cols[0],"a",day.a,q,day.d,sc.label)+pairSec(sc.cols[1],"b",day.b,q,day.d,sc.label);
     }
     return `<article class="card">
       <div class="card-head"><div><div class="date">${dd(day.d)}</div><div class="wd">${esc(day.wd)}</div></div><span class="count">${count}</span></div>
@@ -497,9 +510,11 @@ function renderDays(sc,q){
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
 }
-function pairSec(label,cls,arr,q,dateStr){
+/* "Permanência – Sobreaviso", sem repetir quando coluna e escala têm o mesmo nome. */
+const juntaRotulo=(escala,coluna)=>!coluna||norm(coluna)===norm(escala||"")?escala:(escala?escala+" – "+coluna:coluna);
+function pairSec(label,cls,arr,q,dateStr,escLabel){
   return `<div class="pair-sec"><div class="pair-lbl ${cls}"><span class="dot ${cls}"></span>${esc(label)}</div>`+
-    arr.map(e=>`<div class="pair-row${q&&pkey(e.n).includes(q)?' hit':''}${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr)}</div>`).join("")+`</div>`;
+    arr.map(e=>`<div class="pair-row${q&&pkey(e.n).includes(q)?' hit':''}${ferCls(e.n,dateStr)}">${e.t?`<span class="time-tag">${esc(e.t)}</span>`:""}${rankHTML(e.n,dateStr,juntaRotulo(escLabel,label))}</div>`).join("")+`</div>`;
 }
 
 /* PROFESSIONAL view per layout */
