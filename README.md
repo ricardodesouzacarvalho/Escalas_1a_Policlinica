@@ -58,11 +58,14 @@ para conferir os anteriores; o endereço guarda a seleção
 escala específica. `data/escalas.json` continua existindo como cópia do mês
 vigente.
 
-Para publicar um mês novo, acrescente o ID do Google Docs dele na variável
-`ESCALA_DOC_IDS` do repositório (Settings → Secrets and variables → Actions →
-Variables; IDs separados por espaço). Também dá para publicar a partir de um
-arquivo `.md` baixado do Google Docs (Arquivo → Fazer download → Markdown):
-`python3 scripts/sync_escala.py --arquivo "12_2026 - Escala.md"`.
+Para publicar um mês novo, peça ao Claude "adicione a escala de <mês>": a
+skill `.claude/skills/nova-escala-mensal` localiza o Google Docs do mês no
+Drive, confere o compartilhamento, gera a prévia no artefato e, depois de
+aprovada, publica e inclui o documento na sincronização automática. A parte
+mecânica está em `scripts/novo_mes.py` (prévia numa cópia de `data/`; com
+`--aplicar`, grava o mês e acrescenta o ID do documento na lista `DOC_IDS` do
+workflow). A variável `ESCALA_DOC_IDS` do repositório, se criada, substitui
+essa lista.
 
 O leitor localiza as colunas pelo cabeçalho de cada tabela (o documento tem
 colunas vazias extras, ex: na Assistencial entre PROFISSIONAL e MANHÃ),
