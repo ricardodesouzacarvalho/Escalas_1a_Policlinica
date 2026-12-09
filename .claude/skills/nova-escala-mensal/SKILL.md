@@ -19,9 +19,12 @@ só no scratchpad, nunca no repositório — o site publica apenas os nomes.
 ## 1. Localizar o documento
 
 - Se o usuário mandou um link, o ID é o trecho depois de `/document/d/`.
-- Se não, procure no Google Drive (conector `Google_Drive`, `search_files`)
-  pelo título no padrão `MM/AAAA - Escala para Publicação` (ex.: `01/2027`).
-  Mais de um candidato, ou nenhum: pergunte ao usuário qual é (ou peça o link).
+- Se não, procure no Google Drive (conector `Google_Drive`, `search_files`).
+  Os documentos são criados pela SAd e compartilhados com o usuário; o título
+  varia entre "Escala" e "Escalas" para Publicação, então busque assim:
+  `title contains 'para Publicação' and title contains '01/2027'`
+  (com `orderBy: "modifiedTime desc"`). Mais de um candidato, ou nenhum:
+  pergunte ao usuário qual é (ou peça o link).
 - Confira se o mês já está publicado: `data/escalas/AAAA-MM.json` existe e
   tem o mesmo `docId`? Então não é mês novo — basta sincronizar (disparar o
   workflow, passo 6).
