@@ -4,9 +4,11 @@ name: Sincronizar escala (Google Docs)
 
 on:
   schedule:
-    # A cada hora. O GitHub pode atrasar execuções agendadas em minutos. de
-    # alta demanda; para atualizar na hora, use o botão "Run workflow" abaixo.
-    - cron: "7 * * * *"
+    # A cada 15 minutos. Neste repositório o GitHub descarta a maior parte das
+    # execuções agendadas (com "a cada hora" rodaram só 4 em 3 dias), então
+    # tentamos com mais frequência: a execução sem mudança termina em segundos
+    # e não gera commit. Para atualizar na hora, use o botão "Run workflow".
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 
 permissions:

@@ -107,7 +107,7 @@ git push origin main
 
 `--aplicar` grava o mês em `data/` e acrescenta o ID do documento na lista
 `DOC_IDS` do workflow `.github/workflows/sync-escala.yml` — a partir daí
-cada edição no Docs entra no site pela sincronização (de hora em hora, ou
+cada edição no Docs entra no site pela sincronização (tentada a cada 15 minutos, ou
 quando o usuário pedir "sincronize").
 
 Em seguida dispare a sincronização para confirmar que o GitHub consegue ler

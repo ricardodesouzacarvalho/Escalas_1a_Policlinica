@@ -79,7 +79,7 @@ aviso na Auditoria para ser corrigido no Google Docs.
 `data/ferias.json`. **As alterações de férias são feitas no quadro
 "Cópia PLANO de Férias 2.0"** (id `6b180a908a37779b056d476e`), que é o padrão
 do workflow; para usar outro quadro, crie a variável `TRELLO_BOARD_ID`. O
-quadro é privado: para a leitura automática de hora em hora, crie os segredos
+quadro é privado: para a leitura automática (a cada 15 minutos), crie os segredos
 `TRELLO_KEY` e `TRELLO_TOKEN` de uma conta que seja membro do quadro
 (https://trello.com/power-ups/admin → chave da API e token). Sem eles o passo
 de férias só avisa e segue, e as férias são atualizadas sob demanda.
