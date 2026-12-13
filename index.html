@@ -31,8 +31,10 @@
   </div>
 
   <div class="chipbar">
-    <div class="chipbar-inner monthbar" id="monthbar" role="group" aria-label="Mês da escala"></div>
-    <div class="chipbar-inner" id="chipbar" role="group" aria-label="Tipo de escala"></div>
+    <div class="chipbar-inner calbar">
+      <div class="cal" id="cal" role="group" aria-label="Calendário do mês: escolha um dia"></div>
+      <div class="cal-side" id="cal-side"></div>
+    </div>
   </div>
 </header>
 
@@ -259,7 +261,7 @@ function dayNames(sc,day){
 function dayBlob(sc,day){return norm(day.d+" "+day.wd+" "+dayNames(sc,day).join(" "));}
 
 /* ---------- STATE (refletido no endereço: #mes=AAAA-MM&escala=id) ---------- */
-const state={mes:null,sched:"painel",view:"day",q:"",feriasTodos:false,militar:null};
+const state={mes:null,sched:"painel",view:"day",q:"",feriasTodos:false,militar:null,dia:null};
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
   return {mes:h.get("mes"),escala:h.get("escala"),militar:h.get("militar")};
@@ -293,11 +295,8 @@ function mesVigente(){
 function buildMonthChrome(){
   const vig=mesVigente();
   const mesesAsc=[...MESES].sort((a,b)=>a.id.localeCompare(b.id));
-  document.getElementById("monthbar").innerHTML=`<span class="bar-lbl">Mês</span>`+mesesAsc.map(m=>
-    `<button class="tchip mchip" data-mes="${esc(m.id)}" aria-pressed="false"><span>${esc(m.competencia)}</span>${m.id===vig?`<span class="cnt">vigente</span>`:""}</button>`).join("");
   document.getElementById("sel-mes").innerHTML=mesesAsc.map(m=>
     `<option value="${esc(m.id)}">${esc(m.competencia)}${m.id===vig?" (vigente)":""}</option>`).join("");
-  document.querySelectorAll(".mchip").forEach(b=>b.onclick=()=>setMes(b.dataset.mes));
   document.getElementById("sel-mes").onchange=e=>setMes(e.target.value);
 }
 
@@ -313,17 +312,75 @@ function buildChrome(){
     ["geral","GERAL",globalDates().length],
     ...SCHEDULES.map(s=>[s.id,s.label.toUpperCase(),s.days.length]),
     ["ferias","FÉRIAS",feriasDoMes().length]];
-  document.getElementById("chipbar").innerHTML=`<span class="bar-lbl">Escala</span>`+chips.map(([id,lbl,c])=>
-    `<button class="tchip" data-sched="${esc(id)}" aria-pressed="false"><span>${esc(lbl)}</span><span class="cnt">${c}</span></button>`).join("");
   document.getElementById("sel-tipo").innerHTML=chips.map(([id,lbl,c])=>
     `<option value="${esc(id)}">${id==="painel"?"Painel — resumo do mês":id==="ferias"?"Férias":id==="geral"?"Geral — todas as funções do dia":esc(byId[id].short||byId[id].label)} (${c})</option>`).join("");
-  document.querySelectorAll("#chipbar .tchip").forEach(b=>b.onclick=()=>setSched(b.dataset.sched));
   document.getElementById("sel-tipo").onchange=e=>setSched(e.target.value);
 }
 
+/* ---------- CALENDÁRIO DO MÊS (no lugar dos chips) ---------- */
+const NOMES_MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const ICON_MENOS=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11h6"/></svg>`;
+const ICON_MAIS=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>`;
+function renderCal(){
+  const el=document.getElementById("cal"),lado=document.getElementById("cal-side");
+  if(!state.mes||!el)return;
+  const [y,m]=state.mes.split("-").map(Number);
+  const nDias=new Date(y,m,0).getDate(),inicio=new Date(y,m-1,1).getDay();
+  const feriados=new Map();
+  SCHEDULES.forEach(s=>s.days.forEach(d=>{if(d.feriado&&!feriados.has(d.d))feriados.set(d.d,d.feriado);}));
+  const comDia=new Set();SCHEDULES.forEach(s=>s.days.forEach(d=>comDia.add(d.d)));
+  const altDias=new Set(ALT.filter(a=>a.tipo!=="feriado").map(a=>a.data));
+  const ids=MESES.map(x=>x.id).sort(),i=ids.indexOf(state.mes);
+  const ant=i>0?ids[i-1]:null,prox=i>=0&&i<ids.length-1?ids[i+1]:null;
+  const nav=(id,txt,lbl)=>id?`<button type="button" class="cal-nav" data-mes="${esc(id)}" aria-label="${lbl}">${txt}</button>`:`<span class="cal-nav off"></span>`;
+  let cel="";
+  for(let k=0;k<inicio;k++)cel+=`<span class="cal-d vazio"></span>`;
+  for(let d=1;d<=nDias;d++){
+    const ds=`${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;
+    const wd=(inicio+d-1)%7;
+    const cls=["cal-d",ehHoje(ds)?"hoje":"",state.dia===ds?"sel":"",feriados.has(ds)?"fer":"",wd===0||wd===6?"fds":"",comDia.has(ds)?"":"sem"].filter(Boolean).join(" ");
+    const tit=[ds,feriados.get(ds)||"",altDias.has(ds)?"alterado após a publicação":""].filter(Boolean).join(" · ");
+    cel+=`<button type="button" class="${cls}" data-dia="${ds}" title="${esc(tit)}"${comDia.has(ds)?"":" disabled"}>${d}${altDias.has(ds)?`<i class="cal-alt"></i>`:""}</button>`;
+  }
+  el.innerHTML=`<div class="cal-head">${nav(ant,"‹","Mês anterior")}<b>${NOMES_MES[m-1]} ${y}</b>${nav(prox,"›","Próximo mês")}</div>
+    <div class="cal-grid">${["D","S","T","Q","Q","S","S"].map(x=>`<span class="cal-wd">${x}</span>`).join("")}${cel}</div>`;
+  const exc=ALT.filter(a=>a.tipo==="saiu").length,inc=ALT.filter(a=>a.tipo==="entrou").length,mud=ALT.filter(a=>a.tipo==="mudou").length;
+  lado.innerHTML=`<button type="button" class="altchip" id="btn-alt" title="Alterações feitas na escala de ${esc(META.competencia||"")} depois da publicação${mud?` (e ${mud} mudança(s) de turno/função)`:""}">
+      <span class="altchip-tit">Alterações</span>
+      <span class="altchip-n exc">${ICON_MENOS}<b>${exc}</b><small>exclusões</small></span>
+      <span class="altchip-n inc">${ICON_MAIS}<b>${inc}</b><small>inclusões</small></span>
+    </button>
+    <div class="cal-leg"><span><i class="lg hoje"></i>hoje</span><span><i class="lg fer"></i>feriado</span><span><i class="lg alt"></i>alterado</span></div>`;
+}
+function irParaDia(ds){
+  state.dia=ds;state.militar=null;
+  const tem=id=>byId[id]&&byId[id].days.some(d=>d.d===ds);
+  if(state.sched==="painel"||state.sched==="ferias"||(state.sched!=="geral"&&!tem(state.sched)))state.sched="geral";
+  if(state.view!=="day"){state.view="day";document.getElementById("view-day").classList.add("active");document.getElementById("view-prof").classList.remove("active");}
+  if(state.q){state.q="";document.getElementById("q").value="";}
+  render();
+  const alvo=document.querySelector(`#content [data-dia="${ds}"]`);
+  if(alvo){
+    alvo.scrollIntoView({behavior:"smooth",block:"start"});
+    alvo.classList.remove("flash");void alvo.offsetWidth;alvo.classList.add("flash");
+  }
+}
+function abrirAlteracoes(){
+  state.sched="painel";state.militar=null;
+  if(state.q){state.q="";document.getElementById("q").value="";}
+  render();
+  const d=document.querySelector("#content .alt-panel details");
+  if(d){d.open=true;d.closest(".alt-panel").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+document.getElementById("cal").addEventListener("click",ev=>{
+  const b=ev.target.closest("button");
+  if(!b)return;
+  if(b.dataset.dia)irParaDia(b.dataset.dia);
+  else if(b.dataset.mes){state.dia=null;setMes(b.dataset.mes);}
+});
+document.getElementById("cal-side").addEventListener("click",ev=>{if(ev.target.closest("#btn-alt"))abrirAlteracoes();});
+
 function syncChrome(){
-  document.querySelectorAll("#chipbar .tchip").forEach(b=>{const on=!state.militar&&b.dataset.sched===state.sched;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
-  document.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mes===state.mes;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   document.getElementById("sel-tipo").value=state.sched;
   document.getElementById("sel-mes").value=state.mes||"";
   document.getElementById("seg-view").classList.toggle("hidden",!!state.militar||state.sched==="painel"||state.sched==="ferias"||state.sched==="geral");
@@ -362,7 +419,7 @@ function renderStatsLegend(){
     let entries=0;
     SCHEDULES.forEach(s=>s.days.forEach(d=>entries+=dayNames(s,d).length));
     stats.innerHTML=statCards([[SCHEDULES.length,"Escalas"],[distinctCalendarDays(),"Dias no mês"],[entries,"Designações"],[conflitosDoMes().length,"Escalados de férias"],[competencia,"Competência"]]);
-    legend.innerHTML=`<span class="item hint">Selecione um tipo de escala nos chips acima ou clique em um cartão. Clique no nome de um militar para ver só a escala dele (link pessoal). Use a busca para localizar um profissional em todas as escalas.</span>`;
+    legend.innerHTML=`<span class="item hint">Clique num dia do calendário para ver quem está escalado nele, escolha a escala em "Tipo de Escala" ou clique em um cartão. Clique no nome de um militar para ver só a escala dele (link pessoal). Use a busca para localizar um profissional em todas as escalas.</span>`;
     return;
   }
   if(state.sched==="ferias"){
@@ -401,7 +458,7 @@ const statCards=arr=>arr.map(([n,l])=>`<div class="stat"><div class="num">${esc(
 function render(){
   HOJE=hojeBR();
   writeHash();
-  syncChrome();renderAlert();renderStatsLegend();
+  syncChrome();renderCal();renderAlert();renderStatsLegend();
   const el=document.getElementById("content");
   const q=norm(state.q.trim());
   if(state.militar){el.innerHTML=renderMilitar();return;}
@@ -521,7 +578,7 @@ function renderGlobal(q){
       <ul class="roster">${extras.map(e=>`<li class="${ferCls(e.n,dateStr)}">${rankHTML(e.n,dateStr,e.label,e.scId)}<span class="acc-flag">${esc(e.label)}</span></li>`).join("")}</ul></div>`:"";
 
     const extraAlt=altBox("spa",dateStr)+altBox("oficial",dateStr);
-    return `<article class="card gcard${ehHoje(dateStr)?" today":""}">
+    return `<article class="card gcard${ehHoje(dateStr)?" today":""}" data-dia="${dateStr}">
       <div class="card-head"><div><div class="date">${dd(dateStr)}${ehHoje(dateStr)?HOJE_TAG:""}</div><div class="wd">${esc(wd)}</div></div><span class="count">${total}</span></div>
       ${sections}${extrasHTML}${extraAlt}</article>`;
   }).join("");
@@ -657,7 +714,7 @@ function renderMilitar(){
   return `<div class="minha">
     <div class="minha-head">
       <div class="minha-id"><span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="minha-nome">${esc(r.rest)}</span>${c?waButton(c.whatsapp,r.full):""}</div>
-      <div class="minha-sub">${ent.length?`${ent.length} lançamento(s) em ${esc(META.competencia||"")}`:`Nenhum lançamento em ${esc(META.competencia||"")}`} · use os chips de mês para ver outro mês</div>
+      <div class="minha-sub">${ent.length?`${ent.length} lançamento(s) em ${esc(META.competencia||"")}`:`Nenhum lançamento em ${esc(META.competencia||"")}`} · use as setas do calendário para ver outro mês</div>
       <div class="minha-acts">
         ${ent.length?`<button type="button" class="mbtn" id="btn-ics">📅 Adicionar todos ao calendário (.ics)</button>`:""}
         <button type="button" class="mbtn" id="btn-copiar" data-link="${esc(link)}">🔗 Copiar link pessoal</button>
@@ -692,7 +749,7 @@ function renderDays(sc,q){
     const match=!q||dayBlob(sc,day).includes(q);
     if(!match)return "";
     if(day.feriado){
-      return `<article class="card${ehHoje(day.d)?" today":""}">
+      return `<article class="card${ehHoje(day.d)?" today":""}" data-dia="${day.d}">
         <div class="card-head"><div><div class="date">${dd(day.d)}${ehHoje(day.d)?HOJE_TAG:""}</div><div class="wd">${esc(day.wd)}</div></div></div>
         <div class="feriado-box">★ ${esc(day.feriado)}</div>${altBox(sc.id,day.d)}</article>`;
     }
@@ -709,7 +766,7 @@ function renderDays(sc,q){
       count=day.a.length+day.b.length;
       body=pairSec(sc.cols[0],"a",day.a,q,day.d,sc.label,sc.id)+pairSec(sc.cols[1],"b",day.b,q,day.d,sc.label,sc.id);
     }
-    return `<article class="card${ehHoje(day.d)?" today":""}">
+    return `<article class="card${ehHoje(day.d)?" today":""}" data-dia="${day.d}">
       <div class="card-head"><div><div class="date">${dd(day.d)}${ehHoje(day.d)?HOJE_TAG:""}</div><div class="wd">${esc(day.wd)}</div></div><span class="count">${count}</span></div>
       ${body}${altBox(sc.id,day.d)}</article>`;
   }).join("");

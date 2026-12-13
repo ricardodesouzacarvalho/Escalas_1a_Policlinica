@@ -392,3 +392,56 @@ a.name-link:hover{text-decoration:underline;text-decoration-color:var(--gold-500
   .macts{margin-left:78px}
   .hoje-grid{grid-template-columns:1fr}
 }
+
+/* ---------- CALENDÁRIO NO CABEÇALHO (substitui os chips) ---------- */
+.chipbar-inner.calbar{align-items:flex-start;gap:16px 24px;padding-top:14px;padding-bottom:16px}
+.cal{background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:10px 12px 12px;width:100%;max-width:380px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-head b{font-size:.95rem;color:var(--red-800);letter-spacing:.02em}
+.cal-nav{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#FBF6EE;color:var(--red-800);font-size:1.15rem;font-weight:800;line-height:1;cursor:pointer}
+.cal-nav:hover{background:var(--gold-400)}
+.cal-nav.off{visibility:hidden;display:inline-block}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-wd{text-align:center;font-size:.64rem;font-weight:800;color:var(--silver-700);padding:2px 0}
+.cal-d{position:relative;height:36px;border:1px solid transparent;border-radius:9px;background:#F8F4EC;color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:.12s}
+.cal-d:hover{background:var(--gold-400);border-color:var(--gold-500)}
+.cal-d.fds{background:#EFE8DC;color:var(--ink-soft)}
+.cal-d.fer{color:var(--red-600);background:#FCEAEA}
+.cal-d.hoje{border:2px solid var(--gold-500);box-shadow:0 0 0 2px rgba(228,166,44,.25)}
+.cal-d.sel{background:var(--red-700);color:#fff;border-color:var(--red-800)}
+.cal-d.vazio{background:none;border:none;cursor:default}
+.cal-d.sem,.cal-d:disabled{opacity:.35;cursor:default}
+.cal-alt{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#7A4A9A}
+.cal-d.sel .cal-alt{background:#fff}
+.cal-side{display:flex;flex-direction:column;gap:10px}
+.altchip{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:inherit;cursor:pointer;color:#fff;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:8px 14px;transition:.15s}
+.altchip:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.altchip-tit{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-400)}
+.altchip-n{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px 3px 7px;font-size:.8rem}
+.altchip-n svg{width:16px;height:16px}
+.altchip-n b{font-size:.95rem}
+.altchip-n small{font-size:.68rem;font-weight:700;opacity:.9}
+.altchip-n.exc{background:#FCEAEA;color:var(--red-700)}
+.altchip-n.inc{background:#E4F3EA;color:var(--wa-green)}
+.cal-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:rgba(255,255,255,.85)}
+.cal-leg span{display:inline-flex;align-items:center;gap:5px}
+.cal-leg .lg{display:inline-block;width:12px;height:12px;border-radius:4px;background:#F8F4EC}
+.cal-leg .lg.hoje{border:2px solid var(--gold-500)}
+.cal-leg .lg.fer{background:#FCEAEA;border:1px solid #EEC2C2}
+.cal-leg .lg.alt{width:8px;height:8px;border-radius:50%;background:#C9A6E0}
+@keyframes flashdia{0%{box-shadow:0 0 0 0 rgba(228,166,44,.9)}100%{box-shadow:0 0 0 14px rgba(228,166,44,0)}}
+.card.flash{animation:flashdia 1.2s ease-out 2;border-color:var(--gold-500)}
+.card[data-dia]{scroll-margin-top:12px}
+@media (max-width:640px){
+  .cal{max-width:none}
+  .cal-d{height:40px}
+  .cal-side{width:100%}
+  .altchip{width:100%}
+  .altchip-tit{width:100%;text-align:left}
+}
+@media (max-width:640px){
+  /* nomes com várias etiquetas (SPA, Sobreaviso, NOVO, M/T): quebram linha em vez de sobrepor */
+  .roster li,.pair-row{flex-wrap:wrap;row-gap:5px}
+  .roster li .name,.pair-row .name{flex:1 1 150px}
+}
