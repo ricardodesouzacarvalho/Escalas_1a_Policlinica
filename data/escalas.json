@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-11T16:04:45Z",
+  "atualizadoEm": "2026-12-13T03:41:07Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2779,6 +2779,151 @@
       ]
     }
   ],
+  "funcoes": {
+    "porDiaSemana": {
+      "CRISTIANA DE CARVALHO GRILLO": {
+        "segunda": "PEDIATRIA"
+      },
+      "ALEXANDRE MAGNO XAVIER SANTANA": {
+        "segunda": "CLÍNICA MÉDICA",
+        "terca": "CLÍNICA MÉDICA",
+        "sexta": "CLÍNICA MÉDICA"
+      },
+      "ELAINE ELIAS LADISLAU CHEREM": {
+        "segunda": "ASSISTENTE SOCIAL",
+        "quinta": "ASSISTENTE SOCIAL"
+      },
+      "LUCIANA MOTA AUGUSTO RANAURO": {
+        "segunda": "FISIOTERAPIA",
+        "quarta": "FISIOTERAPIA"
+      },
+      "FERNANDO CORREIA CRUZ": {
+        "segunda": "ONCOLOGIA CLÍNICA",
+        "terca": "ONCOLOGIA CLÍNICA",
+        "sexta": "ONCOLOGIA CLÍNICA"
+      },
+      "PATRÍCIA VIDAL LOPES HANLE": {
+        "segunda": "FARMÁCIA",
+        "terca": "FARMÁCIA"
+      },
+      "REDUVAL LINDOSO CAVALCANTI JÚNIOR": {
+        "segunda": "OFTALMOLOGIA",
+        "terca": "OFTALMOLOGIA"
+      },
+      "RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA": {
+        "segunda": "COLETA DE PREVENTIVO",
+        "quarta": "PREVENTIVO"
+      },
+      "ISABELLA CAROLINE RODRIGUES MACHADO": {
+        "segunda": "FONOAUDIOLOGIA",
+        "terca": "FONOAUDIOLOGIA"
+      },
+      "ANA CLÁUDIA PONTES MONTEIRO SOARES": {
+        "segunda": "FONOAUDIOLOGIA",
+        "quarta": "FONOAUDIOLOGIA",
+        "sexta": "FONOAUDIOLOGIA"
+      },
+      "MÔNICA DOS SANTOS MASCARENHAS": {
+        "terca": "FONOAUDIOLOGIA",
+        "quinta": "FONOAUDIOLOGIA"
+      },
+      "ALINE RODRIGUES CÂNDIDO MENDES ROSA": {
+        "terca": "PSICOLOGIA",
+        "quarta": "PSICOLOGIA"
+      },
+      "JANE CLARICE DE FARIA RAMOS": {
+        "terca": "PNEUMOLOGIA",
+        "sexta": "TABAGISMO/PNEUMOLOGIA"
+      },
+      "THEO HENRIQUE PINHO MARQUES LEITE": {
+        "terca": "ONCOLOGIA CLÍNICA",
+        "sexta": "ONCOLOGIA CLÍNICA"
+      },
+      "LUCIANA ALEXANDRINA JUCÁ": {
+        "terca": "ASSISTENTE SOCIAL",
+        "quarta": "ASSISTENTE SOCIAL"
+      },
+      "FERNANDA PEREIRA BARBOZA": {
+        "terca": "NEFROLOGIA",
+        "quarta": "CUIDADO PALIATIVO",
+        "quinta": "NEFROLOGIA"
+      },
+      "CARLA SILVA GAMA": {
+        "terca": "CLÍNICA MÉDICA - CORAÇÃO DE HERÓI/ESPIROMETRIA",
+        "quinta": "CLÍNICA MÉDICA -CORAÇÃO DE HERÓI"
+      },
+      "LUCCAS AUGUSTO FERREIRA RODRIGUES": {
+        "terca": "FISIOTERAPIA",
+        "quinta": "FISIOTERAPIA"
+      },
+      "ALESSANDRA FRANCO RIBEIRO": {
+        "quarta": "ALERGOLOGIA"
+      },
+      "LEANDRO PATARO CALVÃO": {
+        "quarta": "HEMATOLOGIA"
+      },
+      "RENATA MALVEZZI MALDONADO": {
+        "quarta": "OFTALMOLOGIA",
+        "quinta": "OFTALMOLOGIA"
+      },
+      "ANA MARIA PIA GRILLO SBROCCA": {
+        "quarta": "COLETA DE PREVENTIVO",
+        "sexta": "COLETA PREVENTIVO"
+      },
+      "BÁRBARA SILVA DO VALE": {
+        "quarta": "NUTRIÇÃO - CORAÇÃO DE HERÓI",
+        "quinta": "NUTRIÇÃO GERAL"
+      },
+      "LUCIANA FERREIRA CAVALCANTE": {
+        "quarta": "ENDOCRINOLOGIA",
+        "sexta": "ENDOCRINOLOGIA"
+      },
+      "RENATA MADDALENA MONTEIRO CONTREIRAS": {
+        "quarta": "OTORRINOLARINGOLOGIA",
+        "quinta": "OTORRINOLARINGOLOGIA"
+      },
+      "CARLOS JÚNIOR RAMOS DAFLON": {
+        "quarta": "FARMÁCIA",
+        "sexta": "FARMÁCIA"
+      },
+      "KALIL LUCAS FERREIRA MARIANO": {
+        "quarta": "NUTRIÇÃO ONCOLOGIA"
+      },
+      "TÚLIO MEDINA GUERRA PEREIRA CALDAS": {
+        "quinta": "GASTROENTEROLOGIA"
+      }
+    },
+    "fixas": {
+      "FRANK RONALD MOREIRA COSTA": "CHEFIA ENFERMAGEM",
+      "ALESSANDRA PEQUENO DE CAMPOS SALDANHA": "NAVEGAÇÃO",
+      "ROSILANE PROENÇA SACHINHO DA COSTA": "SPA",
+      "ANA CLARA TEIXEIRA BECHTLUFFT": "VACINA",
+      "PATRÍCIA ANDRADE GOLFETTO": "SPA",
+      "SEVERINA PEREIRA ALVES": "ANTROPOMETRIA",
+      "KÁTIA TORRES BIONDI": "ELETROCARDIOGRAMA",
+      "PATRÍCIA GONDIM FRANCO": "SPA",
+      "ANA MARIA PIA GRILLO SBROCCA": "CHEFIA ENFERMAGEM",
+      "RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA": "CHEFIA ENFERMAGEM",
+      "LUCIMAR DA ROCHA COTTA": "SPA",
+      "CÉLIA MARTINS DA SILVA TEIXEIRA": "ANTROPOMETRIA",
+      "SÍLVIA GOMES DE LIMA": "VACINA",
+      "MONALISA DE ARAÚJO RODRIGUES CAETANO": "ELETROCARDIOGRAMA",
+      "MARY JOICE LOPES DA SILVA": "SPA",
+      "ELISÂNGELA MAIA FERREIRA": "CHEFE DE CLÍNICA",
+      "REGINA CARDOSO": "CHEFE DE REGULAÇÃO",
+      "MICHELLE QUIMA DA SILVA": "ASSISTENTE ADMINISTRATIVO",
+      "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA": "REGULAÇÃO",
+      "ANGÉLICA DE MORAES VILAS-BÔAS": "CHEFE PERMANÊNCIA",
+      "WILSON RIBEIRO DE ARAÚJO": "MOTORISTA",
+      "CLÁUDIA VALENTINA DA CUNHA E SILVA": "PATRIMÔNIO",
+      "VANESSA PAES LEME DE LUCA": "ASSISTENTE ADMINISTRATIVO",
+      "LUIZ OLIVEIRA DO NASCIMENTO": "MOTORISTA",
+      "LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR": "MANUTENÇÃO PREDIAL",
+      "FABIANE TAUBE MARQUES": "REGULAÇÃO",
+      "LUIZA CARLA DA SILVA BERNARDES BASTOS": "ASSISTENTE DE FARMÁCIA",
+      "CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS": "ASSISTENTE DE FARMÁCIA"
+    }
+  },
   "alteracoes": [
     {
       "em": "2026-12-08T18:32:10Z",
