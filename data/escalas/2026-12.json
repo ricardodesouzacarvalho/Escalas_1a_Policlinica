@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-13T03:41:07Z",
+  "atualizadoEm": "2026-12-13T03:45:27Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -280,6 +280,10 @@
               3
             ],
             [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
               "CAP FERNANDA PEREIRA BARBOZA",
               1
             ],
@@ -499,6 +503,10 @@
             ],
             [
               "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
               3
             ],
             [
@@ -3572,6 +3580,24 @@
       "tipo": "saiu",
       "nome": "SUBTEN ANA CLARA TEIXEIRA BECHTLUFFT",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:45:27Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "08/12/2026",
+      "tipo": "entrou",
+      "nome": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+      "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-13T03:45:27Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "15/12/2026",
+      "tipo": "entrou",
+      "nome": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+      "depois": "Manhã e Tarde"
     }
   ]
 }
