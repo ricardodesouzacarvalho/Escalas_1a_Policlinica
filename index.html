@@ -548,7 +548,7 @@ function renderDash(q){
       <div class="go">Abrir escala ▸</div>
     </button>`;
   }).join("");
-  return `${q?"":renderAltPanel()+renderHojePanel()}<div class="dash">${cards||emptyBlock()}</div>`;
+  return `${q?"":renderHojePanel()}<div class="dash">${cards||emptyBlock()}</div>${q?"":renderAltPanel()}`;
 }
 
 /* PAINEL: quem está de serviço hoje (só quando o mês selecionado contém hoje) */
@@ -586,8 +586,7 @@ function renderAltPanel(){
     grupos.get(k).itens.push(a);
   });
   const linhas=[...grupos.values()].map(g=>`<li><span class="alt-quando">${esc(dataCurta(g.a.em))}</span> <b>${esc(g.a.escalaLabel)} · ${esc(dd(g.a.data))}</b> — ${g.itens.map(a=>esc(altDescricao(a))).join("; ")}</li>`).join("");
-  const recente=ALT_DIA.size>0;
-  return `<section class="alt-panel"><details${recente?" open":""}><summary>✎ Alterações após a publicação de ${esc(META.competencia||"")} (${grupos.size})</summary><ul>${linhas}</ul></details></section>`;
+  return `<section class="alt-panel alt-panel-fim"><details><summary>✎ Alterações após a publicação de ${esc(META.competencia||"")} (${grupos.size})</summary><ul>${linhas}</ul></details></section>`;
 }
 
 /* MINHA ESCALA: todos os lançamentos de um militar no mês */

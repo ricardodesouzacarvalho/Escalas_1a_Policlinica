@@ -349,6 +349,7 @@ a.name-link:hover{text-decoration:underline;text-decoration-color:var(--gold-500
 .alt-box{padding:8px 14px;font-size:.74rem;color:#4B2C61;background:#F6F0FA;border-top:1px dashed #D9C4E8;line-height:1.4}
 .dtag.alt{border-color:#B996D1;box-shadow:inset 0 -2px 0 #B996D1}
 .alt-panel{margin-bottom:16px}
+.alt-panel.alt-panel-fim{margin:18px 0 0}
 .alt-panel details{background:var(--cream-card);border:1px solid #D9C4E8;border-left:5px solid #7A4A9A;border-radius:var(--radius-sm);padding:10px 14px;box-shadow:var(--shadow-sm)}
 .alt-panel summary{cursor:pointer;font-weight:800;color:#4B2C61;font-size:.88rem}
 .alt-panel ul{margin:8px 0 2px;padding-left:18px;font-size:.8rem;color:var(--ink-soft);display:grid;gap:5px}
