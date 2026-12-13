@@ -86,8 +86,9 @@ def clean_text(t):
 
 
 # Prefixo de quadro/especialidade antes do posto (ex: "QOS/Méd/08 MAJ ...",
-# "QOS/Méd/ 00 TEN CEL ...") -- não faz parte do nome usado nas escalas.
-QUADRO_RE = re.compile(r'^\s*Q[A-Z]{1,5}\s*/\s*[^\s/]+\s*/\s*\d*\s+', re.IGNORECASE)
+# "QOS/Méd/ 00 TEN CEL ...", "Q06/AxE/02 1° SGT ...", "Q00/97 SUBTEN ...",
+# "TEMP/Fon/22 1° TEN ...") -- não faz parte do nome usado nas escalas.
+QUADRO_RE = re.compile(r'^\s*(?:Q[A-Z0-9]{1,5}|TEMP)(?:\s*/\s*[^\s/]+){1,2}\s+', re.IGNORECASE)
 
 
 def strip_rg(t):
@@ -356,7 +357,67 @@ def fetch_doc_text(doc_id):
     return raw.decode("utf-8", errors="replace")
 
 
-def build_mes_json(sections, fonte, avisos):
+# ---------------------------------------------------------------------------
+# Guia "FUNÇÕES" (fim do documento): função/especialidade de cada militar.
+#   **FUNÇÕES ASSISTENCIAIS**  -> por dia da semana: | //2026 - segunda-feira | militar | | função |
+#   **FUNÇÕES ENFERMAGEM** etc.-> fixa:              | militar | | função |
+# ---------------------------------------------------------------------------
+FUNCOES_TITULO_RE = re.compile(r'^\s*(?:\*\*)?\s*FUN[ÇC][ÕO]ES\b(.*?)(?:\*\*)?\s*$', re.IGNORECASE)
+DIAS_SEMANA = ("segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo")
+
+
+def dia_semana_chave(texto):
+    t = norm_key(texto).lower()
+    for d in DIAS_SEMANA:
+        if d in t:
+            return d
+    return None
+
+
+def parse_funcoes(text):
+    """Devolve {"porDiaSemana": {nome: {dia: função}}, "fixas": {nome: função}}.
+    `nome` é o nome sem posto (como em contatos.json); `dia` é "segunda",
+    "terca", ... Só a guia de funções assistenciais é por dia da semana."""
+    por_dia, fixas = {}, {}
+    grupo = None          # None = fora da guia; "assist" ou "fixa"
+    dia_atual = None
+    for raw in text.splitlines():
+        linha = raw.strip()
+        m = FUNCOES_TITULO_RE.match(linha) if not linha.startswith('|') else None
+        if m:
+            grupo = "assist" if "ASSIST" in norm_key(m.group(1)) else "fixa"
+            dia_atual = None
+            continue
+        if grupo is None:
+            continue
+        if not linha.startswith('|'):
+            if linha:            # parágrafo de texto: fim da guia atual
+                grupo = None
+            continue
+        if ALIGN_ROW_RE.match(linha):
+            continue
+        celulas = [clean_text(c) for c in raw_cells(linha)]
+        if grupo == "assist":
+            if len(celulas) < 2:
+                continue
+            d = dia_semana_chave(celulas[0]) if celulas[0] else None
+            if d:
+                dia_atual = d
+            militar, funcao = celulas[1], (next((c for c in reversed(celulas[2:]) if c), '') if len(celulas) > 2 else '')
+            if norm_key(militar) in ("MILITAR", "") or not funcao or not dia_atual:
+                continue
+            _, nome = split_rank(strip_rg(militar))
+            por_dia.setdefault(nome, {})[dia_atual] = funcao
+        else:
+            preenchidas = [c for c in celulas if c]
+            if len(preenchidas) < 2:
+                continue
+            _, nome = split_rank(strip_rg(preenchidas[0]))
+            fixas[nome] = preenchidas[-1]
+    return {"porDiaSemana": por_dia, "fixas": fixas}
+
+
+def build_mes_json(sections, fonte, avisos, funcoes=None):
     month_counts = Counter()
     out_sections = []
     for cfg, days in sections:
@@ -378,6 +439,7 @@ def build_mes_json(sections, fonte, avisos):
         "linkEdicao": f"https://docs.google.com/document/d/{doc_id}/edit" if doc_id else None,
         "avisosDocumento": avisos,
         "escalas": out_sections,
+        "funcoes": funcoes or {"porDiaSemana": {}, "fixas": {}},
     }
 
 
@@ -461,7 +523,7 @@ def main():
         if problemas:
             falhas.extend(f"{ref}: {p}" for p in problemas)
             continue
-        resultados.append((ref, sections, build_mes_json(sections, fonte, avisos)))
+        resultados.append((ref, sections, build_mes_json(sections, fonte, avisos, parse_funcoes(text))))
 
     data_dir = args.data_dir
     for ref, sections, mes in resultados:

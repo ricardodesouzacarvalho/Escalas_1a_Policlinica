@@ -148,6 +148,14 @@ publicados** — a página tem um seletor de mês. Verifica:
 Exibida em `auditoria.html`, com um contador vermelho na navegação com os
 achados de severidade alta do mês vigente.
 
+### Funções (guia "FUNÇÕES" no fim do documento)
+
+`sync_escala.py` também lê as tabelas de funções do fim do documento
+("FUNÇÕES ASSISTENCIAIS", por dia da semana; "FUNÇÕES ENFERMAGEM",
+administrativas e de farmácia, fixas) e grava em `funcoes` no arquivo do mês.
+O site mostra a função embaixo do nome: na Assistencial, a especialidade do
+dia da semana; na Enfermagem e no Administrativo, a função fixa.
+
 ### Alterações após a publicação (`alteracoes` em cada mês)
 
 A cada sincronização, `scripts/alteracoes.py` compara o mês novo com o que
@@ -158,6 +166,9 @@ de turno/função num dia; dia que virou feriado). O site mostra:
   em" no dia (alterações dos últimos 10 dias);
 - no Painel, o histórico completo de alterações do mês;
 - na "Minha escala", as alterações que afetaram aquele militar.
+- ícone de **substituição** (⇄) em quem entrou no lugar de um militar da
+  tabela original: passando o mouse (ou tocando, no celular) aparece quem
+  saiu.
 
 ### Hoje e "Minha escala"
 

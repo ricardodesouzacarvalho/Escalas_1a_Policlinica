@@ -31,6 +31,7 @@
   </div>
 
   <div class="chipbar">
+    <div class="chipbar-inner chiprow" id="chipbar" role="group" aria-label="Tipo de escala"></div>
     <div class="chipbar-inner calbar">
       <div class="cal" id="cal" role="group" aria-label="Calendário do mês: escolha um dia"></div>
       <div class="cal-side" id="cal-side"></div>
@@ -207,6 +208,92 @@ function altBox(scId,dateStr){
   return `<div class="alt-box"><b>✎ Alterado em ${esc(quando)}:</b> ${arr.map(a=>esc(altDescricao(a))).join("; ")}.</div>`;
 }
 
+/* ---------- FUNÇÕES (guia "FUNÇÕES" do documento) ---------- */
+let FUNC={dia:new Map(),fixa:new Map()};
+const WD_KEYS=["domingo","segunda","terca","quarta","quinta","sexta","sabado"];
+function indexFuncoes(f){
+  FUNC={dia:new Map(),fixa:new Map()};
+  if(!f)return;
+  Object.entries(f.porDiaSemana||{}).forEach(([n,m])=>FUNC.dia.set(norm(n),m));
+  Object.entries(f.fixas||{}).forEach(([n,v])=>FUNC.fixa.set(norm(n),v));
+}
+/* Função do militar naquele dia: na Assistencial, a especialidade do dia da
+   semana (ou a mais frequente dele); na Enfermagem/Administrativo, a função fixa. */
+function funcaoDe(nameRaw,scId,dateStr){
+  const k=pkey(nameRaw);
+  if(scId==="assistencial"){
+    const m=FUNC.dia.get(k);
+    if(m){
+      const d=dateStr?WD_KEYS[brDateToJs(dateStr).getDay()]:null;
+      if(d&&m[d])return m[d];
+      const cont={};Object.values(m).forEach(v=>cont[v]=(cont[v]||0)+1);
+      return Object.entries(cont).sort((a,b)=>b[1]-a[1])[0][0];
+    }
+    return FUNC.fixa.get(k)||"";
+  }
+  if(scId==="enfermagem"||scId==="administrativo")return FUNC.fixa.get(k)||"";
+  return "";
+}
+
+/* ---------- SUBSTITUIÇÕES (comparando com a tabela original publicada) ---------- */
+let SUBST=new Map();
+const ICON_SUB=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-4-4M20 16H7l4 4"/></svg>`;
+function indexSubstituicoes(lista){
+  SUBST=new Map();
+  const grupos=new Map();
+  (lista||[]).forEach(a=>{
+    if(!a.nome)return;
+    const g=a.escala+"|"+a.data,k=pkey(a.nome);
+    if(!grupos.has(g))grupos.set(g,new Map());
+    const m=grupos.get(g);
+    if(!m.has(k))m.set(k,{nome:a.nome,first:a,last:a});else m.get(k).last=a;
+  });
+  grupos.forEach((m,g)=>{
+    const [scId,data]=g.split("|"),sc=byId[scId];
+    if(!sc)return;
+    const day=sc.days.find(d=>d.d===data);
+    const atuais=new Set(day?dayNames(sc,day).map(pkey):[]);
+    const entraram=[],sairam=[];
+    m.forEach((v,k)=>{
+      const original=v.first.tipo!=="entrou";   // já estava na tabela original
+      if(!original&&atuais.has(k))entraram.push(v);
+      else if(original&&!atuais.has(k))sairam.push(v);
+    });
+    entraram.forEach(e=>{
+      if(!sairam.length)return;
+      let i=sairam.findIndex(x=>x.first.antes===e.last.depois);
+      if(i<0)i=0;
+      const saiu=sairam.splice(i,1)[0];
+      SUBST.set(g+"|"+pkey(e.nome),{saiu,em:e.last.em});
+    });
+  });
+}
+function textoSubst(s){
+  const r=rank(s.saiu.nome);
+  return `Substituiu ${(r.label?r.label+" ":"")+r.rest}${s.saiu.first.antes?` (${s.saiu.first.antes})`:""}, que saiu da escala — alterado em ${dataCurta(s.em)}`;
+}
+function subFlag(scId,dateStr,nameRaw){
+  const s=scId&&SUBST.get(scId+"|"+dateStr+"|"+pkey(nameRaw));
+  if(!s)return "";
+  const t=textoSubst(s);
+  return `<span class="sub-flag" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">${ICON_SUB}</span>`;
+}
+/* dica flutuante (os cartões cortam o que passa da borda) */
+const TIP=document.createElement("div");TIP.className="tip-flutuante";TIP.hidden=true;document.body.appendChild(TIP);
+function mostrarTip(el){
+  TIP.textContent=el.dataset.tip;TIP.hidden=false;
+  const r=el.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight;
+  const x=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8));
+  let y=r.top-h-8;if(y<8)y=r.bottom+8;
+  TIP.style.left=x+"px";TIP.style.top=y+"px";
+}
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tip]");if(el)mostrarTip(el);});
+document.addEventListener("mouseout",e=>{if(e.target.closest("[data-tip]"))TIP.hidden=true;});
+document.addEventListener("focusin",e=>{const el=e.target.closest("[data-tip]");if(el)mostrarTip(el);});
+document.addEventListener("focusout",()=>{TIP.hidden=true;});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-tip]");if(el)setTimeout(()=>mostrarTip(el),0);else TIP.hidden=true;});
+window.addEventListener("scroll",()=>{TIP.hidden=true;},{passive:true});
+
 /* ---------- FÉRIAS x ESCALA ---------- */
 function brDateToJs(s){const [d,m,y]=s.split("/").map(Number);return new Date(y,m-1,d);}
 function periodoAtivo(p,hoje){const h=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());return p._ini<=h&&h<=p._fim;}
@@ -249,7 +336,9 @@ function rankHTML(nameRaw,dateStr,escLabel,scId){
   const r=rank(nameRaw);
   const c=contactFor(r.rest);
   const wa=c?waButton(c.whatsapp,r.full):"";
-  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span>${nameLink(nameRaw,r.rest)}${altFlag(scId,dateStr,nameRaw)}${ferFlag(nameRaw,dateStr)}${wa}${alertButton(r.full,dateStr,escLabel)}`;
+  const func=funcaoDe(nameRaw,scId,dateStr);
+  const sub=subFlag(scId,dateStr,nameRaw);
+  return `<span class="rank ${r.cls}">${esc(r.label||"—")}</span><span class="nm">${nameLink(nameRaw,r.rest)}${func?`<span class="func">${esc(func)}</span>`:""}</span>${sub||altFlag(scId,dateStr,nameRaw)}${ferFlag(nameRaw,dateStr)}${wa}${alertButton(r.full,dateStr,escLabel)}`;
 }
 const dd=d=>d.slice(0,5);
 
@@ -312,6 +401,9 @@ function buildChrome(){
     ["geral","GERAL",globalDates().length],
     ...SCHEDULES.map(s=>[s.id,s.label.toUpperCase(),s.days.length]),
     ["ferias","FÉRIAS",feriasDoMes().length]];
+  document.getElementById("chipbar").innerHTML=`<span class="bar-lbl">Escala</span>`+chips.map(([id,lbl,c])=>
+    `<button class="tchip" data-sched="${esc(id)}" aria-pressed="false"><span>${esc(lbl)}</span><span class="cnt">${c}</span></button>`).join("");
+  document.querySelectorAll("#chipbar .tchip").forEach(b=>b.onclick=()=>setSched(b.dataset.sched));
   document.getElementById("sel-tipo").innerHTML=chips.map(([id,lbl,c])=>
     `<option value="${esc(id)}">${id==="painel"?"Painel — resumo do mês":id==="ferias"?"Férias":id==="geral"?"Geral — todas as funções do dia":esc(byId[id].short||byId[id].label)} (${c})</option>`).join("");
   document.getElementById("sel-tipo").onchange=e=>setSched(e.target.value);
@@ -381,6 +473,7 @@ document.getElementById("cal").addEventListener("click",ev=>{
 document.getElementById("cal-side").addEventListener("click",ev=>{if(ev.target.closest("#btn-alt"))abrirAlteracoes();});
 
 function syncChrome(){
+  document.querySelectorAll("#chipbar .tchip").forEach(b=>{const on=!state.militar&&b.dataset.sched===state.sched;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   document.getElementById("sel-tipo").value=state.sched;
   document.getElementById("sel-mes").value=state.mes||"";
   document.getElementById("seg-view").classList.toggle("hidden",!!state.militar||state.sched==="painel"||state.sched==="ferias"||state.sched==="geral");
@@ -401,7 +494,7 @@ function renderAlert(){
 /* ---------- STATS + LEGEND ---------- */
 const PRINT_HINT=`<span class="item hint" style="color:var(--silver-500)">Botão “Imprimir tela” ou Ctrl/Cmd + P</span>`;
 const FER_LEG=`<span class="item"><span class="fer-flag">FÉRIAS</span> escalado(a) em período de férias</span>`;
-const ALT_LEG=`<span class="item"><span class="alt-flag">NOVO</span> alterado após a publicação (últimos ${ALT_RECENTE_DIAS} dias)</span>`;
+const ALT_LEG=`<span class="item"><span class="alt-flag">NOVO</span> alterado após a publicação (últimos ${ALT_RECENTE_DIAS} dias)</span><span class="item"><span class="sub-flag" style="cursor:default">${ICON_SUB}</span> substituiu outro militar (passe o mouse ou toque para ver quem saiu)</span>`;
 const ALERT_LEG=`<span class="item"><span class="alert-btn" style="margin-left:0">${ALERT_ICON}</span> reportar inconsistência à SAd (WhatsApp)</span>`;
 const temHoje=()=>SCHEDULES.some(s=>s.days.some(d=>ehHoje(d.d)));
 const HOJE_BTN=()=>temHoje()?`<button type="button" class="item hoje-btn" id="btn-hoje">📍 Ir para hoje (${esc(dd(HOJE))})</button>`:"";
@@ -705,7 +798,7 @@ function renderMilitar(){
     const cls=[ehHoje(e.d)?"today":"",brDateToJs(e.d)<hojeJs?"passado":"",p?"on-leave":""].filter(Boolean).join(" ");
     return `<div class="mrow ${cls}">
       <div class="mdate"><b>${esc(dd(e.d))}</b><span>${esc(e.wd)}</span></div>
-      <div class="minfo"><span class="mesc">${esc(e.sc.label)}</span><span class="mfunc">${esc(e.func)}</span>${ehHoje(e.d)?HOJE_TAG:""}${alt?altFlag(e.sc.id,e.d,e.n):""}${ferFlag(e.n,e.d)}</div>
+      <div class="minfo"><span class="mesc">${esc(e.sc.label)}</span><span class="mfunc">${esc(e.func)}${funcaoDe(e.n,e.sc.id,e.d)?` · ${esc(funcaoDe(e.n,e.sc.id,e.d))}`:""}</span>${ehHoje(e.d)?HOJE_TAG:""}${subFlag(e.sc.id,e.d,e.n)||(alt?altFlag(e.sc.id,e.d,e.n):"")}${ferFlag(e.n,e.d)}</div>
       <div class="macts"><a class="gcal-btn" href="${esc(gcalHref(e,r.full))}" target="_blank" rel="noopener" title="Adicionar este dia ao Google Agenda">+ Agenda</a>${alertButton(r.full,e.d,e.sc.label)}</div>
     </div>`;
   }).join("");
@@ -805,10 +898,13 @@ function renderProf(sc,q){
       const coluna=it.meta&&it.meta.type==="role"?sc.cols[it.meta.cls==="a"?0:1]:"";
       const alerta=`<a class="alert-mini" href="${esc(alertHref(r.full,it.d,juntaRotulo(sc.label,coluna)))}" target="_blank" rel="noopener" title="Reportar inconsistência à SAd: ${esc(r.full)} em ${esc(it.d)}" aria-label="Reportar inconsistência na escala de ${esc(r.full)} em ${esc(it.d)}">${ALERT_ICON}</a>`;
       const alt=ALT_PESSOA.get(sc.id+"|"+it.d+"|"+k);
-      return `<span class="dtag${p?" fer":""}${ehHoje(it.d)?" today":""}${alt?" alt":""}"${(p||alt)?` title="${esc([p?`De férias de ${p.inicio} a ${p.fim} (Trello)`:"",alt?`${altDescricao(alt)} — alterado em ${dataCurta(alt.em)}`:""].filter(Boolean).join(" · "))}"`:""}><span class="dd">${dd(it.d)}</span>${badge}${alerta}</span>`;
+      const sb=SUBST.get(sc.id+"|"+it.d+"|"+k);
+      const dica=[p?`De férias de ${p.inicio} a ${p.fim} (Trello)`:"",sb?textoSubst(sb):alt?`${altDescricao(alt)} — alterado em ${dataCurta(alt.em)}`:""].filter(Boolean).join(" · ");
+      return `<span class="dtag${p?" fer":""}${ehHoje(it.d)?" today":""}${alt||sb?" alt":""}"${dica?` data-tip="${esc(dica)}" tabindex="0"`:""}><span class="dd">${dd(it.d)}</span>${sb?`<span class="mini-sub">${ICON_SUB}</span>`:""}${badge}${alerta}</span>`;
     }).join("");
+    const funcs=[...new Set(items.map(it=>funcaoDe(full,sc.id,it.d)).filter(Boolean))];
     return `<div class="prof"><div class="prof-head"><span class="rank ${r.cls}">${esc(r.label||"—")}</span>
-      ${nameLink(full,r.rest)}${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
+      <span class="nm">${nameLink(full,r.rest)}${funcs.length?`<span class="func">${esc(funcs.join(" · "))}</span>`:""}</span>${nFer?`<span class="fer-flag" title="Dias escalados dentro de período de férias">FÉRIAS: ${nFer}</span>`:""}${wa}<span class="badge-count">${items.length} dia${items.length>1?'s':''}</span></div>
       <div class="prof-days">${tags}</div></div>`;
   }).join("");
   return `<div class="grid">${cards||emptyBlock()}</div>`;
@@ -882,6 +978,8 @@ async function carregarMes(id){
   SCHEDULES=data.escalas;
   byId=Object.fromEntries(SCHEDULES.map(s=>[s.id,s]));
   indexAlteracoes(data.alteracoes);
+  indexFuncoes(data.funcoes);
+  indexSubstituicoes(data.alteracoes);
 }
 
 async function init(keepState){

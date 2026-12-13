@@ -443,5 +443,30 @@ a.name-link:hover{text-decoration:underline;text-decoration-color:var(--gold-500
 @media (max-width:640px){
   /* nomes com várias etiquetas (SPA, Sobreaviso, NOVO, M/T): quebram linha em vez de sobrepor */
   .roster li,.pair-row{flex-wrap:wrap;row-gap:5px}
-  .roster li .name,.pair-row .name{flex:1 1 150px}
+  .roster li .nm,.pair-row .nm{flex:1 1 150px}
 }
+
+/* ---------- CHIPS DE ESCALA (de volta, acima do calendário) ---------- */
+.chipbar-inner.chiprow{padding-bottom:0}
+
+/* ---------- FUNÇÃO DO MILITAR (guia FUNÇÕES) ---------- */
+.nm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nm .name{flex:none}
+.prof-head .nm{flex:0 1 auto}
+.func{font-size:.66rem;font-weight:700;color:var(--silver-700);text-transform:uppercase;letter-spacing:.03em;line-height:1.25}
+.prof-head .func{font-size:.68rem}
+
+/* ---------- SUBSTITUIÇÃO ---------- */
+.sub-flag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:#EFE4F6;color:#5A2E77;border:1px solid #D9C4E8;cursor:help}
+.sub-flag svg{width:13px;height:13px}
+.sub-flag:focus{outline:2px solid #7A4A9A;outline-offset:1px}
+.mini-sub{display:inline-flex;color:#5A2E77}
+.mini-sub svg{width:11px;height:11px}
+.dtag[data-tip]{cursor:help}
+.tip-flutuante{position:fixed;z-index:1000;max-width:260px;background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;line-height:1.35;
+  padding:7px 10px;border-radius:8px;box-shadow:var(--shadow-md);pointer-events:none}
+@media print{.sub-flag{border:none;background:none}}
+/* nome + função ganham no mínimo 150px; botões e turnos descem de linha quando o cartão é estreito */
+.roster li,.pair-row{flex-wrap:wrap;row-gap:5px;justify-content:flex-end}
+.roster li .nm,.pair-row .nm{flex:1 1 150px}
