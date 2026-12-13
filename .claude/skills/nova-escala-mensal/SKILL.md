@@ -81,7 +81,7 @@ Leia o relatório e leve ao usuário, em linguagem simples:
 Artefato de prévia do site: https://claude.ai/artifact/Nv42XPn7SWrGa8TRq6jzcs
 (se a conversa não o publicou, leia-o antes com `action: "read"`).
 
-1. Monte a pasta da prévia: copie `index.html`, `correcoes.html`,
+1. Monte a pasta da prévia: copie `index.html`,
    `auditoria.html` e `assets/` do repositório e a pasta `data_previa` como
    `data/`.
 2. Publique com o Artifact tool: `file_path` = o `index.html` da prévia e,

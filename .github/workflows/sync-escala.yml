@@ -50,13 +50,6 @@ jobs:
           DOC_IDS: ${{ vars.ESCALA_DOC_IDS || '1DfpvDzd5cr31Xlbeb-xU32j6uXgPFpc2ZV7dRN1sYqM 1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE' }}
         run: python3 scripts/sync_escala.py $DOC_IDS
 
-      - name: Atualizar correções diárias a partir do Google Sheets
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        env:
-          CORRECOES_SHEET_ID: "1WAyLdb0Z4cBUj4YuAYxwbMzPfICe-qHpBh0D2OBR-dg"
-        run: python3 scripts/sync_correcoes.py "$CORRECOES_SHEET_ID"
-
       - name: Refazer auditoria
         if: ${{ !cancelled() }}
         run: python3 scripts/auditoria.py
@@ -73,5 +66,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "Atualiza escalas, férias, auditoria e correções"
+          git commit -m "Atualiza escalas, férias e auditoria"
           git push

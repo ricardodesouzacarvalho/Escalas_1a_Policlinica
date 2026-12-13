@@ -113,15 +113,6 @@ nas férias nunca apaga ninguém da escala oficial.
 A aba **Férias** mostra os períodos que tocam o mês selecionado (com opção de
 ver todos), destacando primeiro quem está escalado durante as próprias férias.
 
-### Correções do dia (`data/correcoes.json`)
-
-Planilha Google Sheets própria (não é o mesmo documento da escala mensal),
-criada para lançar falta/substituição/permuta sem precisar reabrir a escala
-inteira. Colunas, nesta ordem: Data, Escala, Tipo (Falta/Substituição/Permuta),
-Profissional original, Profissional substituto/novo, Observação.
-`scripts/sync_correcoes.py` lê essa planilha e gera `data/correcoes.json`,
-exibido na página `correcoes.html`.
-
 ### Auditoria (`data/auditoria.json`)
 
 Regerada sempre que a escala ou as férias mudam (`scripts/auditoria.py`,
@@ -211,18 +202,15 @@ telefone já preenchido manualmente.
 
 ```
 index.html                       escalas (Painel, Geral, Assistencial, ..., Férias)
-correcoes.html                    página "Correções do dia"
 auditoria.html                    página "Auditoria"
-assets/site.css                   design system compartilhado pelas 3 páginas
+assets/site.css                   design system compartilhado pelas 2 páginas
 data/escalas/index.json           meses publicados + mês vigente
 data/escalas/AAAA-MM.json         escala de cada mês, gerada automaticamente
 data/escalas.json                 cópia do mês vigente (compatibilidade)
 data/ferias.json                  períodos de férias, gerado automaticamente
-data/correcoes.json               faltas/substituições/permutas do dia a dia
 data/auditoria.json               achados da auditoria automática
 data/contatos.json                nome/posto/whatsapp, editado manualmente
 scripts/sync_escala.py            Google Docs/Markdown → data/escalas/ (+ contatos + auditoria)
-scripts/sync_correcoes.py         Google Sheets → correcoes.json
 scripts/sync_ferias.py            Trello → ferias.json
 scripts/auditoria.py              verificações de todos os meses (inclui férias × escala)
 scripts/comum.py                  funções compartilhadas (nomes, postos, datas)
@@ -239,7 +227,6 @@ branch"** → branch `main`, pasta `/ (root)`.
 ```bash
 python3 scripts/sync_escala.py <DOC_ID> [<DOC_ID>...]  # Google Docs → data/escalas/ + auditoria
 python3 scripts/sync_escala.py --arquivo escala.md     # idem, a partir de um .md baixado do Docs
-python3 scripts/sync_correcoes.py <SPREADSHEET_ID>    # Google Sheets → data/correcoes.json
 python3 scripts/sync_ferias.py <BOARD_ID_OU_URL>      # Trello → data/ferias.json
 python3 -m http.server 8000                           # serve a pasta atual
 # abrir http://localhost:8000/
