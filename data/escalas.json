@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-13T03:45:27Z",
+  "atualizadoEm": "2026-12-13T03:53:50Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -1272,7 +1272,8 @@
               "t": "07H-17H"
             },
             {
-              "n": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS"
+              "n": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              "t": "17H-7H"
             }
           ],
           "b": [
@@ -1370,8 +1371,7 @@
           "wd": "terça-feira",
           "a": [
             {
-              "n": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              "t": "17H-07H"
+              "n": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO"
             }
           ],
           "b": [
@@ -2397,7 +2397,8 @@
           "wd": "quarta-feira",
           "t": [
             "SUBTEN MICHELLE QUIMA DA SILVA",
-            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
           ]
         },
         {
@@ -2417,7 +2418,8 @@
           "t": [
             "SUBTEN REGINA CARDOSO",
             "SUBTEN MICHELLE QUIMA DA SILVA",
-            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
           ]
         },
         {
@@ -2437,6 +2439,7 @@
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -2457,6 +2460,7 @@
           "t": [
             "SUBTEN REGINA CARDOSO",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -2472,6 +2476,7 @@
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -2493,6 +2498,7 @@
           "t": [
             "SUBTEN REGINA CARDOSO",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -3598,6 +3604,80 @@
       "tipo": "entrou",
       "nome": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
       "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "oficial",
+      "escalaLabel": "Oficial de Dia",
+      "data": "15/12/2026",
+      "tipo": "mudou",
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "antes": "Oficial de Dia",
+      "depois": "Oficial de Dia (17H-7H)"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "oficial",
+      "escalaLabel": "Oficial de Dia",
+      "data": "22/12/2026",
+      "tipo": "mudou",
+      "nome": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+      "antes": "Oficial de Dia (17H-07H)",
+      "depois": "Oficial de Dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "16/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "18/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "22/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "28/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-13T03:53:50Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "30/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
     }
   ]
 }
