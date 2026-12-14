@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T17:15:52Z",
+  "atualizadoEm": "2026-12-14T18:15:50Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -261,6 +261,10 @@
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
+              3
+            ],
+            [
+              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
               3
             ],
             [
@@ -540,10 +544,6 @@
               3
             ],
             [
-              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              3
-            ],
-            [
               "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
               1
             ],
@@ -667,10 +667,6 @@
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              3
-            ],
-            [
-              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
               3
             ],
             [
@@ -813,6 +809,10 @@
             ],
             [
               "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
               3
             ],
             [
@@ -3849,6 +3849,42 @@
       "tipo": "saiu",
       "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
       "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T18:15:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "08/12/2026",
+      "tipo": "entrou",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T18:15:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "16/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T18:15:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "21/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T18:15:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "entrou",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "depois": "Manhã e Tarde"
     }
   ]
 }
