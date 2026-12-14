@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T18:15:50Z",
+  "atualizadoEm": "2026-12-14T19:00:54Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -373,6 +373,10 @@
             ],
             [
               "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
               3
             ],
             [
@@ -3882,6 +3886,15 @@
       "escala": "assistencial",
       "escalaLabel": "Assistencial",
       "data": "24/12/2026",
+      "tipo": "entrou",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T19:00:54Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "10/12/2026",
       "tipo": "entrou",
       "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
       "depois": "Manhã e Tarde"
