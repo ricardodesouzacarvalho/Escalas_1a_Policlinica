@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T15:00:49Z",
+  "atualizadoEm": "2026-12-14T15:15:37Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2027,7 +2027,7 @@
           "wd": "segunda-feira",
           "a": [
             {
-              "n": "2° SGT CARLOS RONALDO VIANA DA COSTA"
+              "n": "SUBTEN WILSON RIBEIRO DE ARAÚJO"
             }
           ],
           "b": [
@@ -2387,7 +2387,6 @@
           "wd": "terça-feira",
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
-            "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
             "1° SGT VANESSA PAES LEME DE LUCA",
             "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
             "3° SGT FABIANE TAUBE MARQUES"
@@ -2455,7 +2454,6 @@
           "wd": "quarta-feira",
           "t": [
             "SUBTEN REGINA CARDOSO",
-            "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
             "1° SGT VANESSA PAES LEME DE LUCA",
             "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
             "3° SGT FABIANE TAUBE MARQUES"
@@ -3737,6 +3735,42 @@
       "data": "24/12/2026",
       "tipo": "saiu",
       "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:15:37Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "14/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN WILSON RIBEIRO DE ARAÚJO",
+      "depois": "Permanência"
+    },
+    {
+      "em": "2026-12-14T15:15:37Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "14/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Permanência"
+    },
+    {
+      "em": "2026-12-14T15:15:37Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "15/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:15:37Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "23/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
       "antes": "Equipe do dia"
     }
   ]
