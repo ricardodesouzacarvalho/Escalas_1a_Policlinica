@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T15:15:37Z",
+  "atualizadoEm": "2026-12-14T16:45:44Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -684,6 +684,10 @@
             [
               "MAJ FERNANDO CORREIA CRUZ",
               2
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
             ],
             [
               "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
@@ -3772,6 +3776,15 @@
       "tipo": "saiu",
       "nome": "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T16:45:44Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "21/12/2026",
+      "tipo": "entrou",
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "depois": "Manhã e Tarde"
     }
   ]
 }
