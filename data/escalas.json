@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-13T03:53:50Z",
+  "atualizadoEm": "2026-12-14T15:00:49Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2378,7 +2378,8 @@
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
             "SUBTEN MICHELLE QUIMA DA SILVA",
-            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
           ]
         },
         {
@@ -2397,8 +2398,7 @@
           "wd": "quarta-feira",
           "t": [
             "SUBTEN MICHELLE QUIMA DA SILVA",
-            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
-            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
           ]
         },
         {
@@ -2423,6 +2423,13 @@
           ]
         },
         {
+          "d": "19/12/2026",
+          "wd": "sábado",
+          "t": [
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
           "d": "21/12/2026",
           "wd": "segunda-feira",
           "t": [
@@ -2430,7 +2437,8 @@
             "SUBTEN ANGÉLICA DE MORAES VILAS-BÔAS",
             "1° SGT VANESSA PAES LEME DE LUCA",
             "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
-            "3° SGT FABIANE TAUBE MARQUES"
+            "3° SGT FABIANE TAUBE MARQUES",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
           ]
         },
         {
@@ -2439,7 +2447,6 @@
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
-            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -2460,7 +2467,6 @@
           "t": [
             "SUBTEN REGINA CARDOSO",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
-            "2° SGT CARLOS RONALDO VIANA DA COSTA",
             "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
           ]
         },
@@ -3678,6 +3684,60 @@
       "tipo": "entrou",
       "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
       "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "14/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "16/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "19/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "21/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "22/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T15:00:49Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Equipe do dia"
     }
   ]
 }
