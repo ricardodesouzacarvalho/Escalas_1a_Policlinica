@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T16:45:44Z",
+  "atualizadoEm": "2026-12-14T17:00:50Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -326,11 +326,7 @@
               1
             ],
             [
-              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              3
-            ],
-            [
-              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              "MAJ PATRÍCIA VIDAL LOPES HANLE",
               3
             ],
             [
@@ -1961,7 +1957,7 @@
           "wd": "quarta-feira",
           "a": [
             {
-              "n": "2° SGT CARLOS RONALDO VIANA DA COSTA"
+              "n": "SUBTEN WILSON RIBEIRO DE ARAÚJO"
             }
           ],
           "b": [
@@ -2609,7 +2605,7 @@
           "t": [
             "TEN CEL ANA MARIA PIA GRILLO SBROCCA",
             "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
-            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "SUBTEN SEVERINA PEREIRA ALVES",
             "1° SGT KÁTIA TORRES BIONDI",
             "2° SGT PATRÍCIA GONDIM FRANCO"
@@ -3785,6 +3781,69 @@
       "tipo": "entrou",
       "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
       "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "09/12/2026",
+      "tipo": "entrou",
+      "nome": "MAJ PATRÍCIA VIDAL LOPES HANLE",
+      "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "09/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "09/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "09/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN WILSON RIBEIRO DE ARAÚJO",
+      "depois": "Permanência"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "09/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT CARLOS RONALDO VIANA DA COSTA",
+      "antes": "Permanência"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "09/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-14T17:00:50Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "09/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+      "antes": "Equipe do dia"
     }
   ]
 }
