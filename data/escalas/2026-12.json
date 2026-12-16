@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-16T17:15:50Z",
+  "atualizadoEm": "2026-12-16T18:01:14Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -553,10 +553,6 @@
             ],
             [
               "MAJ CARLOS JÚNIOR RAMOS DAFLON",
-              3
-            ],
-            [
-              "MAJ LUCIANA ALEXANDRINA JUCÁ",
               3
             ],
             [
@@ -3940,6 +3936,15 @@
       "tipo": "saiu",
       "nome": "2° SGT MARY JOICE LOPES DA SILVA",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-16T18:01:14Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "16/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+      "antes": "Manhã e Tarde"
     }
   ]
 }
