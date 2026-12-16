@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-16T17:00:52Z",
+  "atualizadoEm": "2026-12-16T17:15:50Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2690,8 +2690,7 @@
             "TEN CEL FRANK RONALD MOREIRA COSTA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -2713,8 +2712,7 @@
             "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -3924,6 +3922,24 @@
       "tipo": "saiu",
       "nome": "SUBTEN SANDRO LUIZ DE SOUZA",
       "antes": "Permanência"
+    },
+    {
+      "em": "2026-12-16T17:15:50Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "18/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-16T17:15:50Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "22/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
     }
   ]
 }
