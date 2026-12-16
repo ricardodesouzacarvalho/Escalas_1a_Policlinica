@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-16T16:15:48Z",
+  "atualizadoEm": "2026-12-16T17:00:52Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2069,7 +2069,7 @@
           "wd": "quinta-feira",
           "a": [
             {
-              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+              "n": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO"
             }
           ],
           "b": [
@@ -3906,6 +3906,24 @@
       "tipo": "saiu",
       "nome": "2° SGT MARY JOICE LOPES DA SILVA",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-16T17:00:52Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "17/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "depois": "Permanência"
+    },
+    {
+      "em": "2026-12-16T17:00:52Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "17/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN SANDRO LUIZ DE SOUZA",
+      "antes": "Permanência"
     }
   ]
 }
