@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-14T19:00:54Z",
+  "atualizadoEm": "2026-12-16T16:15:48Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2668,8 +2668,7 @@
             "SUBTEN LUCIMAR DA ROCHA COTTA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -3898,6 +3897,15 @@
       "tipo": "entrou",
       "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
       "depois": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-16T16:15:48Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "16/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
     }
   ]
 }
