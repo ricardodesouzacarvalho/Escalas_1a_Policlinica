@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-17T11:30:39Z",
+  "atualizadoEm": "2026-12-17T11:45:35Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2729,8 +2729,7 @@
             "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -2747,8 +2746,7 @@
             "SUBTEN LUCIMAR DA ROCHA COTTA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -2759,8 +2757,7 @@
             "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
             "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
             "SUBTEN SEVERINA PEREIRA ALVES",
-            "1° SGT KÁTIA TORRES BIONDI",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT KÁTIA TORRES BIONDI"
           ]
         },
         {
@@ -2772,8 +2769,7 @@
             "SUBTEN LUCIMAR DA ROCHA COTTA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
-            "2° SGT MARY JOICE LOPES DA SILVA"
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
           ]
         },
         {
@@ -3970,6 +3966,42 @@
       "data": "17/12/2026",
       "tipo": "saiu",
       "nome": "SUBTEN SEVERINA PEREIRA ALVES",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-17T11:45:35Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-17T11:45:35Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "28/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-17T11:45:35Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-17T11:45:35Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "30/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT MARY JOICE LOPES DA SILVA",
       "antes": "Equipe do dia"
     }
   ]
