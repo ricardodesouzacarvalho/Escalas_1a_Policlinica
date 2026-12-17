@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-17T11:45:35Z",
+  "atualizadoEm": "2026-12-17T18:00:55Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -607,10 +607,6 @@
             ],
             [
               "CAP CARLA SILVA GAMA",
-              3
-            ],
-            [
-              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
               3
             ],
             [
@@ -4003,6 +3999,15 @@
       "tipo": "saiu",
       "nome": "2° SGT MARY JOICE LOPES DA SILVA",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-17T18:00:55Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "17/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+      "antes": "Manhã e Tarde"
     }
   ]
 }
