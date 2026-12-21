@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-21T13:45:41Z",
+  "atualizadoEm": "2026-12-21T16:30:48Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2257,7 +2257,7 @@
           "wd": "quinta-feira",
           "a": [
             {
-              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
             }
           ],
           "b": [
@@ -4016,6 +4016,24 @@
       "tipo": "saiu",
       "nome": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
       "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-21T16:30:48Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "31/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS",
+      "depois": "Permanência"
+    },
+    {
+      "em": "2026-12-21T16:30:48Z",
+      "escala": "permanencia",
+      "escalaLabel": "Permanência",
+      "data": "31/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN CARLOS DOS SANTOS GARCIA",
+      "antes": "Permanência"
     }
   ]
 }
