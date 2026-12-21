@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-17T18:00:55Z",
+  "atualizadoEm": "2026-12-21T13:45:41Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2700,7 +2700,6 @@
           "wd": "terça-feira",
           "t": [
             "TEN CEL FRANK RONALD MOREIRA COSTA",
-            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
             "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
             "1° SGT SÍLVIA GOMES DE LIMA",
             "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
@@ -4008,6 +4007,15 @@
       "tipo": "saiu",
       "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
       "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-21T13:45:41Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "22/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+      "antes": "Equipe do dia"
     }
   ]
 }
