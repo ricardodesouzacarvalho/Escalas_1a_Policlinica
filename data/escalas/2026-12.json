@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-21T16:30:48Z",
+  "atualizadoEm": "2026-12-22T16:45:44Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -2438,7 +2438,8 @@
           "t": [
             "TEN CEL ELISÂNGELA MAIA FERREIRA",
             "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
-            "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
+            "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO"
           ]
         },
         {
@@ -2447,7 +2448,6 @@
           "t": [
             "SUBTEN REGINA CARDOSO",
             "1° SGT VANESSA PAES LEME DE LUCA",
-            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
             "3° SGT FABIANE TAUBE MARQUES"
           ]
         },
@@ -4034,6 +4034,24 @@
       "tipo": "saiu",
       "nome": "SUBTEN CARLOS DOS SANTOS GARCIA",
       "antes": "Permanência"
+    },
+    {
+      "em": "2026-12-22T16:45:44Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "22/12/2026",
+      "tipo": "entrou",
+      "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-22T16:45:44Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "23/12/2026",
+      "tipo": "saiu",
+      "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "antes": "Equipe do dia"
     }
   ]
 }
