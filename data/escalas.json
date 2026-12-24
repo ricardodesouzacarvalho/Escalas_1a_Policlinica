@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-22T16:45:44Z",
+  "atualizadoEm": "2026-12-24T12:30:52Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -794,48 +794,8 @@
         {
           "d": "24/12/2026",
           "wd": "quinta-feira",
-          "r": [
-            [
-              "TEN CEL RENATA MALVEZZI MALDONADO",
-              3
-            ],
-            [
-              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              3
-            ],
-            [
-              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
-              3
-            ],
-            [
-              "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
-              3
-            ],
-            [
-              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
-              1
-            ],
-            [
-              "CAP FERNANDA PEREIRA BARBOZA",
-              3
-            ],
-            [
-              "CAP CARLA SILVA GAMA",
-              3
-            ],
-            [
-              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              3
-            ],
-            [
-              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
-              3
-            ],
-            [
-              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
-              3
-            ]
-          ]
+          "r": [],
+          "feriado": "PONTO FACULTATIVO"
         },
         {
           "d": "25/12/2026",
@@ -1746,16 +1706,8 @@
         {
           "d": "24/12/2026",
           "wd": "quinta-feira",
-          "r": [
-            [
-              "CAP CARLA SILVA GAMA",
-              1
-            ],
-            [
-              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
-              2
-            ]
-          ]
+          "r": [],
+          "feriado": "PONTO FACULTATIVO"
         },
         {
           "d": "25/12/2026",
@@ -2454,11 +2406,8 @@
         {
           "d": "24/12/2026",
           "wd": "quinta-feira",
-          "t": [
-            "SUBTEN REGINA CARDOSO",
-            "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
-            "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA"
-          ]
+          "t": [],
+          "feriado": "PONTO FACULTATIVO"
         },
         {
           "d": "25/12/2026",
@@ -2720,12 +2669,8 @@
         {
           "d": "24/12/2026",
           "wd": "quinta-feira",
-          "t": [
-            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
-            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
-            "1° SGT SÍLVIA GOMES DE LIMA",
-            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
-          ]
+          "t": [],
+          "feriado": "PONTO FACULTATIVO"
         },
         {
           "d": "25/12/2026",
@@ -4051,6 +3996,213 @@
       "data": "23/12/2026",
       "tipo": "saiu",
       "nome": "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "PONTO FACULTATIVO"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP CARLA SILVA GAMA",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP FERNANDA PEREIRA BARBOZA",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL LUCIANA MOTA AUGUSTO RANAURO",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+      "antes": "Manhã"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL RENATA MALVEZZI MALDONADO",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+      "antes": "Manhã e Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "24/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "PONTO FACULTATIVO"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP CARLA SILVA GAMA",
+      "antes": "Manhã"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "spa",
+      "escalaLabel": "SPA",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+      "antes": "Tarde"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "PONTO FACULTATIVO"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT CLÁUDIA VALENTINA DA CUNHA E SILVA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "administrativo",
+      "escalaLabel": "Administrativo",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN REGINA CARDOSO",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "feriado",
+      "antes": null,
+      "depois": "PONTO FACULTATIVO"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-24T12:30:52Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "24/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT SÍLVIA GOMES DE LIMA",
       "antes": "Equipe do dia"
     }
   ]
