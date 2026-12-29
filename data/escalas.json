@@ -1,7 +1,7 @@
 {
   "id": "2026-12",
   "competencia": "Dezembro/2026",
-  "atualizadoEm": "2026-12-24T12:30:52Z",
+  "atualizadoEm": "2026-12-29T12:15:53Z",
   "fonte": {
     "tipo": "google-docs",
     "docId": "1smt8b8APCv-rlrokcr-HQ-Sw2IeZDGwnfeUDxuCLDHE"
@@ -833,7 +833,7 @@
             ],
             [
               "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
-              3
+              1
             ],
             [
               "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
@@ -855,7 +855,7 @@
             ],
             [
               "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
-              3
+              1
             ],
             [
               "TEN CEL ALINE RODRIGUES CÂNDIDO MENDES ROSA",
@@ -2693,11 +2693,10 @@
           "d": "29/12/2026",
           "wd": "terça-feira",
           "t": [
-            "TEN CEL FRANK RONALD MOREIRA COSTA",
             "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
             "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
-            "SUBTEN SEVERINA PEREIRA ALVES",
-            "1° SGT KÁTIA TORRES BIONDI"
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "1° SGT SÍLVIA GOMES DE LIMA"
           ]
         },
         {
@@ -4203,6 +4202,71 @@
       "data": "24/12/2026",
       "tipo": "saiu",
       "nome": "1° SGT SÍLVIA GOMES DE LIMA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "28/12/2026",
+      "tipo": "mudou",
+      "nome": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+      "antes": "Manhã e Tarde",
+      "depois": "Manhã"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "assistencial",
+      "escalaLabel": "Assistencial",
+      "data": "29/12/2026",
+      "tipo": "mudou",
+      "nome": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+      "antes": "Manhã e Tarde",
+      "depois": "Manhã"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "entrou",
+      "nome": "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "entrou",
+      "nome": "1° SGT SÍLVIA GOMES DE LIMA",
+      "depois": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "saiu",
+      "nome": "TEN CEL FRANK RONALD MOREIRA COSTA",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "saiu",
+      "nome": "1° SGT KÁTIA TORRES BIONDI",
+      "antes": "Equipe do dia"
+    },
+    {
+      "em": "2026-12-29T12:15:53Z",
+      "escala": "enfermagem",
+      "escalaLabel": "Enfermagem",
+      "data": "29/12/2026",
+      "tipo": "saiu",
+      "nome": "SUBTEN SEVERINA PEREIRA ALVES",
       "antes": "Equipe do dia"
     }
   ]
