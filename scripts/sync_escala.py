@@ -156,6 +156,17 @@ def section_from_title(cell):
     return None
 
 
+MESES_TITULO = ["JANEIRO", "FEVEREIRO", "MARCO", "ABRIL", "MAIO", "JUNHO", "JULHO",
+                 "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"]
+MES_TITULO_RE = re.compile(r'\b(' + '|'.join(MESES_TITULO) + r')\s*/\s*(\d{4})\b')
+
+
+def mes_do_titulo(cell):
+    """(mês, ano) do título da tabela, ex. "ESCALA DO SPA - JANEIRO/2027." -> (1, 2027)."""
+    m = MES_TITULO_RE.search(norm_key(clean_text(cell)))
+    return (MESES_TITULO.index(m.group(1)) + 1, int(m.group(2))) if m else None
+
+
 def is_feriado(cell):
     """Dia sem expediente: "FERIADO ..." ou "PONTO FACULTATIVO"."""
     u = norm_key(cell)
@@ -183,6 +194,7 @@ def parse_doc(text):
     by_name = {}
     problemas, avisos = [], []
     cur_cfg = cur_days = cur_day = None
+    titulo_mes = None   # (mês, ano) do título da tabela atual
     expect_cols = None
     colmap = {}
     seen_title_row = seen_header_row = False
@@ -238,6 +250,7 @@ def parse_doc(text):
         if title_sec:
             flush_day()
             start_section(title_sec)
+            titulo_mes = mes_do_titulo(first_raw)
             seen_title_row = True
             continue
 
@@ -276,9 +289,21 @@ def parse_doc(text):
             except ValueError:
                 problemas.append(f'{cur_cfg["label"]}, linha {lineno}: data inválida "{m.group(1)}/{m.group(2)}/{m.group(3)}".')
                 continue
+            wd_doc = weekday_key(m.group(4))
+            # Ano digitado errado (ex.: "04/01/2026" numa tabela "JANEIRO/2027",
+            # copiada do ano anterior): corrige para o ano do título quando o
+            # mês confere e o dia da semana escrito bate com o ano do título.
+            if titulo_mes and mm == titulo_mes[0] and yy != titulo_mes[1]:
+                try:
+                    d2 = date(titulo_mes[1], mm, dd)
+                except ValueError:
+                    d2 = None
+                if d2 and (not wd_doc or wd_doc == weekday_key(WEEKDAYS_PT[d2.weekday()])):
+                    avisos.append(f'{cur_cfg["label"]}, linha {lineno}: ano digitado errado em "{d.strftime("%d/%m/%Y")}" '
+                                  f'— lido como {d2.strftime("%d/%m/%Y")} (título da tabela e dia da semana). Corrija no documento.')
+                    d = d2
             dstr = d.strftime("%d/%m/%Y")
             wd = WEEKDAYS_PT[d.weekday()]
-            wd_doc = weekday_key(m.group(4))
             if wd_doc and wd_doc != weekday_key(wd):
                 avisos.append(f'{cur_cfg["label"]}, linha {lineno}: {dstr} está escrito como "{m.group(4).strip()}", mas é {wd}.')
             if not re.match(r'^\d{1,2}/\d{1,2}/\d{4}\s*(?:-{1,2}|–|—)', first) and m.group(4).strip():
@@ -417,6 +442,24 @@ def parse_funcoes(text):
     return {"porDiaSemana": por_dia, "fixas": fixas}
 
 
+def herdar_funcoes(mes, data_dir):
+    """Documento sem a guia FUNÇÕES: usa a do mês publicado mais recente
+    anterior a este (as funções mudam pouco de um mês para o outro)."""
+    f = mes.get("funcoes") or {}
+    if f.get("porDiaSemana") or f.get("fixas"):
+        return
+    pasta = os.path.join(data_dir, "escalas")
+    anteriores = sorted(n for n in os.listdir(pasta)
+                        if re.match(r'^\d{4}-\d{2}\.json$', n) and n[:7] < mes["id"])
+    for nome in reversed(anteriores):
+        ant = ler_json(os.path.join(pasta, nome)) or {}
+        fa = ant.get("funcoes") or {}
+        if fa.get("porDiaSemana") or fa.get("fixas"):
+            mes["funcoes"] = {"porDiaSemana": fa.get("porDiaSemana", {}), "fixas": fa.get("fixas", {}),
+                              "herdadoDe": ant.get("id")}
+            return
+
+
 def build_mes_json(sections, fonte, avisos, funcoes=None):
     month_counts = Counter()
     out_sections = []
@@ -528,6 +571,7 @@ def main():
     data_dir = args.data_dir
     for ref, sections, mes in resultados:
         destino = os.path.join(data_dir, "escalas", f"{mes['id']}.json")
+        herdar_funcoes(mes, data_dir)
         mes["alteracoes"] = alteracoes.acumular(ler_json(destino), mes)
         mudou = gravar_se_mudou(destino, mes, "atualizadoEm")
         merge_contatos(sections, os.path.join(data_dir, "contatos.json"))
