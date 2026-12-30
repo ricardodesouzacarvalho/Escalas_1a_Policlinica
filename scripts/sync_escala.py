@@ -460,6 +460,18 @@ def herdar_funcoes(mes, data_dir):
             return
 
 
+def aplicar_funcoes_manuais(mes, data_dir):
+    """data/funcoes_manuais.json: funções definidas pela direção, que valem em
+    todos os meses e prevalecem sobre a guia do documento."""
+    manuais = ler_json(os.path.join(data_dir, "funcoes_manuais.json")) or {}
+    if not (manuais.get("fixas") or manuais.get("porDiaSemana")):
+        return
+    f = mes.setdefault("funcoes", {"porDiaSemana": {}, "fixas": {}})
+    f["fixas"] = {**f.get("fixas", {}), **manuais.get("fixas", {})}
+    for nome, dias in (manuais.get("porDiaSemana") or {}).items():
+        f.setdefault("porDiaSemana", {}).setdefault(nome, {}).update(dias)
+
+
 def build_mes_json(sections, fonte, avisos, funcoes=None):
     month_counts = Counter()
     out_sections = []
@@ -572,6 +584,7 @@ def main():
     for ref, sections, mes in resultados:
         destino = os.path.join(data_dir, "escalas", f"{mes['id']}.json")
         herdar_funcoes(mes, data_dir)
+        aplicar_funcoes_manuais(mes, data_dir)
         mes["alteracoes"] = alteracoes.acumular(ler_json(destino), mes)
         mudou = gravar_se_mudou(destino, mes, "atualizadoEm")
         merge_contatos(sections, os.path.join(data_dir, "contatos.json"))
