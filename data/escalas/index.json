@@ -2,6 +2,12 @@
   "vigente": "2026-12",
   "meses": [
     {
+      "id": "2027-01",
+      "competencia": "Janeiro/2027",
+      "arquivo": "escalas/2027-01.json",
+      "atualizadoEm": "2026-12-31T16:41:02Z"
+    },
+    {
       "id": "2026-12",
       "competencia": "Dezembro/2026",
       "arquivo": "escalas/2026-12.json",

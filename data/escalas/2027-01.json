@@ -1,0 +1,2552 @@
+{
+  "id": "2027-01",
+  "competencia": "Janeiro/2027",
+  "atualizadoEm": "2026-12-31T16:41:02Z",
+  "fonte": {
+    "tipo": "google-docs",
+    "docId": "16gR_aPLNHxChOdBWTQmV8eUFzJdBqA4fyBWBXjuAl8A"
+  },
+  "docId": "16gR_aPLNHxChOdBWTQmV8eUFzJdBqA4fyBWBXjuAl8A",
+  "linkEdicao": "https://docs.google.com/document/d/16gR_aPLNHxChOdBWTQmV8eUFzJdBqA4fyBWBXjuAl8A/edit",
+  "avisosDocumento": [],
+  "escalas": [
+    {
+      "id": "assistencial",
+      "label": "Assistencial",
+      "layout": "shift",
+      "cols_total": 4,
+      "unit": "turnos",
+      "days": [
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL CRISTIANA DE CARVALHO GRILLO",
+              3
+            ],
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              2
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              3
+            ],
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+              3
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              2
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN KALIL LUCAS FERREIRA MARIANO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              3
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              3
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              3
+            ],
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              3
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              2
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL CRISTIANA DE CARVALHO GRILLO",
+              3
+            ],
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              2
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              3
+            ],
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "TEN CEL ALESSANDRA FRANCO RIBEIRO",
+              3
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              2
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN KALIL LUCAS FERREIRA MARIANO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL MÔNICA DOS SANTOS MASCARENHAS",
+              3
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "TEN CEL BÁRBARA SILVA DO VALE",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              3
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              3
+            ],
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              3
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              3
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              2
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL CRISTIANA DE CARVALHO GRILLO",
+              3
+            ],
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ PATRÍCIA VIDAL LOPES HANLE",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              3
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ PATRÍCIA VIDAL LOPES HANLE",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "r": [],
+          "feriado": "FERIADO MUNICIPAL - DIA DE SÃO SEBASTIÃO"
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              3
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              3
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              2
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL CRISTIANA DE CARVALHO GRILLO",
+              3
+            ],
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ PATRÍCIA VIDAL LOPES HANLE",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ PATRÍCIA VIDAL LOPES HANLE",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ],
+            [
+              "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "TEN CEL LEANDRO PATARO CALVÃO",
+              3
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              3
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              2
+            ],
+            [
+              "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              3
+            ],
+            [
+              "1° TEN KALIL LUCAS FERREIRA MARIANO",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              3
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              3
+            ],
+            [
+              "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              3
+            ],
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              3
+            ],
+            [
+              "CAP CARLA SILVA GAMA",
+              3
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              3
+            ],
+            [
+              "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES",
+              3
+            ]
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              3
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              3
+            ],
+            [
+              "MAJ CARLOS JÚNIOR RAMOS DAFLON",
+              3
+            ],
+            [
+              "1° SGT ANA CLÁUDIA PONTES MONTEIRO SOARES",
+              2
+            ],
+            [
+              "1° SGT LUIZA CARLA DA SILVA BERNARDES BASTOS",
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oficial",
+      "label": "Oficial de Dia",
+      "layout": "pair",
+      "cols_total": 3,
+      "unit": "designações",
+      "cols": [
+        "Oficial de Dia",
+        "Sobreaviso"
+      ],
+      "days": [
+        {
+          "d": "01/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "TEN CEL FRANK RONALD MOREIRA COSTA"
+            }
+          ],
+          "b": [
+            {
+              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
+            }
+          ]
+        },
+        {
+          "d": "02/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "TEN CEL BÁRBARA SILVA DO VALE"
+            }
+          ],
+          "b": [
+            {
+              "n": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO"
+            }
+          ]
+        },
+        {
+          "d": "03/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "TEN CEL CRISTIANA DE CARVALHO GRILLO"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA"
+            }
+          ]
+        },
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "TEN CEL ELAINE ELIAS LADISLAU CHEREM",
+              "t": "07h-17h"
+            },
+            {
+              "n": "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+              "t": "17h-07h"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL ELISÂNGELA MAIA FERREIRA"
+            }
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA"
+            }
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "TEN CEL BÁRBARA SILVA DO VALE"
+            }
+          ],
+          "b": [
+            {
+              "n": "MAJ LUCIANA ALEXANDRINA JUCÁ"
+            }
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "TEN CEL RENATA MALVEZZI MALDONADO"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP CARLA SILVA GAMA"
+            }
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA"
+            }
+          ],
+          "b": [
+            {
+              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
+            }
+          ]
+        },
+        {
+          "d": "09/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS"
+            }
+          ]
+        },
+        {
+          "d": "10/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "TEN CEL CRISTIANA DE CARVALHO GRILLO"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL RENATA MALVEZZI MALDONADO"
+            }
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "TEN CEL ELISÂNGELA MAIA FERREIRA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL ELAINE ELIAS LADISLAU CHEREM"
+            }
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS"
+            }
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              "t": "07h-17h"
+            },
+            {
+              "n": "TEN CEL BÁRBARA SILVA DO VALE",
+              "t": "17h-07h"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP FERNANDA PEREIRA BARBOZA"
+            }
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL MÔNICA DOS SANTOS MASCARENHAS"
+            }
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL FRANK RONALD MOREIRA COSTA"
+            }
+          ]
+        },
+        {
+          "d": "16/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "TEN CEL CRISTIANA DE CARVALHO GRILLO"
+            }
+          ],
+          "b": [
+            {
+              "n": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES"
+            }
+          ]
+        },
+        {
+          "d": "17/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "CAP CARLA SILVA GAMA"
+            }
+          ],
+          "b": [
+            {
+              "n": "MAJ JANE CLARICE DE FARIA RAMOS"
+            }
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "TEN CEL CRISTIANA DE CARVALHO GRILLO"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR"
+            }
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "MAJ LUCIANA ALEXANDRINA JUCÁ",
+              "t": "07h-17h"
+            },
+            {
+              "n": "CAP FERNANDA PEREIRA BARBOZA",
+              "t": "17h-07h"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA"
+            }
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL BÁRBARA SILVA DO VALE"
+            }
+          ]
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL RENATA MALVEZZI MALDONADO"
+            }
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "TEN CEL FRANK RONALD MOREIRA COSTA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA"
+            }
+          ]
+        },
+        {
+          "d": "23/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL RENATA MALVEZZI MALDONADO"
+            }
+          ]
+        },
+        {
+          "d": "24/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "CAP FERNANDA PEREIRA BARBOZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "1° TEN ISABELLA CAROLINE RODRIGUES MACHADO"
+            }
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL CRISTIANA DE CARVALHO GRILLO"
+            }
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "CAP CARLA SILVA GAMA"
+            }
+          ],
+          "b": [
+            {
+              "n": "1° TEN LUCCAS AUGUSTO FERREIRA RODRIGUES"
+            }
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "TEN CEL RENATA MALVEZZI MALDONADO"
+            }
+          ],
+          "b": [
+            {
+              "n": "MAJ LUCIANA ALEXANDRINA JUCÁ"
+            }
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "CAP FERNANDA PEREIRA BARBOZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP CARLA SILVA GAMA"
+            }
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA"
+            }
+          ],
+          "b": [
+            {
+              "n": "TEN CEL FRANK RONALD MOREIRA COSTA"
+            }
+          ]
+        },
+        {
+          "d": "30/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "TEN CEL ELISÂNGELA MAIA FERREIRA"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP FERNANDA PEREIRA BARBOZA"
+            }
+          ]
+        },
+        {
+          "d": "31/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR"
+            }
+          ],
+          "b": [
+            {
+              "n": "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "label": "SPA",
+      "short": "Serviço de Pronto Atendimento (SPA)",
+      "layout": "shift",
+      "cols_total": 4,
+      "unit": "turnos",
+      "days": [
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "CAP CARLA SILVA GAMA",
+              1
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "MAJ FERNANDO CORREIA CRUZ",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "CAP CARLA SILVA GAMA",
+              1
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "MAJ JANE CLARICE DE FARIA RAMOS",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "r": [],
+          "feriado": "FERIADO MUNICIPAL - DIA DE SÃO SEBASTIÃO"
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "CAP CARLA SILVA GAMA",
+              1
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "r": [
+            [
+              "CAP FERNANDA PEREIRA BARBOZA",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "r": [
+            [
+              "MAJ RENATA MADDALENA MONTEIRO CONTREIRAS",
+              1
+            ],
+            [
+              "TEN CEL RENATA MALVEZZI MALDONADO",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "r": [
+            [
+              "CAP CARLA SILVA GAMA",
+              1
+            ],
+            [
+              "CAP TÚLIO MEDINA GUERRA PEREIRA CALDAS",
+              2
+            ]
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "r": [
+            [
+              "TEN CEL ALEXANDRE MAGNO XAVIER SANTANA",
+              1
+            ],
+            [
+              "MAJ THEO HENRIQUE PINHO MARQUES LEITE",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permanencia",
+      "label": "Permanência",
+      "layout": "pair",
+      "cols_total": 3,
+      "unit": "designações",
+      "cols": [
+        "Permanência",
+        "Sobreaviso"
+      ],
+      "days": [
+        {
+          "d": "01/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "02/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "03/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "09/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "10/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "16/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "17/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "23/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "24/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "a": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "a": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN FRANCISCO ACLEUSSO MEDEIROS DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "a": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ]
+        },
+        {
+          "d": "30/01/2027",
+          "wd": "sábado",
+          "a": [
+            {
+              "n": "2° SGT MARCOS ANTÔNIO MELO DAS CHAGAS"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN CARLOS DOS SANTOS GARCIA"
+            }
+          ]
+        },
+        {
+          "d": "31/01/2027",
+          "wd": "domingo",
+          "a": [
+            {
+              "n": "SUBTEN SANDRO LUIZ DE SOUZA"
+            }
+          ],
+          "b": [
+            {
+              "n": "SUBTEN GILE PIRES MENDONÇA MORAIS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "administrativo",
+      "label": "Administrativo",
+      "layout": "team",
+      "cols_total": 3,
+      "unit": "presenças",
+      "days": [
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "t": [],
+          "feriado": "FERIADO MUNICIPAL - DIA DE SÃO SEBASTIÃO"
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL ELISÂNGELA MAIA FERREIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA"
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "2° TEN ANALICE ROCHA BANDEIRA",
+            "1° SGT VANESSA PAES LEME DE LUCA",
+            "2° SGT LUIZ OLIVEIRA DO NASCIMENTO",
+            "2° SGT LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR",
+            "3° SGT FABIANE TAUBE MARQUES"
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "SUBTEN MICHELLE QUIMA DA SILVA",
+            "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA",
+            "2° SGT CARLOS RONALDO VIANA DA COSTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enfermagem",
+      "label": "Enfermagem",
+      "layout": "team",
+      "cols_total": 3,
+      "unit": "presenças",
+      "days": [
+        {
+          "d": "04/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "05/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "06/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "07/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "08/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "11/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "12/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "13/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "14/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "15/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN CÉLIA MARTINS DA SILVA TEIXEIRA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "18/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "19/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "20/01/2027",
+          "wd": "quarta-feira",
+          "t": [],
+          "feriado": "FERIADO MUNICIPAL - DIA DE SÃO SEBASTIÃO"
+        },
+        {
+          "d": "21/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "22/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "25/01/2027",
+          "wd": "segunda-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "26/01/2027",
+          "wd": "terça-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "27/01/2027",
+          "wd": "quarta-feira",
+          "t": [
+            "CAP RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        },
+        {
+          "d": "28/01/2027",
+          "wd": "quinta-feira",
+          "t": [
+            "CAP ALESSANDRA PEQUENO DE CAMPOS SALDANHA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN SEVERINA PEREIRA ALVES",
+            "1° SGT KÁTIA TORRES BIONDI"
+          ]
+        },
+        {
+          "d": "29/01/2027",
+          "wd": "sexta-feira",
+          "t": [
+            "TEN CEL FRANK RONALD MOREIRA COSTA",
+            "SUBTEN ROSILANE PROENÇA SACHINHO DA COSTA",
+            "SUBTEN LUCIMAR DA ROCHA COTTA",
+            "1° SGT SÍLVIA GOMES DE LIMA",
+            "1° SGT MONALISA DE ARAÚJO RODRIGUES CAETANO"
+          ]
+        }
+      ]
+    }
+  ],
+  "funcoes": {
+    "porDiaSemana": {
+      "CRISTIANA DE CARVALHO GRILLO": {
+        "segunda": "PEDIATRIA"
+      },
+      "ALEXANDRE MAGNO XAVIER SANTANA": {
+        "segunda": "CLÍNICA MÉDICA",
+        "terca": "CLÍNICA MÉDICA",
+        "sexta": "CLÍNICA MÉDICA"
+      },
+      "ELAINE ELIAS LADISLAU CHEREM": {
+        "segunda": "ASSISTENTE SOCIAL",
+        "quinta": "ASSISTENTE SOCIAL"
+      },
+      "LUCIANA MOTA AUGUSTO RANAURO": {
+        "segunda": "FISIOTERAPIA",
+        "quarta": "FISIOTERAPIA"
+      },
+      "FERNANDO CORREIA CRUZ": {
+        "segunda": "ONCOLOGIA CLÍNICA",
+        "terca": "ONCOLOGIA CLÍNICA",
+        "sexta": "ONCOLOGIA CLÍNICA"
+      },
+      "PATRÍCIA VIDAL LOPES HANLE": {
+        "segunda": "FARMÁCIA",
+        "terca": "FARMÁCIA"
+      },
+      "REDUVAL LINDOSO CAVALCANTI JÚNIOR": {
+        "segunda": "OFTALMOLOGIA",
+        "terca": "OFTALMOLOGIA"
+      },
+      "RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA": {
+        "segunda": "COLETA DE PREVENTIVO",
+        "quarta": "PREVENTIVO"
+      },
+      "ISABELLA CAROLINE RODRIGUES MACHADO": {
+        "segunda": "FONOAUDIOLOGIA",
+        "terca": "FONOAUDIOLOGIA"
+      },
+      "ANA CLÁUDIA PONTES MONTEIRO SOARES": {
+        "segunda": "FONOAUDIOLOGIA",
+        "quarta": "FONOAUDIOLOGIA",
+        "sexta": "FONOAUDIOLOGIA"
+      },
+      "MÔNICA DOS SANTOS MASCARENHAS": {
+        "terca": "FONOAUDIOLOGIA",
+        "quinta": "FONOAUDIOLOGIA"
+      },
+      "ALINE RODRIGUES CÂNDIDO MENDES ROSA": {
+        "terca": "PSICOLOGIA",
+        "quarta": "PSICOLOGIA"
+      },
+      "JANE CLARICE DE FARIA RAMOS": {
+        "terca": "PNEUMOLOGIA",
+        "sexta": "TABAGISMO/PNEUMOLOGIA"
+      },
+      "THEO HENRIQUE PINHO MARQUES LEITE": {
+        "terca": "ONCOLOGIA CLÍNICA",
+        "sexta": "ONCOLOGIA CLÍNICA"
+      },
+      "LUCIANA ALEXANDRINA JUCÁ": {
+        "terca": "ASSISTENTE SOCIAL",
+        "quarta": "ASSISTENTE SOCIAL"
+      },
+      "FERNANDA PEREIRA BARBOZA": {
+        "terca": "NEFROLOGIA",
+        "quarta": "CUIDADO PALIATIVO",
+        "quinta": "NEFROLOGIA"
+      },
+      "CARLA SILVA GAMA": {
+        "terca": "CLÍNICA MÉDICA - CORAÇÃO DE HERÓI/ESPIROMETRIA",
+        "quinta": "CLÍNICA MÉDICA -CORAÇÃO DE HERÓI"
+      },
+      "LUCCAS AUGUSTO FERREIRA RODRIGUES": {
+        "terca": "FISIOTERAPIA",
+        "quinta": "FISIOTERAPIA"
+      },
+      "ALESSANDRA FRANCO RIBEIRO": {
+        "quarta": "ALERGOLOGIA"
+      },
+      "LEANDRO PATARO CALVÃO": {
+        "quarta": "HEMATOLOGIA"
+      },
+      "RENATA MALVEZZI MALDONADO": {
+        "quarta": "OFTALMOLOGIA",
+        "quinta": "OFTALMOLOGIA"
+      },
+      "ANA MARIA PIA GRILLO SBROCCA": {
+        "quarta": "COLETA DE PREVENTIVO",
+        "sexta": "COLETA PREVENTIVO"
+      },
+      "BÁRBARA SILVA DO VALE": {
+        "quarta": "NUTRIÇÃO - CORAÇÃO DE HERÓI",
+        "quinta": "NUTRIÇÃO GERAL"
+      },
+      "LUCIANA FERREIRA CAVALCANTE": {
+        "quarta": "ENDOCRINOLOGIA",
+        "sexta": "ENDOCRINOLOGIA"
+      },
+      "RENATA MADDALENA MONTEIRO CONTREIRAS": {
+        "quarta": "OTORRINOLARINGOLOGIA",
+        "quinta": "OTORRINOLARINGOLOGIA"
+      },
+      "CARLOS JÚNIOR RAMOS DAFLON": {
+        "quarta": "FARMÁCIA",
+        "sexta": "FARMÁCIA"
+      },
+      "KALIL LUCAS FERREIRA MARIANO": {
+        "quarta": "NUTRIÇÃO ONCOLOGIA"
+      },
+      "TÚLIO MEDINA GUERRA PEREIRA CALDAS": {
+        "quinta": "GASTROENTEROLOGIA"
+      }
+    },
+    "fixas": {
+      "FRANK RONALD MOREIRA COSTA": "CHEFIA ENFERMAGEM",
+      "ALESSANDRA PEQUENO DE CAMPOS SALDANHA": "NAVEGAÇÃO",
+      "ROSILANE PROENÇA SACHINHO DA COSTA": "SPA",
+      "ANA CLARA TEIXEIRA BECHTLUFFT": "VACINA",
+      "PATRÍCIA ANDRADE GOLFETTO": "SPA",
+      "SEVERINA PEREIRA ALVES": "ANTROPOMETRIA",
+      "KÁTIA TORRES BIONDI": "ELETROCARDIOGRAMA",
+      "PATRÍCIA GONDIM FRANCO": "SPA",
+      "ANA MARIA PIA GRILLO SBROCCA": "CHEFIA ENFERMAGEM",
+      "RENATA DE OLIVEIRA MILAGRES TRISTÃO DA CUNHA": "CHEFIA ENFERMAGEM",
+      "LUCIMAR DA ROCHA COTTA": "SPA",
+      "CÉLIA MARTINS DA SILVA TEIXEIRA": "ANTROPOMETRIA",
+      "SÍLVIA GOMES DE LIMA": "VACINA",
+      "MONALISA DE ARAÚJO RODRIGUES CAETANO": "ELETROCARDIOGRAMA",
+      "MARY JOICE LOPES DA SILVA": "SPA",
+      "ELISÂNGELA MAIA FERREIRA": "CHEFE DE CLÍNICA",
+      "REGINA CARDOSO": "CHEFE DE REGULAÇÃO",
+      "MICHELLE QUIMA DA SILVA": "ASSISTENTE ADMINISTRATIVO",
+      "ALEXANDRE SÉRGIO NOGUEIRA DE ALMEIDA": "REGULAÇÃO",
+      "ANGÉLICA DE MORAES VILAS-BÔAS": "CHEFE PERMANÊNCIA",
+      "WILSON RIBEIRO DE ARAÚJO": "MOTORISTA",
+      "CLÁUDIA VALENTINA DA CUNHA E SILVA": "PATRIMÔNIO",
+      "VANESSA PAES LEME DE LUCA": "ASSISTENTE ADMINISTRATIVO",
+      "LUIZ OLIVEIRA DO NASCIMENTO": "MOTORISTA",
+      "LUIZ ANTÔNIO DA SILVA BARRETO JÚNIOR": "MANUTENÇÃO PREDIAL",
+      "FABIANE TAUBE MARQUES": "REGULAÇÃO",
+      "LUIZA CARLA DA SILVA BERNARDES BASTOS": "ASSISTENTE DE FARMÁCIA",
+      "CHRISTIELLE SOUZA TORRES TOMAZ DOS SANTOS": "ASSISTENTE DE FARMÁCIA",
+      "CARLOS RONALDO VIANA DA COSTA": "ENCARREGADO DO JARDIM",
+      "ANALICE ROCHA BANDEIRA": "CHEFIA DA SAD"
+    },
+    "herdadoDe": "2026-12"
+  },
+  "alteracoes": []
+}

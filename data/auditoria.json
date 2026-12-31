@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-31T16:23:48Z",
+  "geradoEm": "2026-12-31T16:41:02Z",
   "vigente": "2026-12",
   "resumo": {
     "alta": 2,
@@ -27,6 +27,16 @@
     }
   ],
   "meses": [
+    {
+      "id": "2027-01",
+      "competencia": "Janeiro/2027",
+      "resumo": {
+        "alta": 0,
+        "media": 0,
+        "baixa": 0
+      },
+      "achados": []
+    },
     {
       "id": "2026-12",
       "competencia": "Dezembro/2026",
