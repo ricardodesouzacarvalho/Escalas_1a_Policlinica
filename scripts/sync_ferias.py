@@ -157,6 +157,34 @@ def resolve_contato(nome_guerra, contatos):
     return None, None
 
 
+MESES_LISTA = ["JANEIRO", "FEVEREIRO", "MARCO", "ABRIL", "MAIO", "JUNHO", "JULHO",
+               "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"]
+
+
+def corrige_inicio(nome_lista, inicio, fim):
+    """Cartão copiado para a lista de outro ano em que só o término foi
+    atualizado (ex.: lista "JANEIRO 2027", início 01/02/2026, término
+    30/01/2027): o início vira o mesmo dia no mês/ano da lista. Só corrige
+    quando o término cai no mês da lista e o início está mais de um mês antes
+    dele -- períodos legítimos que atravessam a virada de mês não mudam.
+    Devolve a data corrigida ou None."""
+    from datetime import date, timedelta
+    partes = norm_key(nome_lista).split()
+    if len(partes) != 2 or partes[0] not in MESES_LISTA or not partes[1].isdigit():
+        return None
+    mes, ano = MESES_LISTA.index(partes[0]) + 1, int(partes[1])
+    if (fim.month, fim.year) != (mes, ano):
+        return None
+    primeiro = date(ano, mes, 1)
+    if inicio >= primeiro - timedelta(days=31):
+        return None
+    try:
+        novo = date(ano, mes, inicio.day)
+    except ValueError:
+        novo = primeiro
+    return novo if novo <= fim else primeiro
+
+
 def parse_board(board, contatos):
     listas = {l["id"]: l["name"] for l in board.get("lists", []) if not l.get("closed")}
     labels = {l["id"]: l["name"] for l in board.get("labels", [])}
@@ -180,6 +208,19 @@ def parse_board(board, contatos):
 
         nome_guerra = extrai_nome_guerra(card.get("desc"), card["name"])
         nome_completo, posto_contato = resolve_contato(nome_guerra, contatos)
+        if not nome_completo:
+            # nome de guerra de uma palavra só ("JANE"): tenta o título do
+            # cartão, que costuma ser o nome completo
+            nome_completo, posto_contato = resolve_contato(card["name"], contatos)
+        if not nome_completo:
+            # título com um nome a mais que o cadastro ("CÉLIA CRISTINA MARTINS
+            # DA SILVA TEIXEIRA" x "CÉLIA MARTINS DA SILVA TEIXEIRA"): aceita o
+            # único cadastro cujo nome inteiro está contido no título
+            palavras = set(norm_key(card["name"]).split())
+            cands = [c for c in contatos if len(norm_key(c["nome"]).split()) >= 3
+                     and set(norm_key(c["nome"]).split()) <= palavras]
+            if len(cands) == 1:
+                nome_completo, posto_contato = cands[0]["nome"], cands[0]["posto"]
         if nome_completo:
             nome, posto = nome_completo, (posto_contato or posto)
         else:
@@ -189,10 +230,18 @@ def parse_board(board, contatos):
                 f'ambíguo) em contatos.json -- usando o nome de guerra sem resolver.'
             )
 
+        inicio, fim = iso_to_br_date(card["start"]), iso_to_br_date(card["due"])
+        d_ini, d_fim = (datetime.strptime(x, "%d/%m/%Y").date() for x in (inicio, fim))
+        lista = listas.get(card.get("idList"), '')
+        novo = corrige_inicio(lista, d_ini, d_fim)
+        if novo:
+            avisos.append(f'Cartão "{card["name"]}" (lista {lista}): início {inicio} lido como '
+                          f'{novo:%d/%m/%Y} -- corrija a data de início no Trello.')
+            inicio = novo.strftime("%d/%m/%Y")
         periodos.append({
             "nome": f"{posto} {nome}".strip(),
-            "inicio": iso_to_br_date(card["start"]),
-            "fim": iso_to_br_date(card["due"]),
+            "inicio": inicio,
+            "fim": fim,
         })
 
     # Dois cartões diferentes podem descrever o mesmo período (observado no

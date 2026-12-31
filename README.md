@@ -77,7 +77,7 @@ aviso na Auditoria para ser corrigido no Google Docs.
 
 `scripts/sync_ferias.py` lê o quadro Trello de férias e gera
 `data/ferias.json`. **As alterações de férias são feitas no quadro
-"Cópia PLANO de Férias 2.0"** (id `6b180a908a37779b056d476e`), que é o padrão
+"Cópia PLANO DE FÉRIAS 2027"** (id `6b36812a21a2e382991df5fb`), que é o padrão
 do workflow; para usar outro quadro, crie a variável `TRELLO_BOARD_ID`. O
 quadro é privado: para a leitura automática (a cada 15 minutos), crie os segredos
 `TRELLO_KEY` e `TRELLO_TOKEN` de uma conta que seja membro do quadro
