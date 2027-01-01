@@ -1,31 +1,12 @@
 {
-  "geradoEm": "2026-12-31T16:41:02Z",
-  "vigente": "2026-12",
+  "geradoEm": "2027-01-01T03:00:48Z",
+  "vigente": "2027-01",
   "resumo": {
-    "alta": 2,
+    "alta": 0,
     "media": 0,
     "baixa": 0
   },
-  "achados": [
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "assistencial",
-      "data": "15/12/2026",
-      "nome": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
-      "descricao": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR está escalado(a) em Assistencial em 15/12/2026, mas está de férias de 15/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    },
-    {
-      "severidade": "alta",
-      "tipo": "conflito_ferias",
-      "escalaId": "spa",
-      "data": "15/12/2026",
-      "nome": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR",
-      "descricao": "CAP REDUVAL LINDOSO CAVALCANTI JÚNIOR está escalado(a) em SPA em 15/12/2026, mas está de férias de 15/12/2026 a 30/12/2026 (Trello).",
-      "mes": "2026-12"
-    }
-  ],
+  "achados": [],
   "meses": [
     {
       "id": "2027-01",
